@@ -43,7 +43,6 @@
       line-height: 1.2;
     }
 
-    /* Kopfzeile mit präsentem Logo & Menü */
     header {
       position: sticky;
       top: 0;
@@ -225,7 +224,6 @@
       max-width: 640px;
     }
 
-    /* Drei Boxen */
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -267,7 +265,6 @@
     }
     .box-dark h3 { color: var(--gold); }
 
-    /* Plakate & Filter */
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -431,7 +428,6 @@
       border-radius: 10px;
     }
 
-    /* Ablauf */
     .steps-box {
       background: rgba(0, 0, 0, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -471,7 +467,6 @@
     .step-item h4 { font-size: 0.96rem; margin-bottom: 0.12rem; }
     .step-item p { font-size: 0.85rem; color: rgba(255, 255, 255, 0.92); }
 
-    /* Ausflug ins Weiherhaus direkt unter Ablauf */
     .weiherhaus-box {
       background: var(--cream);
       color: var(--ink);
@@ -507,10 +502,9 @@
     .weiherhaus-box h2 { font-size: 1.22rem; margin-bottom: 0.25rem; }
     .weiherhaus-box p { font-size: 0.9rem; color: var(--muted); max-width: 560px; }
 
-    /* Heller einspaltiger Rechner */
     .calc-shell {
       width: 100%;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
       background: var(--cream);
       color: var(--ink);
@@ -530,7 +524,6 @@
     }
     .calc-head p { font-size: 0.88rem; color: var(--muted); }
 
-    /* Klar sichtbarer Tab-Umschalter */
     .tabs {
       display: flex;
       margin: 0.85rem 1rem 0;
@@ -609,40 +602,32 @@
       border-color: var(--maskara-red);
     }
 
-    /* Runde Plakat-Medaillons (Mobile-First 3 Spalten) */
+    /* Runde Plakat-Medaillons mit ausgeschriebenen Titeln */
     .round-picker {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0.55rem 0.4rem;
+      gap: 0.7rem 0.45rem;
       margin-top: 0.35rem;
-    }
-
-    @media (min-width: 520px) {
-      .round-picker {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 0.65rem 0.5rem;
-      }
     }
 
     .round-item {
       border: 2px solid transparent;
       background: transparent;
       border-radius: 12px;
-      padding: 0.3rem 0.2rem;
+      padding: 0.35rem 0.2rem;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.35rem;
       text-align: center;
       font-family: inherit;
       min-height: 44px;
-      transition: transform 0.12s ease;
     }
 
     .round-avatar {
-      width: 64px;
-      height: 64px;
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
       overflow: hidden;
       border: 2.5px solid #D8CFC2;
@@ -651,8 +636,8 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    @media (min-width: 420px) {
-      .round-avatar { width: 70px; height: 70px; }
+    @media (min-width: 480px) {
+      .round-avatar { width: 74px; height: 74px; }
     }
 
     .round-avatar img {
@@ -664,9 +649,9 @@
     }
 
     .round-item span {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.2;
       color: var(--ink);
       max-width: 100%;
     }
@@ -1122,7 +1107,7 @@
             <span class="wh-badge">Weiherhaus Theater · Ortenburg</span>
           </div>
           <h2>Mit der Schule ins Weiherhaus Theater?</h2>
-          <p>In unserer Spieltag-Börse sehen Sie Termine und Möglichkeiten für Gruppen aus der Umgebung – oder starten direkt unten eine eigene Anfrage.</p>
+          <p>In unserer Spieltag-Börse sehen Sie aktuelle Spieltage im Weiherhaus Theater – oder starten direkt unten eine eigene Terminanfrage.</p>
         </div>
         <a href="boerse.html" class="btn-red">Zur Spieltag-Börse →</a>
       </div>
@@ -1140,7 +1125,7 @@
           <button type="button" class="tab-btn" onclick="switchTab('rueckruf')">Rückruf anfordern</button>
         </div>
 
-        <!-- FORMULAR 1: Reihenfolge: Stück -> Kinder -> Vorstellungen -> Preis -> Schule/Termine -> Besondere Anmerkungen -->
+        <!-- FORMULAR 1: Stück -> Kinder -> Vorstellungen -> Preis -> Schule/Termine -> Besondere Anmerkungen -->
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="termin-anfrage">
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
@@ -1150,45 +1135,45 @@
           <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="Das Glückskind">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <!-- 1. Stück (runde Icons, ohne Solo-Button) -->
+          <!-- 1. Vorstellung / Stück (ausgeschriebene Titel + Hover-Titel) -->
           <div class="form-group">
             <label>1. Vorstellung / Stück</label>
             <div class="round-picker">
-              <button type="button" class="round-item" data-type="zauberfloete" data-title="Die Zauberflöte" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Zauberflöte" data-type="zauberfloete" data-title="Die Zauberflöte" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
-                <span>Zauberflöte (3)</span>
+                <span>Die Zauberflöte</span>
               </button>
-              <button type="button" class="round-item active" data-type="solo" data-title="Das Glückskind" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item active" title="Das Glückskind" data-type="solo" data-title="Das Glückskind" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
-                <span>Glückskind</span>
+                <span>Das Glückskind</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Zottelhaube" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Zottelhaube" data-type="solo" data-title="Zottelhaube" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-HZ.webp" alt="Zottelhaube"></div>
                 <span>Zottelhaube</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Der goldene Vogel" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Der goldene Vogel" data-type="solo" data-title="Der goldene Vogel" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-V.webp" alt="Der goldene Vogel"></div>
-                <span>Gold. Vogel</span>
+                <span>Der goldene Vogel</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Die Prinzessin auf dem Baum" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Prinzessin auf dem Baum" data-type="solo" data-title="Die Prinzessin auf dem Baum" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-B.webp" alt="Die Prinzessin auf dem Baum"></div>
-                <span>Prinzessin</span>
+                <span>Die Prinzessin auf dem Baum</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Das Eselein" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Das Eselein" data-type="solo" data-title="Das Eselein" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-Es.webp" alt="Das Eselein"></div>
-                <span>Eselein</span>
+                <span>Das Eselein</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Die Kristallkugel" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Kristallkugel" data-type="solo" data-title="Die Kristallkugel" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-K.webp" alt="Die Kristallkugel"></div>
-                <span>Kristallkugel</span>
+                <span>Die Kristallkugel</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Das Wasser des Lebens" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Das Wasser des Lebens" data-type="solo" data-title="Das Wasser des Lebens" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-Wa.webp" alt="Das Wasser des Lebens"></div>
-                <span>Wasser d. L.</span>
+                <span>Das Wasser des Lebens</span>
               </button>
-              <button type="button" class="round-item" data-type="solo" data-title="Der faule Lars und die Prinzessin" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Der faule Lars und die Prinzessin" data-type="solo" data-title="Der faule Lars und die Prinzessin" onclick="selectRoundItem(this)">
                 <div class="round-avatar"><img src="Info-L.webp" alt="Der faule Lars und die Prinzessin"></div>
-                <span>Fauler Lars</span>
+                <span>Der faule Lars und die Prinzessin</span>
               </button>
             </div>
           </div>
@@ -1218,269 +1203,4 @@
             </div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Bitte Kinderzahl eingeben</span>
-              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
-            </div>
-          </div>
-
-          <div class="static-note">
-            Kleine Schulen und Vorschulgruppen können sich für einen Spieltag zusammenschließen und Kosten teilen.
-          </div>
-
-          <!-- Kontaktdaten & Wunschtermine -->
-          <div class="form-group">
-            <label for="schule">Schule / Einrichtung *</label>
-            <input type="text" id="schule" name="schule" required placeholder="Name der Schule">
-          </div>
-
-          <div class="form-group">
-            <label for="ort-name">Ort der Schule *</label>
-            <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-Mail für Bestätigung *</label>
-            <input type="email" id="email" name="email" required placeholder="lehrkraft@schule.de">
-          </div>
-
-          <div class="form-group">
-            <label for="telefon">Telefonnummer</label>
-            <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
-          </div>
-
-          <div class="form-group">
-            <label for="t1">Wunschtermin 1 *</label>
-            <input type="date" id="t1" name="wunschtermin_1" required>
-          </div>
-
-          <div class="form-group">
-            <label for="t2">Wunschtermin 2</label>
-            <input type="date" id="t2" name="wunschtermin_2">
-          </div>
-
-          <!-- Nach Wunschtermin 2: Besondere Anmerkungen -->
-          <div class="form-group">
-            <label for="anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Weiherhaus-Wunsch, Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
-          </div>
-
-          <div class="checkbox-group">
-            <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
-          </div>
-
-          <div class="contact-footer-note">
-            Fragen vorab? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
-          </div>
-
-          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
-          <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
-        </form>
-
-        <!-- FORMULAR 2: Rückruf -->
-        <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
-          <input type="hidden" name="form-name" value="rueckruf-anfrage">
-          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
-
-          <div class="form-group">
-            <label for="rr-name">Ihr Name *</label>
-            <input type="text" id="rr-name" name="name" required placeholder="Vor- und Nachname">
-          </div>
-
-          <div class="form-group">
-            <label for="rr-schule">Schule / Einrichtung *</label>
-            <input type="text" id="rr-schule" name="schule" required placeholder="Name der Schule &amp; Ort">
-          </div>
-
-          <div class="form-group">
-            <label for="rr-telefon">Telefonnummer *</label>
-            <input type="tel" id="rr-telefon" name="telefon" required placeholder="Direktwahl oder Sekretariat">
-          </div>
-
-          <div class="form-group">
-            <label for="rr-zeit">Wunschzeit für Rückruf (15-Minuten-Takt)</label>
-            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900" onblur="snapToQuarterHour(this)">
-            <div class="field-hint">Mo–Fr 09:00–14:00 Uhr (rundet auf 15 Min.)</div>
-          </div>
-
-          <div class="form-group">
-            <label for="rr-anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="rr-anmerkungen" name="besondere_anmerkungen" placeholder="Kurz worum es geht (optional)"></textarea>
-          </div>
-
-          <div class="contact-footer-note">
-            Direkt erreichbar: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
-          </div>
-
-          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
-          <button type="submit" class="btn-red" style="width:100%">Rückruf anfordern</button>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <p>
-      <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
-      <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
-      <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
-      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum &amp; Datenschutz</a>
-    </p>
-  </footer>
-
-  <script>
-    function toggleCard(card, event) {
-      if (event.target.closest('a')) return;
-      card.classList.toggle('flipped');
-    }
-
-    function filterShows(playerKey, btn) {
-      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.flip-card').forEach(card => {
-        const players = (card.getAttribute('data-players') || '').split(' ');
-        card.style.display = (playerKey === 'alle' || players.includes(playerKey)) ? 'block' : 'none';
-      });
-    }
-
-    function syncRoundSelection(type, title) {
-      document.getElementById('stueck').value = type;
-      document.getElementById('stueck-titel-input').value = title;
-      document.querySelectorAll('.round-item').forEach(p => {
-        const pTitle = p.getAttribute('data-title');
-        const pType = p.getAttribute('data-type');
-        const match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
-        p.classList.toggle('active', match);
-      });
-      calculate();
-    }
-
-    function selectRoundItem(btn) {
-      const type = btn.getAttribute('data-type') || 'solo';
-      const title = btn.getAttribute('data-title') || '';
-      syncRoundSelection(type, title);
-    }
-
-    function pickPoster(type, title) {
-      switchTab('anfrage');
-      syncRoundSelection(type, title);
-    }
-
-    var PREISE = {
-      eine: { solo:[[149,1000],[179,1180],[209,1390],[239,1600],[269,1810]],
-              zf:  [[149,1670],[179,2030],[209,2390],[239,2750],[269,3110]] },
-      zwei: { solo:[[269,2010],[299,2220],[329,2430],[359,2640],[389,2850],[419,3060],[449,3270]],
-              zf:  [[269,3510],[299,3870],[329,4230],[359,4590],[389,4950],[419,5310],[449,5670]] },
-      pauschaleZwei: { solo:1810, zf:3110 }
-    };
-
-    (function () {
-      var d = new Date();
-      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      document.getElementById('t1').min = iso;
-      document.getElementById('t2').min = iso;
-
-      var params = new URLSearchParams(window.location.search);
-      var stueckParam = params.get('stueck');
-      var titelParam = params.get('titel');
-      var wunschParam = params.get('wunsch');
-
-      if (stueckParam === 'zauberfloete' || stueckParam === 'solo') {
-        syncRoundSelection(stueckParam, titelParam || (stueckParam === 'zauberfloete' ? 'Die Zauberflöte' : ''));
-      }
-      if (wunschParam) {
-        var bem = document.getElementById('anmerkungen');
-        if (bem) bem.value = wunschParam;
-      }
-    })();
-
-    function switchTab(tab) {
-      var tabs = document.querySelectorAll('.tab-btn');
-      var fa = document.getElementById('form-anfrage');
-      var fr = document.getElementById('form-rueckruf');
-      var an = tab === 'anfrage';
-      tabs[0].classList.toggle('active', an);
-      tabs[1].classList.toggle('active', !an);
-      fa.classList.toggle('hidden', !an);
-      fr.classList.toggle('hidden', an);
-    }
-
-    function snapToQuarterHour(input) {
-      if (!input.value) return;
-      var parts = input.value.split(':');
-      var h = parseInt(parts[0], 10);
-      var m = parseInt(parts[1], 10);
-      if (isNaN(h) || isNaN(m)) return;
-      var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
-      input.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
-    }
-
-    function stufe(tabelle, n) {
-      var von = 1;
-      for (var i = 0; i < tabelle.length; i++) {
-        if (n <= tabelle[i][0]) return { preis: tabelle[i][1], von: von, bis: tabelle[i][0] };
-        von = tabelle[i][0] + 1;
-      }
-      return null;
-    }
-
-    function calculate() {
-      var n = parseInt(document.getElementById('kinder').value, 10) || 0;
-      var stueck = document.getElementById('stueck').value === 'solo' ? 'solo' : 'zf';
-      var sel = document.getElementById('vorstellungen');
-      var priceVal = document.getElementById('price-val');
-      var note = document.getElementById('price-note');
-      var inPreis = document.getElementById('calc-price-input');
-      var inStufe = document.getElementById('calc-stufe-input');
-      var perKind = document.getElementById('price-per-child');
-      var inPerKind = document.getElementById('calc-perkind-input');
-      var hinweis = document.getElementById('hinweis');
-      var preis = null, text = '', stufeTxt = '';
-      hinweis.classList.add('hidden');
-
-      if (n <= 0) {
-        priceVal.innerText = '— €';
-        perKind.innerText = ''; inPerKind.value = '';
-        note.innerText = 'Bitte Kinderzahl eingeben';
-        inPreis.value = ''; inStufe.value = '';
-        return;
-      }
-      if (n >= 450) {
-        priceVal.innerText = 'Auf Anfrage';
-        perKind.innerText = ''; inPerKind.value = '';
-        note.innerText = 'Ab 450 Kindern erstellen wir Ihnen gerne ein persönliches Angebot.';
-        inPreis.value = 'Auf Anfrage'; inStufe.value = 'ab 450';
-        return;
-      }
-      if (n > 269 && sel.value === '1') {
-        sel.value = '2';
-        hinweis.innerText = 'Ab 270 Kindern spielen wir zwei Vorstellungen – automatisch umgestellt.';
-        hinweis.classList.remove('hidden');
-      }
-      var v = parseInt(sel.value, 10);
-      if (v === 1) {
-        var s1 = stufe(PREISE.eine[stueck], n);
-        preis = s1.preis;
-        stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
-      } else if (n < 240) {
-        preis = PREISE.pauschaleZwei[stueck];
-        stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
-        text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
-      } else {
-        var s2 = stufe(PREISE.zwei[stueck], n);
-        preis = s2.preis;
-        stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
-      }
-
-      var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      perKind.innerText = '(ca. ' + pk + ' € pro Kind)';
-      inPerKind.value = pk + ' EUR';
-      priceVal.innerText = preis.toLocaleString('de-DE') + ' €';
-      note.innerText = text;
-      inPreis.value = preis + ' EUR';
-      inStufe.value = stufeTxt;
-    }
-  </script>
-
-</body>
-</html>
+              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20
