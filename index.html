@@ -44,7 +44,6 @@
       line-height: 1.2;
     }
 
-    /* Header mit größerem Logo */
     header {
       position: sticky;
       top: 0;
@@ -119,9 +118,8 @@
       padding: 0 1.15rem;
     }
 
-    /* Hero */
     .hero {
-      padding: 2rem 0 1.75rem;
+      padding: 2rem 0 1.5rem;
     }
 
     .eyebrow {
@@ -206,13 +204,12 @@
       }
     }
 
-    /* Weiherhaus & Spieltag-Börse Box */
     .weiherhaus-spotlight {
       background: var(--cream);
       color: var(--ink);
       border-radius: 20px;
       padding: 1.4rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1rem;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
       border-left: 6px solid var(--maskara-red);
       display: flex;
@@ -288,59 +285,8 @@
       text-decoration: underline;
     }
 
-    /* Emotion / Stimmungskarten */
-    .visual-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 680px) {
-      .visual-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-      }
-    }
-
-    .photo-card {
-      position: relative;
-      border-radius: var(--radius);
-      overflow: hidden;
-      min-height: 200px;
-      background: linear-gradient(145deg, #8A181F 0%, #4A1C1A 100%);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 1.3rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
-    }
-
-    .photo-card.alt {
-      background: linear-gradient(145deg, #3B281E 0%, #6B4423 100%);
-    }
-
-    .photo-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #FDE68A;
-      display: block;
-      margin-bottom: 0.2rem;
-    }
-
-    .photo-card h3 {
-      font-size: 1.18rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .photo-card p {
-      font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
     section {
-      padding: 2.15rem 0;
+      padding: 2rem 0;
     }
 
     .section-title {
@@ -350,11 +296,10 @@
 
     .section-lead {
       color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.35rem;
       max-width: 640px;
     }
 
-    /* Pädagogischer Mehrwert */
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -371,27 +316,14 @@
       background: var(--cream);
       color: var(--ink);
       border-radius: var(--radius);
-      padding: 1.35rem;
+      padding: 1.3rem;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .icon-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: #FEF3C7;
-      color: var(--maskara-red);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      margin-bottom: 0.85rem;
     }
 
     .card-white h3 {
       font-size: 1.15rem;
-      margin-bottom: 0.4rem;
-      color: var(--ink);
+      margin-bottom: 0.45rem;
+      color: var(--maskara-red);
     }
 
     .card-white p {
@@ -399,7 +331,6 @@
       color: var(--muted);
     }
 
-    /* Filter nach Spieler & Solo/Trio */
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -412,9 +343,9 @@
       background: rgba(0, 0, 0, 0.16);
       color: var(--white);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.48rem 0.9rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -426,7 +357,6 @@
       color: var(--white);
     }
 
-    /* Plakat-Karten: Mobil 1 Spalte volle Breite, Desktop 3 Spalten */
     .poster-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -536,7 +466,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Rückseite gut gefüllt + Button immer sichtbar */
     .flip-back {
       background: var(--cream);
       color: var(--ink);
@@ -630,7 +559,6 @@
       flex-shrink: 0;
     }
 
-    /* Ablauf */
     .steps-box {
       background: rgba(0, 0, 0, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -682,7 +610,6 @@
       color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Abschluss-Banner */
     .cta-banner {
       background: var(--maskara-red);
       color: var(--white);
@@ -770,7 +697,7 @@
       <span class="eyebrow">Seit über 30 Jahren an bayerischen Schulen</span>
       <h1>Lebendiges Maskentheater – direkt in Ihrer Schule.</h1>
       <p>
-        Handgefertigte Ledermasken, Live-Musik und große Geschichten: Wir verwandeln Ihre Turnhalle oder Aula in eine Bühne, die Schülerinnen und Schüler nachhaltig berührt.
+        Handgefertigte Ledermasken, Live-Musik und große Geschichten: Wir verwandeln Turnhalle oder Aula in eine Bühne, die Schülerinnen und Schüler nachhaltig berührt.
       </p>
 
       <div class="hero-actions">
@@ -782,7 +709,6 @@
         </a>
       </div>
 
-      <!-- Weiherhaus Theater + Spieltag-Börse -->
       <div class="weiherhaus-spotlight">
         <div>
           <div class="wh-top">
@@ -803,44 +729,28 @@
           </a>
         </div>
       </div>
-
-      <div class="visual-grid">
-        <div class="photo-card">
-          <span class="photo-tag">Gänsehaut & Staunen</span>
-          <h3>Echte Emotionen statt Bildschirm</h3>
-          <p>Wenn ein Schauspieler blitzschnell zwischen Figuren wechselt, entsteht im Raum eine konzentrierte Stille – und herzhaftes Lachen.</p>
-        </div>
-        <div class="photo-card alt">
-          <span class="photo-tag">Nahbar & Echt</span>
-          <h3>Handwerk zum Anfassen</h3>
-          <p>Im Anschluss an viele Vorstellungen gibt es Raum für Fragen zu den Ledermasken und zur Spielweise.</p>
-        </div>
-      </div>
     </section>
 
     <section>
-      <h2 class="section-title">Warum Maskentheater im Schulalltag wirkt</h2>
+      <h2 class="section-title">Warum Maskentheater in der Schule wirkt</h2>
       <p class="section-lead">
-        Kein erhobener Zeigefinger, sondern eine Einladung zum Mitfühlen und Weiterdenken.
+        Echte Begegnung im Raum statt Bildschirm – mit Handwerk zum Anfassen.
       </p>
 
       <div class="benefit-grid">
         <div class="card-white">
-          <div class="icon-circle">🎭</div>
-          <h3>Fantasie & Empathie</h3>
-          <p>Die ausdrucksstarken Ledermasken schaffen eine klare visuelle Sprache. Kinder und Jugendliche erkennen Gefühle sofort und versetzen sich mühelos in die Figuren hinein.</p>
+          <h3>Fantasie & Masken</h3>
+          <p>Ledermasken zeigen Gefühle klar und machen Rollenwechsel greifbar. Nach dem Spiel bleibt oft Raum für Fragen zu Masken und Spielweise.</p>
         </div>
 
         <div class="card-white">
-          <div class="icon-circle">🎵</div>
-          <h3>Literatur & Musik erleben</h3>
-          <p>Ob Grimms Märchen oder Mozarts <em>Zauberflöte</em>: Klassische Stoffe werden durch Live-Instrumente, Gesang und Humor lebendig und bleiben im Gedächtnis.</p>
+          <h3>Literatur & Live-Musik</h3>
+          <p>Märchen und die <em>Zauberflöte</em> werden mit Gesang, Instrumenten und Witz lebendig und bleiben im Gedächtnis.</p>
         </div>
 
         <div class="card-white">
-          <div class="icon-circle">🤝</div>
-          <h3>Gemeinschaft stärken</h3>
-          <p>Ein gemeinsames Theatererlebnis verbindet Klassenstufen und liefert wertvollen Gesprächsstoff über Mut, Freundschaft und Zusammenhalt für den Unterricht.</p>
+          <h3>Gemeinschaft & Gespräch</h3>
+          <p>Ein gemeinsames Erlebnis im Saal verbindet Klassen und liefert Stoff über Mut, Freundschaft und Zusammenhalt.</p>
         </div>
       </div>
     </section>
@@ -848,23 +758,21 @@
     <section id="stuecke">
       <h2 class="section-title">Unsere Stücke für Schulen</h2>
       <p class="section-lead">
-        Plakat antippen oder berühren zum Umdrehen – filtern Sie nach Besetzung (Solo / Trio) oder Spieler.
+        Plakat antippen oder berühren zum Umdrehen – filtern Sie nach Spieler.
       </p>
 
       <div class="filter-pills" role="tablist">
         <button class="pill active" onclick="filterShows('alle', this)">Alle</button>
-        <button class="pill" onclick="filterShows('solo', this)">Solo</button>
-        <button class="pill" onclick="filterShows('trio', this)">Trio</button>
-        <button class="pill" onclick="filterShows('stefan-knoll', this)">Stefan Knoll</button>
-        <button class="pill" onclick="filterShows('moise-schmidt', this)">Moise Schmidt</button>
-        <button class="pill" onclick="filterShows('heribert-haider', this)">Heribert Haider</button>
-        <button class="pill" onclick="filterShows('floris-kahlert', this)">Floris Kahlert</button>
+        <button class="pill" onclick="filterShows('moise', this)">Moise</button>
+        <button class="pill" onclick="filterShows('floris', this)">Floris</button>
+        <button class="pill" onclick="filterShows('heribert', this)">Heribert</button>
+        <button class="pill" onclick="filterShows('stefan', this)">Stefan</button>
       </div>
 
       <div class="poster-grid">
 
-        <!-- 1. Die Zauberflöte (Trio) -->
-        <div class="flip-card" data-tags="trio stefan-knoll floris-kahlert heribert-haider" onclick="toggleCard(this, event)">
+        <!-- 1. Die Zauberflöte (Floris, Heribert, Stefan) -->
+        <div class="flip-card" data-players="floris heribert stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -878,7 +786,7 @@
               <div class="back-body">
                 <h3 class="back-title">Die Zauberflöte</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Trio (S. Knoll, F. Kahlert, H. Haider)</li>
+                  <li><strong>Spieler:</strong> Trio (S. Knoll, F. Kahlert, H. Haider)</li>
                   <li><strong>Größe / Alter:</strong> Ab 3. Klasse bis Oberstufe</li>
                 </ul>
                 <p class="back-summary">Mozarts Meisterwerk als rasantes Masken-Singspiel mit Live-Musik, Gesang und viel Witz – ideal für Grund- und weiterführende Schulen.</p>
@@ -892,8 +800,8 @@
           </div>
         </div>
 
-        <!-- 2. Das Glückskind (Solo - Floris Kahlert) -->
-        <div class="flip-card" data-tags="solo floris-kahlert" onclick="toggleCard(this, event)">
+        <!-- 2. Das Glückskind (Floris) -->
+        <div class="flip-card" data-players="floris" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -907,7 +815,7 @@
               <div class="back-body">
                 <h3 class="back-title">Das Glückskind</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Floris Kahlert</li>
+                  <li><strong>Spieler:</strong> Solo mit Floris Kahlert</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse (auch Förderzentren)</li>
                 </ul>
                 <p class="back-summary">Eine mitreißende Geschichte über Zuversicht, mutige Entscheidungen und die Frage, was im Leben wirklich zählt.</p>
@@ -921,8 +829,8 @@
           </div>
         </div>
 
-        <!-- 3. Das Eselein (Solo - Stefan Knoll) -->
-        <div class="flip-card" data-tags="solo stefan-knoll" onclick="toggleCard(this, event)">
+        <!-- 3. Das Eselein (Stefan) -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -936,7 +844,7 @@
               <div class="back-body">
                 <h3 class="back-title">Das Eselein</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Stefan Knoll</li>
+                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Ein musikalisches Märchen über das Anderssein, Selbstvertrauen und die Kraft der Musik – mit Laute, Blasinstrumenten und feinem Humor.</p>
@@ -950,8 +858,8 @@
           </div>
         </div>
 
-        <!-- 4. Die Kristallkugel (Solo - Stefan Knoll) -->
-        <div class="flip-card" data-tags="solo stefan-knoll" onclick="toggleCard(this, event)">
+        <!-- 4. Die Kristallkugel (Stefan) -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -965,7 +873,7 @@
               <div class="back-body">
                 <h3 class="back-title">Die Kristallkugel</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Stefan Knoll</li>
+                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Spannendes Abenteuer um Mut, Hilfsbereitschaft und die Befreiung einer verwunschenen Königstochter.</p>
@@ -979,8 +887,8 @@
           </div>
         </div>
 
-        <!-- 5. Das Wasser des Lebens (Solo - Stefan Knoll) -->
-        <div class="flip-card" data-tags="solo stefan-knoll" onclick="toggleCard(this, event)">
+        <!-- 5. Das Wasser des Lebens (Stefan) -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -994,7 +902,7 @@
               <div class="back-body">
                 <h3 class="back-title">Das Wasser des Lebens</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Stefan Knoll</li>
+                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Eine märchenhafte Suche nach Heilung, Herzenswärme und dem richtigen Weg durch fremde Welten.</p>
@@ -1008,8 +916,8 @@
           </div>
         </div>
 
-        <!-- 6. Der faule Lars und die Prinzessin (Solo - Stefan Knoll) -->
-        <div class="flip-card" data-tags="solo stefan-knoll" onclick="toggleCard(this, event)">
+        <!-- 6. Der faule Lars und die Prinzessin (Stefan) -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -1023,7 +931,7 @@
               <div class="back-body">
                 <h3 class="back-title">Der faule Lars &amp; die Prinzessin</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Stefan Knoll</li>
+                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Augenzwinkerndes Märchen über Gelassenheit, unverhoffte Wendungen und ein Herz am rechten Fleck.</p>
@@ -1037,8 +945,8 @@
           </div>
         </div>
 
-        <!-- 7. Zottelhaube (Solo - Heribert Haider) -->
-        <div class="flip-card" data-tags="solo heribert-haider" onclick="toggleCard(this, event)">
+        <!-- 7. Zottelhaube (Heribert) -->
+        <div class="flip-card" data-players="heribert" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -1052,7 +960,7 @@
               <div class="back-body">
                 <h3 class="back-title">Zottelhaube</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Heribert Haider</li>
+                  <li><strong>Spieler:</strong> Solo mit Heribert Haider</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Ein kraftvolles Märchen über Selbstbewusstsein, Schwesternliebe und kluge Lösungen – getragen von starkem Gesang.</p>
@@ -1066,8 +974,8 @@
           </div>
         </div>
 
-        <!-- 8. Der goldene Vogel (Solo - Moise Schmidt) -->
-        <div class="flip-card" data-tags="solo moise-schmidt" onclick="toggleCard(this, event)">
+        <!-- 8. Der goldene Vogel (Moise) -->
+        <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -1081,7 +989,7 @@
               <div class="back-body">
                 <h3 class="back-title">Der goldene Vogel</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Moise Schmidt</li>
+                  <li><strong>Spieler:</strong> Solo mit Moise Schmidt</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Warum es sich lohnt, auf einen guten Rat zu hören: Ein bildstarkes Märchen mit einem klugen Fuchs und feiner Komik.</p>
@@ -1095,8 +1003,8 @@
           </div>
         </div>
 
-        <!-- 9. Die Prinzessin auf dem Baum (Solo - Moise Schmidt) -->
-        <div class="flip-card" data-tags="solo moise-schmidt" onclick="toggleCard(this, event)">
+        <!-- 9. Die Prinzessin auf dem Baum (Moise) -->
+        <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
@@ -1110,7 +1018,7 @@
               <div class="back-body">
                 <h3 class="back-title">Die Prinzessin auf dem Baum</h3>
                 <ul class="back-specs">
-                  <li><strong>Besetzung:</strong> Solo mit Moise Schmidt</li>
+                  <li><strong>Spieler:</strong> Solo mit Moise Schmidt</li>
                   <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
                 </ul>
                 <p class="back-summary">Eine poetische Geschichte über Neugier, Naturverbundenheit und das Überwinden großer Hindernisse.</p>
@@ -1196,13 +1104,13 @@
       if (card) card.classList.remove('flipped');
     }
 
-    function filterShows(filterKey, btn) {
+    function filterShows(playerKey, btn) {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
 
       document.querySelectorAll('.flip-card').forEach(card => {
-        const tags = (card.getAttribute('data-tags') || '').split(' ');
-        if (filterKey === 'alle' || tags.includes(filterKey)) {
+        const players = (card.getAttribute('data-players') || '').split(' ');
+        if (playerKey === 'alle' || players.includes(playerKey)) {
           card.style.display = 'block';
         } else {
           card.style.display = 'none';
