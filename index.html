@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maskara an Schulen | Theater Maskara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson: #9E1B24;
+      --crimson-dark: #7A1219;
+      --ochre: #D97706;
+      --gold: #F59E0B;
+      --cream: #FDFBF7;
+      --sand: #F5EFE6;
+      --ink: #231F20;
+      --muted: #5C5552;
+      --border: #E6DDD0;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Fraunces', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(253, 251, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      line-height: 1.05;
+      padding: 0.45rem 0.65rem;
+      border-radius: 999px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-cta {
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 2.25rem 0 2.5rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--sand);
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.85rem);
+      color: var(--ink);
+      margin-bottom: 0.9rem;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--crimson);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.9rem 1.45rem;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(158, 27, 36, 0.2);
+      transition: all 0.2s ease;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 12px;
+      width: 100%;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--sand);
+    }
+
+    @media (min-width: 600px) {
+      .btn-primary, .btn-secondary {
+        width: auto;
+      }
+    }
+
+    /* Visual Strip / Emotion Cards */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .visual-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      min-height: 230px;
+      background: linear-gradient(135deg, #9E1B24 0%, #D97706 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.35rem;
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(35, 31, 32, 0.08);
+    }
+
+    .photo-card.alt {
+      background: linear-gradient(145deg, #2D3A3A 0%, #5B4636 100%);
+    }
+
+    /* Platzhalter für eure echten Schulfotos */
+    .photo-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.82;
+    }
+
+    .photo-overlay {
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(to top, rgba(20, 16, 16, 0.82), rgba(20, 16, 16, 0.15));
+      margin: -1.35rem;
+      padding: 1.35rem;
+    }
+
+    .photo-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #FDE68A;
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .photo-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .photo-card p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    /* Sections */
+    section {
+      padding: 2.5rem 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 620px;
+    }
+
+    /* Pedagogical Benefits */
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .benefit-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: 0 4px 14px rgba(35, 31, 32, 0.03);
+    }
+
+    .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--sand);
+      color: var(--crimson);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* School Types & Shows */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .show-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 680px) {
+      .show-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .show-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .show-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: var(--sand);
+      color: var(--ink);
+    }
+
+    .badge.highlight {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .show-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .show-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .show-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+
+    .actor-name {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .text-link {
+      color: var(--crimson);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .text-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Easy Logistics */
+    .steps-box {
+      background: var(--sand);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.35rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .step-item h4 {
+      font-size: 1rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .step-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Gentle CTA Banner */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--crimson) 0%, #B82933 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin: 1rem 0 2.5rem;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      margin-bottom: 0.65rem;
+    }
+
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 540px;
+      margin: 0 auto 1.4rem;
+      font-size: 1rem;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      color: var(--crimson);
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.95rem 1.6rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-subnote {
+      display: block;
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 1.25rem 2.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">THEATER<br>MASKARA</span>
+        <span class="brand-sub">an Schulen</span>
+      </a>
+      <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="nav-cta">
+        Kosten & Termine prüfen
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <span class="eyebrow">Seit über 30 Jahren an bayerischen Schulen</span>
+      <h1>Lebendiges Maskentheater – direkt in Ihrer Schule.</h1>
+      <p>
+        Handgefertigte Ledermasken, Live-Musik und große Geschichten: Wir verwandeln Ihre Turnhalle oder Aula in eine Bühne, die Schülerinnen und Schüler nachhaltig berührt.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-primary">
+          Unverbindlich Preis berechnen & anfragen
+        </a>
+        <a href="#stuecke" class="btn-secondary">
+          Stücke für Ihre Schulart entdecken
+        </a>
+      </div>
+
+      <!-- Emotion & Atmosphäre (hier später eure echten Schulfotos einsetzen) -->
+      <div class="visual-grid">
+        <div class="photo-card">
+          <!-- <img src="schulfoto-turnhalle.jpg" alt="Kinder schauen gespannt in der Turnhalle zu"> -->
+          <div class="photo-overlay">
+            <span class="photo-tag">Gänsehaut & Staunen</span>
+            <h3>Echte Emotionen statt Bildschirm</h3>
+            <p>Wenn der Schauspieler blitzschnell zwischen Figuren wechselt, entsteht im Raum eine konzentrierte Stille – und herzhaftes Lachen.</p>
+          </div>
+        </div>
+        <div class="photo-card alt">
+          <!-- <img src="masken-nahe.jpg" alt="Handgefertigte Ledermasken zum Anfassen"> -->
+          <div class="photo-overlay">
+            <span class="photo-tag">Nahbar & Echt</span>
+            <h3>Handwerk zum Anfassen</h3>
+            <p>Im Anschluss an viele Vorstellungen gibt es Raum für Fragen zu den Ledermasken und zur Spielweise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pädagogischer Mehrwert -->
+    <section>
+      <h2 class="section-title">Warum Maskentheater im Schulalltag wirkt</h2>
+      <p class="section-lead">
+        Kein erhobener Zeigefinger, sondern eine Einladung zum Mitfühlen und Weiterdenken.
+      </p>
+
+      <div class="benefit-grid">
+        <div class="card">
+          <div class="icon-circle">🎭</div>
+          <h3>Fantasie & Empathie</h3>
+          <p>Die ausdrucksstarken Ledermasken schaffen eine klare visuelle Sprache. Kinder und Jugendliche erkennen Gefühle sofort und versetzen sich mühelos in die Figuren hinein.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle">🎵</div>
+          <h3>Literatur & Musik erleben</h3>
+          <p>Ob Grimms Märchen oder Mozarts <em>Zauberflöte</em>: Klassische Stoffe werden durch Live-Instrumente, Gesang und Humor lebendig und bleiben im Gedächtnis.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-circle">🤝</div>
+          <h3>Gemeinschaft stärken</h3>
+          <p>Ein gemeinsames Theatererlebnis verbindet Klassenstufen und liefert wertvollen Gesprächsstoff über Mut, Freundschaft und Zusammenhalt für den Unterricht.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stücke nach Schulart -->
+    <section id="stuecke">
+      <h2 class="section-title">Passende Stücke für jede Altersstufe</h2>
+      <p class="section-lead">
+        Wir spielen für Grundschulen, Förderzentren sowie Realschulen und Gymnasien.
+      </p>
+
+      <div class="filter-pills" role="tablist">
+        <button class="pill active" onclick="filterShows('alle', this)">Alle Stücke</button>
+        <button class="pill" onclick="filterShows('grundschule', this)">Grundschule & Förderschule</button>
+        <button class="pill" onclick="filterShows('weiterfuehrend', this)">Realschule & Gymnasium</button>
+      </div>
+
+      <div class="show-grid" id="showGrid">
+        <!-- Zauberflöte -->
+        <article class="show-card" data-category="weiterfuehrend grundschule">
+          <div>
+            <div class="show-meta">
+              <span class="badge highlight">Masken-Singspiel</span>
+              <span class="badge">Ab 3. Klasse bis Oberstufe</span>
+            </div>
+            <h3>Die Zauberflöte</h3>
+            <p>Mozarts Meisterwerk als rasantes Masken-Singspiel mit drei Darstellern, Live-Musik und viel Witz – ideal als Einstieg in die Welt der Oper.</p>
+          </div>
+          <div class="show-footer">
+            <span class="actor-name">S. Knoll, F. Kahlert & H. Haider</span>
+            <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="text-link">Termin anfragen →</a>
+          </div>
+        </article>
+
+        <!-- Das Glückskind -->
+        <article class="show-card" data-category="grundschule">
+          <div>
+            <div class="show-meta">
+              <span class="badge">Märchen</span>
+              <span class="badge">1. – 5. Klasse</span>
+            </div>
+            <h3>Das Glückskind</h3>
+            <p>Eine mitreißende Geschichte über Zuversicht, mutige Entscheidungen und die Frage, was im Leben wirklich zählt.</p>
+          </div>
+          <div class="show-footer">
+            <span class="actor-name">Solo mit Floris Kahlert</span>
+            <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="text-link">Termin anfragen →</a>
+          </div>
+        </article>
+
+        <!-- Stefan Knoll Programm -->
+        <article class="show-card" data-category="grundschule">
+          <div>
+            <div class="show-meta">
+              <span class="badge">Grimms Märchen</span>
+              <span class="badge">1. – 5. Klasse</span>
+            </div>
+            <h3>Das Eselein / Die Kristallkugel</h3>
+            <p>Virtuoses Maskenspiel mit beeindruckender musikalischer Vielfalt – von Saxophon und Klarinette bis zu Laute und Perkussion.</p>
+          </div>
+          <div class="show-footer">
+            <span class="actor-name">Solo mit Stefan Knoll</span>
+            <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="text-link">Termin anfragen →</a>
+          </div>
+        </article>
+
+        <!-- Moise Schmidt Programm -->
+        <article class="show-card" data-category="grundschule">
+          <div>
+            <div class="show-meta">
+              <span class="badge">Märchenklassiker</span>
+              <span class="badge">1. – 6. Klasse</span>
+            </div>
+            <h3>Der Teufel mit den drei goldenen Haaren</h3>
+            <p>Fliegender Rollenwechsel, feiner Humor und poetische Tiefe – auch <em>Der goldene Vogel</em> und <em>Die Prinzessin auf dem Baum</em> sind buchbar.</p>
+          </div>
+          <div class="show-footer">
+            <span class="actor-name">Solo mit Moise Schmidt</span>
+            <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="text-link">Termin anfragen →</a>
+          </div>
+        </article>
+
+        <!-- Heribert Haider -->
+        <article class="show-card" data-category="grundschule">
+          <div>
+            <div class="show-meta">
+              <span class="badge">Norwegisches Märchen</span>
+              <span class="badge">1. – 5. Klasse</span>
+            </div>
+            <h3>Zottelhaube</h3>
+            <p>Ein kraftvolles Märchen über Selbstbewusstsein, Schwesternliebe und kluge Lösungen – getragen von ausdrucksstarkem Gesang.</p>
+          </div>
+          <div class="show-footer">
+            <span class="actor-name">Solo mit Heribert Haider</span>
+            <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="text-link">Termin anfragen →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Entspannter Ablauf -->
+    <section>
+      <div class="steps-box">
+        <h2 class="section-title">So unkompliziert kommt das Theater zu Ihnen</h2>
+        <p class="section-lead" style="margin-bottom: 0;">
+          Minimaler Aufwand für das Kollegium – wir bringen Bühne, Kulisse und Technik selbst mit.
+        </p>
+
+        <div class="steps-grid">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div>
+              <h4>Unverbindlich kalkulieren</h4>
+              <p>In unserem Online-Rechner sehen Sie sofort die Konditionen passend zu Ihrer Schülerzahl.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div>
+              <h4>Wunschtermin abstimmen</h4>
+              <p>Wir melden uns persönlich bei Ihnen und finden einen Termin, der entspannt in Ihren Schulkalender passt.</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div>
+              <h4>Vorhang auf in Turnhalle oder Aula</h4>
+              <p>Wir bauen unsere Bühne in ca. 60 Minuten auf. Alles, was wir brauchen, ist ein ebener Raum und eine Steckdose.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Einladender Abschluss -->
+    <div class="cta-banner">
+      <h2>Neugierig geworden?</h2>
+      <p>
+        Prüfen Sie in weniger als einer Minute ganz unverbindlich den Preis für Ihre Schule oder fragen Sie Ihren Wunschzeitraum an.
+      </p>
+      <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-white">
+        Zum Preis- & Terminrechner
+      </a>
+      <span class="cta-subnote">Kostenlos & unverbindlich · Gerne beraten wir Sie auch persönlich am Telefon</span>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
+      <a href="https://theater-maskara.de" target="_blank" rel="noopener">Zur Hauptseite</a> ·
+      <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener">Schulanfrage starten</a>
+    </p>
+  </footer>
+
+  <script>
+    function filterShows(category, btn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.show-card').forEach(card => {
+        const cats = card.getAttribute('data-category');
+        if (category === 'alle' || cats.includes(category)) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
