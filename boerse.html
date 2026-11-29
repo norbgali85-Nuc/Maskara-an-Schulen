@@ -242,7 +242,7 @@
     }
 
     .slot-date {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--maskara-red);
@@ -251,7 +251,7 @@
 
     .slot-title {
       font-family: 'Fraunces', serif;
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--ink);
       line-height: 1.2;
     }
@@ -263,6 +263,8 @@
       padding: 0.55rem 0.7rem;
       border-radius: 10px;
     }
+
+    .slot-meta p + p { margin-top: 0.25rem; }
 
     .btn-red {
       display: inline-flex;
@@ -307,8 +309,6 @@
       color: var(--muted);
       margin-bottom: 0.85rem;
     }
-
-    .info-box a.inline-link { color: var(--maskara-red); font-weight: 700; }
 
     .dark-note {
       background: #4A2511;
@@ -372,7 +372,7 @@
       <span class="eyebrow">Weiherhaus Theater · Ortenburg</span>
       <h1>Spieltag-Börse für ortsnahe Gruppen</h1>
       <p>
-        Für Schulen, Vorschulen und Gruppen aus der Region: freie Plätze oder gemeinsame Spieltage im Weiherhaus Theater – oder direkt eine eigene Terminanfrage starten.
+        Für kleine Schulen, Kindergärten und Gruppen: Schließen Sie sich bestehenden Vorstellungen im Weiherhaus Theater Ortenburg an oder fragen Sie freie Zusatzvorstellungen am selben Spieltag an.
       </p>
     </section>
 
@@ -380,8 +380,8 @@
       <div class="wh-banner">
         <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="wh-logo" onerror="this.style.display='none'">
         <div>
-          <h2>Holzbühne am Weiher (Kamm 15C, Ortenburg)</h2>
-          <p>Ideal für kleinere Klassen oder Gruppen aus der Umgebung, die einen gemeinsamen Vormittag im Theater verbringen möchten.</p>
+          <h2>Weiherhaus Theater Ortenburg</h2>
+          <p>Kontakt: <a href="tel:+4985422415" style="color:inherit;font-weight:700;">08542 / 2415</a> · Mo–Fr 09:00 bis 14:00 Uhr</p>
         </div>
       </div>
     </section>
@@ -391,48 +391,101 @@
         <div class="slot-card">
           <div>
             <div class="slot-top">
-              <div class="slot-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
+              <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
               <div>
-                <div class="slot-date">Spieltag Weiherhaus · Auf Anfrage</div>
-                <h2 class="slot-title">Die Zauberflöte (3 Spieler)</h2>
+                <div class="slot-date">Mo, 05. Juli 2027 · Plätze frei</div>
+                <h2 class="slot-title">Das Glückskind</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <strong>Ort:</strong> Weiherhaus Theater, Ortenburg · <strong>Für:</strong> Klassen &amp; Gruppen aus der Umgebung
+              <p><strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr</p>
+              <p><strong>Kapazität:</strong> Noch ca. 135 freie Plätze für Gruppen &amp; Klassen</p>
             </div>
           </div>
-          <a href="index.html?stueck=zauberfloete&titel=Die%20Zauberfl%C3%B6te&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Die%20Zauberfl%C3%B6te#rechner" class="btn-red">Platz / Spieltag anfragen →</a>
+          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2005.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind%20(09:15%20/%2010:45%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
         </div>
 
         <div class="slot-card">
           <div>
             <div class="slot-top">
-              <div class="slot-avatar"><img src="Info-G.webp" alt="Solostück"></div>
+              <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
               <div>
-                <div class="slot-date">Spieltag Weiherhaus · Auf Anfrage</div>
-                <h2 class="slot-title">Solostück (1 Schauspieler)</h2>
+                <div class="slot-date">Di, 06. Juli 2027 · 2. Vorstellung möglich</div>
+                <h2 class="slot-title">Das Glückskind</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <strong>Ort:</strong> Weiherhaus Theater, Ortenburg · <strong>Für:</strong> Kleine Schulen &amp; Vorschulgruppen
+              <p><strong>09:00 Uhr:</strong> Noch ca. 25 Restplätze</p>
+              <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
             </div>
           </div>
-          <a href="index.html?stueck=solo&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Solost%C3%BCck#rechner" class="btn-red">Platz / Spieltag anfragen →</a>
+          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Di,%2006.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind#rechner" class="btn-red">Diesen Termin anfragen →</a>
+        </div>
+
+        <div class="slot-card">
+          <div>
+            <div class="slot-top">
+              <div class="slot-avatar"><img src="Info-B.webp" alt="Die Prinzessin auf dem Baum"></div>
+              <div>
+                <div class="slot-date">Mo, 12. Juli 2027 · Plätze &amp; Zusatztermin</div>
+                <h2 class="slot-title">Die Prinzessin auf dem Baum</h2>
+              </div>
+            </div>
+            <div class="slot-meta" style="margin-top:0.75rem;">
+              <p><strong>09:30 Uhr:</strong> ca. 60 Plätze frei</p>
+              <p><strong>Zusatztermin:</strong> Um 11:00 Uhr weitere Vorstellung bis 180 Kinder möglich</p>
+            </div>
+          </div>
+          <a href="index.html?stueck=solo&titel=Die%20Prinzessin%20auf%20dem%20Baum&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2012.%20Juli%202027%20%E2%80%93%20Die%20Prinzessin%20auf%20dem%20Baum%20(09:30%20/%2011:00%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
+        </div>
+
+        <div class="slot-card">
+          <div>
+            <div class="slot-top">
+              <div class="slot-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
+              <div>
+                <div class="slot-date">Mo, 19. Juli 2027 · Plätze frei</div>
+                <h2 class="slot-title">Die Zauberflöte</h2>
+              </div>
+            </div>
+            <div class="slot-meta" style="margin-top:0.75rem;">
+              <p><strong>Vorstellungen:</strong> 09:15 &amp; 13:15 Uhr</p>
+              <p><strong>Kapazität:</strong> Noch ca. 100 freie Plätze für Gruppen &amp; Klassen</p>
+            </div>
+          </div>
+          <a href="index.html?stueck=zauberfloete&titel=Die%20Zauberfl%C3%B6te&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2019.%20Juli%202027%20%E2%80%93%20Die%20Zauberfl%C3%B6te%20(09:15%20/%2013:15%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
+        </div>
+
+        <div class="slot-card">
+          <div>
+            <div class="slot-top">
+              <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
+              <div>
+                <div class="slot-date">Do, 22. Juli 2027 · 2. Vorstellung möglich</div>
+                <h2 class="slot-title">Das Glückskind</h2>
+              </div>
+            </div>
+            <div class="slot-meta" style="margin-top:0.75rem;">
+              <p><strong>09:00 Uhr:</strong> Noch ca. 25 Restplätze</p>
+              <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
+            </div>
+          </div>
+          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Do,%2022.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind#rechner" class="btn-red">Diesen Termin anfragen →</a>
         </div>
       </div>
     </section>
 
     <section>
       <div class="info-box">
-        <h2>Nichts Passendes dabei? Eigene Terminanfrage starten</h2>
+        <h2>Kein passender Spieltag dabei? Eigene Terminanfrage starten</h2>
         <p>
-          Wenn aktuell kein passender Spieltag gelistet ist, können Sie direkt im Formular auf der Startseite Ihr gewünschtes Stück und Ihren Wunschtermin eintragen.
+          Wenn aktuell kein passender Spieltag dabei ist, starten Sie direkt im Formular auf der Startseite Ihr gewünschtes Stück und Ihren Wunschtermin.
         </p>
         <a href="index.html#rechner" class="btn-red">Direkt zur Terminanfrage →</a>
       </div>
 
       <div class="dark-note">
-        <h2>Bus- oder Eintrittskosten mit anderer Gruppe teilen?</h2>
+        <h2>Kosten oder Bus mit anderer Gruppe teilen?</h2>
         <p>
           Wenn Sie mit einer kleinen Gruppe anreisen und Kosten teilen möchten, schreiben Sie Ihren Ort und ungefähren Zeitraum einfach in die <em>Besonderen Anmerkungen</em> im Formular oder rufen Sie uns an: <a href="tel:+4985422415">08542 / 2415</a> (Mo–Fr 09:00–14:00 Uhr).
         </p>
