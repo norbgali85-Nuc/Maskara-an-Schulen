@@ -157,7 +157,7 @@
 
     .hero p {
       font-size: 0.98rem;
-      max-width: 660px;
+      max-width: 680px;
       color: rgba(255, 255, 255, 0.95);
     }
 
@@ -298,7 +298,6 @@
       background: var(--maskara-orange);
     }
 
-    /* Börsen-Buchungsformular */
     .boerse-shell {
       width: 100%;
       max-width: 640px;
@@ -449,7 +448,7 @@
     .fill-status {
       font-size: 0.78rem;
       color: var(--muted);
-      margin-top: 0.32rem;
+      margin-top: 0.35rem;
       min-height: 1.1em;
     }
 
@@ -564,9 +563,9 @@
 
     <section class="hero">
       <span class="eyebrow">Weiherhaus Theater · Ortenburg</span>
-      <h1>Spieltag-Börse: Plätze sichern oder Zusatzvorstellung anfragen</h1>
+      <h1>Spieltag-Börse: Bestehende Vorstellungen auffüllen</h1>
       <p>
-        Wählen Sie unten einen bestehenden Spieltag im Weiherhaus Theater – ohne eigene Wunschtermine. Sie können eine Gruppengröße eingeben oder mit einem Klick komplett auffüllen.
+        Wir trennen Gruppen nicht und füllen immer zuerst bestehende Vorstellungen auf. Reicht ein Termin nicht, öffnen wir eine 2. Aufführung oder einen neuen Gig – außer eine einzelne Gruppe ist so groß für 2 Vorstellungen.
       </p>
     </section>
 
@@ -593,7 +592,7 @@
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
               <p><strong>Freie Plätze:</strong> ca. 135 Plätze frei</p>
-              <p>Für Gruppen, Klassen oder komplettes Auffüllen der freien Plätze.</p>
+              <p>Erst bestehende Plätze auffüllen; für mehr Gruppen 2. Vorstellung oder neuer Gig.</p>
             </div>
           </div>
           <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-05">Diesen Termin wählen</button>
@@ -609,7 +608,7 @@
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze frei</p>
+              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze zuerst auffüllen</p>
               <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn ab 10:45 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
@@ -626,7 +625,7 @@
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>09:30 Uhr:</strong> ca. 60 Plätze frei</p>
+              <p><strong>09:30 Uhr:</strong> ca. 60 Plätze zuerst auffüllen</p>
               <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn um 11:00 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
@@ -644,7 +643,7 @@
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
               <p><strong>Freie Plätze:</strong> ca. 100 Plätze frei</p>
-              <p>Für Gruppen, Klassen oder komplettes Auffüllen der freien Plätze.</p>
+              <p>Erst bestehende Plätze auffüllen; für mehr Gruppen 2. Vorstellung oder neuer Gig.</p>
             </div>
           </div>
           <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-19">Diesen Termin wählen</button>
@@ -660,7 +659,7 @@
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze frei</p>
+              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze zuerst auffüllen</p>
               <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn ab 10:45 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
@@ -673,10 +672,9 @@
       <div class="boerse-shell">
         <div class="boerse-head">
           <h2>Börsen-Buchung für gewählten Termin</h2>
-          <p>Wunschtermine entfallen hier – Sie buchen direkt auf den ausgewählten Spieltag.</p>
+          <p>Wunschtermine entfallen hier – erst bestehende Vorstellung auffüllen, sonst 2. Aufführung oder neuer Gig.</p>
         </div>
 
-        <!-- 1. Gewählter Termin + freie Plätze bzw. frühester Beginn 2. Aufführung -->
         <div class="selected-banner" aria-live="polite">
           <div class="selected-kicker">1. Gewählter Spieltag im Weiherhaus Theater</div>
           <div class="selected-main" id="banner-main">Mo, 05. Juli 2027 · Das Glückskind</div>
@@ -690,14 +688,13 @@
           <input type="hidden" id="boerse-modus-input" name="buchungsmodus" value="Gruppengröße">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <!-- 2. Gruppengröße oder Komplett auffüllen -->
           <div class="form-group">
-            <label for="boerse-kinder">2. Gruppengröße oder komplett auffüllen *</label>
+            <label for="boerse-kinder">2. Gruppengröße oder Vorstellung auffüllen *</label>
             <div class="size-row">
-              <input type="number" id="boerse-kinder" name="kinderzahl" min="1" max="180" required placeholder="z. B. 25">
-              <button type="button" class="btn-fill" id="btn-komplett-auffuellen">Komplett auffüllen (135)</button>
+              <input type="number" id="boerse-kinder" name="kinderzahl" min="1" max="500" required placeholder="z. B. 25">
+              <button type="button" class="btn-fill" id="btn-komplett-auffuellen">Vorstellung auffüllen (135)</button>
             </div>
-            <div class="fill-status" id="fill-status">Geben Sie Ihre Gruppengröße ein oder nutzen Sie „Komplett auffüllen“.</div>
+            <div class="fill-status" id="fill-status">Gruppengröße eingeben oder bestehende Vorstellung komplett auffüllen.</div>
           </div>
 
           <div class="form-group">
@@ -721,8 +718,8 @@
           </div>
 
           <div class="form-group">
-            <label for="boerse-anmerkungen">Anmerkungen zur Gruppe oder Aufführung</label>
-            <textarea id="boerse-anmerkungen" name="anmerkungen" placeholder="z. B. gewünschte Uhrzeit, Restplätze oder Zusatzaufführung..."></textarea>
+            <label for="boerse-anmerkungen">Anmerkungen (z. B. 2. Aufführung, neuer Gig oder große Gruppe)</label>
+            <textarea id="boerse-anmerkungen" name="anmerkungen" placeholder="z. B. ob 2. Aufführung/neuer Gig gewünscht oder Gruppe auf 2 Vorstellungen aufzuteilen ist..."></textarea>
           </div>
 
           <div class="checkbox-group">
@@ -768,45 +765,50 @@
           stueck: 'Das Glückskind',
           formValue: 'Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)',
           infoText: 'ca. 135 freie Plätze (Vorstellungen um 09:15 & 10:45 Uhr)',
-          fillCount: 135,
-          fillButtonText: 'Komplett auffüllen (135)',
-          hintDefault: 'Noch ca. 135 freie Plätze – Gruppengröße eingeben oder komplett auffüllen.'
+          firstFree: 135,
+          secondStart: '',
+          fillButtonText: 'Vorstellung auffüllen (135)',
+          hintDefault: 'Noch ca. 135 freie Plätze – erst bestehende Plätze auffüllen, sonst 2. Vorstellung oder neuer Gig.'
         },
         '2027-07-06': {
           label: 'Di, 06. Juli 2027 · Das Glückskind',
           stueck: 'Das Glückskind',
           formValue: 'Di, 06. Juli 2027 – Das Glückskind (09:00 Uhr ca. 25 Restplätze / 2. Aufführung ab 10:45 Uhr)',
           infoText: '09:00 Uhr: ca. 25 Restplätze · Frühester Beginn 2. Aufführung: ab 10:45 Uhr (bis 180 Kinder)',
-          fillCount: 180,
-          fillButtonText: 'Zusatzaufführung voll (180)',
-          hintDefault: 'Frühester Beginn der 2. Aufführung ab 10:45 Uhr (bis 180 Kinder) oder Restplätze anfragen.'
+          firstFree: 25,
+          secondStart: 'ab 10:45 Uhr',
+          fillButtonText: 'Restplätze auffüllen (25)',
+          hintDefault: 'Zuerst ca. 25 Restplätze (09:00 Uhr) auffüllen – frühester Beginn 2. Aufführung ab 10:45 Uhr (bis 180 Kinder).'
         },
         '2027-07-12': {
           label: 'Mo, 12. Juli 2027 · Die Prinzessin auf dem Baum',
           stueck: 'Die Prinzessin auf dem Baum',
           formValue: 'Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 Uhr ca. 60 frei / 2. Aufführung um 11:00 Uhr)',
           infoText: '09:30 Uhr: ca. 60 Plätze frei · Frühester Beginn 2. Aufführung: um 11:00 Uhr (bis 180 Kinder)',
-          fillCount: 180,
-          fillButtonText: 'Zusatzaufführung voll (180)',
-          hintDefault: 'ca. 60 Plätze um 09:30 Uhr frei · Frühester Beginn 2. Aufführung um 11:00 Uhr (bis 180 Kinder).'
+          firstFree: 60,
+          secondStart: 'um 11:00 Uhr',
+          fillButtonText: 'Vorstellung auffüllen (60)',
+          hintDefault: 'Zuerst ca. 60 Plätze (09:30 Uhr) auffüllen – frühester Beginn 2. Aufführung um 11:00 Uhr (bis 180 Kinder).'
         },
         '2027-07-19': {
           label: 'Mo, 19. Juli 2027 · Die Zauberflöte',
           stueck: 'Die Zauberflöte',
           formValue: 'Mo, 19. Juli 2027 – Die Zauberflöte (09:15 / 13:15 Uhr)',
           infoText: 'ca. 100 freie Plätze (Vorstellungen um 09:15 & 13:15 Uhr)',
-          fillCount: 100,
-          fillButtonText: 'Komplett auffüllen (100)',
-          hintDefault: 'Noch ca. 100 freie Plätze – Gruppengröße eingeben oder komplett auffüllen.'
+          firstFree: 100,
+          secondStart: '',
+          fillButtonText: 'Vorstellung auffüllen (100)',
+          hintDefault: 'Noch ca. 100 freie Plätze – erst bestehende Plätze auffüllen, sonst 2. Vorstellung oder neuer Gig.'
         },
         '2027-07-22': {
           label: 'Do, 22. Juli 2027 · Das Glückskind',
           stueck: 'Das Glückskind',
           formValue: 'Do, 22. Juli 2027 – Das Glückskind (09:00 Uhr ca. 25 Restplätze / 2. Aufführung ab 10:45 Uhr)',
           infoText: '09:00 Uhr: ca. 25 Restplätze · Frühester Beginn 2. Aufführung: ab 10:45 Uhr (bis 180 Kinder)',
-          fillCount: 180,
-          fillButtonText: 'Zusatzaufführung voll (180)',
-          hintDefault: 'Frühester Beginn der 2. Aufführung ab 10:45 Uhr (bis 180 Kinder) oder Restplätze anfragen.'
+          firstFree: 25,
+          secondStart: 'ab 10:45 Uhr',
+          fillButtonText: 'Restplätze auffüllen (25)',
+          hintDefault: 'Zuerst ca. 25 Restplätze (09:00 Uhr) auffüllen – frühester Beginn 2. Aufführung ab 10:45 Uhr (bis 180 Kinder).'
         }
       };
 
@@ -815,6 +817,26 @@
       var fillBtn = document.getElementById('btn-komplett-auffuellen');
       var fillStatus = document.getElementById('fill-status');
       var modusInput = document.getElementById('boerse-modus-input');
+
+      function evaluateCount(n, slot) {
+        if (!n || n <= 0) {
+          modusInput.value = 'Gruppengröße';
+          fillStatus.textContent = slot.hintDefault;
+          return;
+        }
+        if (n <= slot.firstFree) {
+          modusInput.value = 'Vorstellung auffüllen (' + n + ' von ' + slot.firstFree + ' frei)';
+          fillStatus.textContent = 'Passt in bestehende freie Plätze (keine Trennung nötig).';
+        } else if (n <= 180) {
+          modusInput.value = '2. Aufführung / neuer Gig (' + n + ' Kinder)';
+          fillStatus.textContent = slot.secondStart
+            ? 'Übersteigt freie Plätze – 2. Aufführung ' + slot.secondStart + ' oder neuer Gig (Gruppen werden nicht getrennt).'
+            : 'Übersteigt freie Plätze – 2. Vorstellung oder neuer Gig wird geprüft (Gruppen werden nicht getrennt).';
+        } else {
+          modusInput.value = 'Große Gruppe für 2 Vorstellungen (' + n + ' Kinder)';
+          fillStatus.textContent = 'Große Gruppe für 2 Vorstellungen (bis 180 je Vorstellung) – wir planen passend für Sie.';
+        }
+      }
 
       function applySlot(slotId, shouldScroll) {
         var slot = SLOTS[slotId];
@@ -832,8 +854,9 @@
 
         fillBtn.textContent = slot.fillButtonText;
         fillBtn.classList.remove('active');
-        modusInput.value = 'Gruppengröße';
-        fillStatus.textContent = slot.hintDefault;
+
+        var currentN = parseInt(kinderInput.value, 10) || 0;
+        evaluateCount(currentN, slot);
 
         if (shouldScroll) {
           var target = document.getElementById('boerse-formular');
@@ -856,16 +879,18 @@
         fillBtn.addEventListener('click', function () {
           var slot = SLOTS[currentSlotId];
           if (!slot) return;
-          kinderInput.value = String(slot.fillCount);
+          kinderInput.value = String(slot.firstFree);
           fillBtn.classList.add('active');
-          modusInput.value = 'Komplett auffüllen (' + slot.fillCount + ')';
-          fillStatus.textContent = 'Auf ' + slot.fillCount + ' gesetzt – bei Bedarf können Sie die Zahl direkt im Feld anpassen.';
+          modusInput.value = 'Vorstellung komplett auffüllen (' + slot.firstFree + ')';
+          fillStatus.textContent = 'Auf ' + slot.firstFree + ' freie Plätze gesetzt – bei Bedarf können Sie die Zahl im Feld ändern.';
           kinderInput.focus();
         });
 
         kinderInput.addEventListener('input', function () {
           fillBtn.classList.remove('active');
-          modusInput.value = 'Gruppengröße';
+          var slot = SLOTS[currentSlotId];
+          var n = parseInt(this.value, 10) || 0;
+          evaluateCount(n, slot);
         });
       }
 
