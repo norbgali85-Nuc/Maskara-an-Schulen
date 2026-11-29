@@ -132,9 +132,10 @@
       .container { padding: 0 1.25rem; }
     }
 
+    section[id] { scroll-margin-top: 88px; }
     section { padding: 1.35rem 0; }
 
-    .hero { padding: 1.5rem 0 0.7rem; }
+    .hero { padding: 1.5rem 0 0.6rem; }
 
     .eyebrow {
       display: inline-block;
@@ -156,7 +157,7 @@
 
     .hero p {
       font-size: 0.98rem;
-      max-width: 650px;
+      max-width: 660px;
       color: rgba(255, 255, 255, 0.95);
     }
 
@@ -164,7 +165,7 @@
       background: var(--cream);
       color: var(--ink);
       border-radius: 20px;
-      padding: 1.15rem 1rem;
+      padding: 1.1rem 1rem;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
       border-left: 6px solid var(--maskara-red);
       display: flex;
@@ -174,7 +175,7 @@
     }
 
     @media (min-width: 640px) {
-      .wh-banner { padding: 1.35rem 1.6rem; }
+      .wh-banner { padding: 1.25rem 1.5rem; }
     }
 
     .wh-logo {
@@ -185,9 +186,9 @@
     }
 
     .wh-banner h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: var(--maskara-red);
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.15rem;
     }
 
     .wh-banner p {
@@ -216,6 +217,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .slot-card.active-slot {
+      border-top-color: var(--maskara-orange);
+      box-shadow: 0 0 0 3px var(--gold), 0 14px 28px rgba(0, 0, 0, 0.24);
     }
 
     .slot-top {
@@ -242,7 +249,7 @@
     }
 
     .slot-date {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--maskara-red);
@@ -260,11 +267,11 @@
       font-size: 0.85rem;
       color: var(--muted);
       background: var(--sand);
-      padding: 0.55rem 0.7rem;
+      padding: 0.6rem 0.75rem;
       border-radius: 10px;
     }
 
-    .slot-meta p + p { margin-top: 0.25rem; }
+    .slot-meta p + p { margin-top: 0.28rem; }
 
     .btn-red {
       display: inline-flex;
@@ -275,40 +282,222 @@
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.9rem;
       padding: 0.65rem 1rem;
       border-radius: 10px;
+      border: none;
+      cursor: pointer;
       transition: background 0.15s ease;
     }
 
     .btn-red:hover { background: var(--maskara-red-dark); }
 
-    .info-box {
+    .slot-card.active-slot .btn-red {
+      background: var(--maskara-orange);
+    }
+
+    /* Börsen-Buchungsformular */
+    .boerse-shell {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
       background: var(--cream);
       color: var(--ink);
-      border-radius: var(--radius);
-      padding: 1.15rem 1rem;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
-      border-top: 4px solid var(--maskara-orange);
-      margin-bottom: 0.95rem;
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      border-top: 6px solid var(--maskara-red);
     }
 
-    @media (min-width: 640px) {
-      .info-box { padding: 1.35rem 1.5rem; }
+    .boerse-head {
+      padding: 1.15rem 1rem 0.4rem;
     }
 
-    .info-box h2 {
-      font-size: 1.18rem;
+    @media (min-width: 600px) {
+      .boerse-head { padding: 1.35rem 1.4rem 0.45rem; }
+    }
+
+    .boerse-head h2 {
       color: var(--maskara-red);
-      margin-bottom: 0.3rem;
+      font-size: clamp(1.32rem, 4.5vw, 1.72rem);
+      margin-bottom: 0.25rem;
     }
 
-    .info-box p {
-      font-size: 0.9rem;
+    .boerse-head p {
+      font-size: 0.88rem;
       color: var(--muted);
-      margin-bottom: 0.85rem;
     }
+
+    .selected-banner {
+      margin: 0.85rem 1rem 0;
+      background: var(--maskara-red);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    @media (min-width: 600px) {
+      .selected-banner { margin: 0.95rem 1.4rem 0; padding: 1.05rem 1.2rem; }
+    }
+
+    .selected-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.2rem;
+    }
+
+    .selected-main {
+      font-family: 'Fraunces', serif;
+      font-size: 1.18rem;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .selected-info {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .boerse-shell form {
+      padding: 1.1rem 1rem 1.35rem;
+    }
+
+    @media (min-width: 600px) {
+      .boerse-shell form { padding: 1.2rem 1.4rem 1.5rem; }
+    }
+
+    .form-group {
+      margin-bottom: 0.95rem;
+      width: 100%;
+    }
+
+    .boerse-shell label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .size-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 500px) {
+      .size-row {
+        flex-direction: row;
+        align-items: stretch;
+      }
+    }
+
+    .boerse-shell input,
+    .boerse-shell textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.68rem 0.8rem;
+      background: var(--white);
+      border: 1.5px solid #CBBFA8;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .boerse-shell input[type=number]::-webkit-inner-spin-button,
+    .boerse-shell input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    .boerse-shell input[type=number] { -moz-appearance: textfield; }
+    .boerse-shell textarea { resize: vertical; min-height: 70px; }
+
+    .boerse-shell input:focus,
+    .boerse-shell textarea:focus {
+      outline: none;
+      border-color: var(--maskara-red);
+    }
+
+    .btn-fill {
+      min-height: 44px;
+      padding: 0.65rem 0.95rem;
+      background: var(--sand);
+      color: var(--maskara-red);
+      border: 1.5px solid var(--maskara-red);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-fill:hover,
+    .btn-fill.active {
+      background: var(--maskara-red);
+      color: var(--white);
+    }
+
+    .fill-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.32rem;
+      min-height: 1.1em;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.85rem 0 0.95rem;
+      background: var(--sand);
+      padding: 0.68rem 0.75rem;
+      border-radius: 10px;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      min-height: 20px;
+      margin-top: 1px;
+      accent-color: var(--maskara-red);
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .contact-footer-note {
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--sand);
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-footer-note a { color: var(--maskara-red); font-weight: 700; }
+
+    .privacy-note {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .privacy-note a { color: var(--maskara-red); }
 
     .dark-note {
       background: #4A2511;
@@ -316,6 +505,8 @@
       border-radius: var(--radius);
       padding: 1.15rem 1rem;
       border-top: 4px solid #F59E0B;
+      max-width: 640px;
+      margin: 0 auto;
     }
 
     @media (min-width: 640px) {
@@ -323,7 +514,7 @@
     }
 
     .dark-note h2 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       color: var(--gold);
       margin-bottom: 0.3rem;
     }
@@ -334,6 +525,8 @@
     }
 
     .dark-note a { color: var(--gold); font-weight: 700; }
+
+    .hidden { display: none !important; }
 
     footer {
       background: var(--maskara-red-dark);
@@ -361,7 +554,8 @@
       <nav class="menu-nav" aria-label="Seitenmenü">
         <a href="index.html#stuecke" class="menu-link">Stücke</a>
         <a href="index.html#ablauf" class="menu-link">Ablauf</a>
-        <a href="index.html#rechner" class="nav-cta">Rechner &amp; Anfrage</a>
+        <a href="#boerse-formular" class="menu-link">Börsen-Anfrage</a>
+        <a href="index.html#rechner" class="nav-cta">Eigener Wunschtermin</a>
       </nav>
     </div>
   </header>
@@ -370,9 +564,9 @@
 
     <section class="hero">
       <span class="eyebrow">Weiherhaus Theater · Ortenburg</span>
-      <h1>Spieltag-Börse für ortsnahe Gruppen</h1>
+      <h1>Spieltag-Börse: Plätze sichern oder Zusatzvorstellung anfragen</h1>
       <p>
-        Für kleine Schulen, Kindergärten und Gruppen: Schließen Sie sich bestehenden Vorstellungen im Weiherhaus Theater Ortenburg an oder fragen Sie freie Zusatzvorstellungen am selben Spieltag an.
+        Wählen Sie unten einen bestehenden Spieltag im Weiherhaus Theater – ohne eigene Wunschtermine. Sie können eine Gruppengröße eingeben oder mit einem Klick komplett auffüllen.
       </p>
     </section>
 
@@ -381,113 +575,176 @@
         <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="wh-logo" onerror="this.style.display='none'">
         <div>
           <h2>Weiherhaus Theater Ortenburg</h2>
-          <p>Kontakt: <a href="tel:+4985422415" style="color:inherit;font-weight:700;">08542 / 2415</a> · Mo–Fr 09:00 bis 14:00 Uhr</p>
+          <p>Rückfragen &amp; Koordination: <a href="tel:+4985422415" style="color:inherit;font-weight:700;">08542 / 2415</a> · Mo–Fr 09:00 bis 14:00 Uhr</p>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="spieltage">
       <div class="slot-grid">
-        <div class="slot-card">
+        <article class="slot-card active-slot" data-slot-id="2027-07-05">
           <div>
             <div class="slot-top">
               <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
               <div>
-                <div class="slot-date">Mo, 05. Juli 2027 · Plätze frei</div>
+                <div class="slot-date">Mo, 05. Juli 2027 · 09:15 &amp; 10:45 Uhr</div>
                 <h2 class="slot-title">Das Glückskind</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr</p>
-              <p><strong>Kapazität:</strong> Noch ca. 135 freie Plätze für Gruppen &amp; Klassen</p>
+              <p><strong>Freie Plätze:</strong> ca. 135 Plätze frei</p>
+              <p>Für Gruppen, Klassen oder komplettes Auffüllen der freien Plätze.</p>
             </div>
           </div>
-          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2005.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind%20(09:15%20/%2010:45%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
-        </div>
+          <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-05">Diesen Termin wählen</button>
+        </article>
 
-        <div class="slot-card">
+        <article class="slot-card" data-slot-id="2027-07-06">
           <div>
             <div class="slot-top">
               <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
               <div>
-                <div class="slot-date">Di, 06. Juli 2027 · 2. Vorstellung möglich</div>
+                <div class="slot-date">Di, 06. Juli 2027 · 09:00 Uhr &amp; Zusatztermin</div>
                 <h2 class="slot-title">Das Glückskind</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>09:00 Uhr:</strong> Noch ca. 25 Restplätze</p>
-              <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
+              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze frei</p>
+              <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn ab 10:45 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
-          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Di,%2006.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind#rechner" class="btn-red">Diesen Termin anfragen →</a>
-        </div>
+          <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-06">Diesen Termin wählen</button>
+        </article>
 
-        <div class="slot-card">
+        <article class="slot-card" data-slot-id="2027-07-12">
           <div>
             <div class="slot-top">
               <div class="slot-avatar"><img src="Info-B.webp" alt="Die Prinzessin auf dem Baum"></div>
               <div>
-                <div class="slot-date">Mo, 12. Juli 2027 · Plätze &amp; Zusatztermin</div>
+                <div class="slot-date">Mo, 12. Juli 2027 · 09:30 Uhr &amp; Zusatztermin</div>
                 <h2 class="slot-title">Die Prinzessin auf dem Baum</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
               <p><strong>09:30 Uhr:</strong> ca. 60 Plätze frei</p>
-              <p><strong>Zusatztermin:</strong> Um 11:00 Uhr weitere Vorstellung bis 180 Kinder möglich</p>
+              <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn um 11:00 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
-          <a href="index.html?stueck=solo&titel=Die%20Prinzessin%20auf%20dem%20Baum&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2012.%20Juli%202027%20%E2%80%93%20Die%20Prinzessin%20auf%20dem%20Baum%20(09:30%20/%2011:00%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
-        </div>
+          <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-12">Diesen Termin wählen</button>
+        </article>
 
-        <div class="slot-card">
+        <article class="slot-card" data-slot-id="2027-07-19">
           <div>
             <div class="slot-top">
               <div class="slot-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
               <div>
-                <div class="slot-date">Mo, 19. Juli 2027 · Plätze frei</div>
+                <div class="slot-date">Mo, 19. Juli 2027 · 09:15 &amp; 13:15 Uhr</div>
                 <h2 class="slot-title">Die Zauberflöte</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>Vorstellungen:</strong> 09:15 &amp; 13:15 Uhr</p>
-              <p><strong>Kapazität:</strong> Noch ca. 100 freie Plätze für Gruppen &amp; Klassen</p>
+              <p><strong>Freie Plätze:</strong> ca. 100 Plätze frei</p>
+              <p>Für Gruppen, Klassen oder komplettes Auffüllen der freien Plätze.</p>
             </div>
           </div>
-          <a href="index.html?stueck=zauberfloete&titel=Die%20Zauberfl%C3%B6te&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Mo,%2019.%20Juli%202027%20%E2%80%93%20Die%20Zauberfl%C3%B6te%20(09:15%20/%2013:15%20Uhr)#rechner" class="btn-red">Diesen Termin anfragen →</a>
-        </div>
+          <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-19">Diesen Termin wählen</button>
+        </article>
 
-        <div class="slot-card">
+        <article class="slot-card" data-slot-id="2027-07-22">
           <div>
             <div class="slot-top">
               <div class="slot-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
               <div>
-                <div class="slot-date">Do, 22. Juli 2027 · 2. Vorstellung möglich</div>
+                <div class="slot-date">Do, 22. Juli 2027 · 09:00 Uhr &amp; Zusatztermin</div>
                 <h2 class="slot-title">Das Glückskind</h2>
               </div>
             </div>
             <div class="slot-meta" style="margin-top:0.75rem;">
-              <p><strong>09:00 Uhr:</strong> Noch ca. 25 Restplätze</p>
-              <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
+              <p><strong>09:00 Uhr:</strong> ca. 25 Restplätze frei</p>
+              <p><strong>Mögliche 2. Aufführung:</strong> frühester Beginn ab 10:45 Uhr (bis 180 Kinder)</p>
             </div>
           </div>
-          <a href="index.html?stueck=solo&titel=Das%20Gl%C3%BCckskind&wunsch=Weiherhaus%20Spieltag-B%C3%B6rse:%20Do,%2022.%20Juli%202027%20%E2%80%93%20Das%20Gl%C3%BCckskind#rechner" class="btn-red">Diesen Termin anfragen →</a>
+          <button type="button" class="btn-red select-slot-btn" data-slot="2027-07-22">Diesen Termin wählen</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="boerse-formular">
+      <div class="boerse-shell">
+        <div class="boerse-head">
+          <h2>Börsen-Buchung für gewählten Termin</h2>
+          <p>Wunschtermine entfallen hier – Sie buchen direkt auf den ausgewählten Spieltag.</p>
         </div>
+
+        <!-- 1. Gewählter Termin + freie Plätze bzw. frühester Beginn 2. Aufführung -->
+        <div class="selected-banner" aria-live="polite">
+          <div class="selected-kicker">1. Gewählter Spieltag im Weiherhaus Theater</div>
+          <div class="selected-main" id="banner-main">Mo, 05. Juli 2027 · Das Glückskind</div>
+          <div class="selected-info" id="banner-info">ca. 135 freie Plätze (Vorstellungen um 09:15 &amp; 10:45 Uhr)</div>
+        </div>
+
+        <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="boerse-anfrage">
+          <input type="hidden" id="boerse-termin-input" name="gewaehlter_termin" value="Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)">
+          <input type="hidden" id="boerse-stueck-input" name="stueck_titel" value="Das Glückskind">
+          <input type="hidden" id="boerse-modus-input" name="buchungsmodus" value="Gruppengröße">
+          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+
+          <!-- 2. Gruppengröße oder Komplett auffüllen -->
+          <div class="form-group">
+            <label for="boerse-kinder">2. Gruppengröße oder komplett auffüllen *</label>
+            <div class="size-row">
+              <input type="number" id="boerse-kinder" name="kinderzahl" min="1" max="180" required placeholder="z. B. 25">
+              <button type="button" class="btn-fill" id="btn-komplett-auffuellen">Komplett auffüllen (135)</button>
+            </div>
+            <div class="fill-status" id="fill-status">Geben Sie Ihre Gruppengröße ein oder nutzen Sie „Komplett auffüllen“.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-einrichtung">Schule / Kindergarten / Einrichtung *</label>
+            <input type="text" id="boerse-einrichtung" name="einrichtung" required placeholder="Name der Einrichtung">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-ort">Ort *</label>
+            <input type="text" id="boerse-ort" name="ort" required placeholder="PLZ &amp; Ort">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-email">E-Mail für Bestätigung *</label>
+            <input type="email" id="boerse-email" name="email" required placeholder="ansprechpartner@einrichtung.de">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-telefon">Telefonnummer</label>
+            <input type="tel" id="boerse-telefon" name="telefon" placeholder="Für Rückfragen (optional)">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-anmerkungen">Anmerkungen zur Gruppe oder Aufführung</label>
+            <textarea id="boerse-anmerkungen" name="anmerkungen" placeholder="z. B. gewünschte Uhrzeit, Restplätze oder Zusatzaufführung..."></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="boerse-erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+            <label for="boerse-erinnerung">Ja, bitte erinnern Sie mich im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung. (Jederzeit widerrufbar)</label>
+          </div>
+
+          <div class="contact-footer-note">
+            Direkt abstimmen? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum &amp; Datenschutz</a>.</p>
+          <button type="submit" class="btn-red">Anfrage an die Spieltag-Börse senden</button>
+        </form>
       </div>
     </section>
 
     <section>
-      <div class="info-box">
-        <h2>Kein passender Spieltag dabei? Eigene Terminanfrage starten</h2>
-        <p>
-          Wenn aktuell kein passender Spieltag dabei ist, starten Sie direkt im Formular auf der Startseite Ihr gewünschtes Stück und Ihren Wunschtermin.
-        </p>
-        <a href="index.html#rechner" class="btn-red">Direkt zur Terminanfrage →</a>
-      </div>
-
       <div class="dark-note">
-        <h2>Kosten oder Bus mit anderer Gruppe teilen?</h2>
+        <h2>Kein passender Spieltag im Weiherhaus dabei?</h2>
         <p>
-          Wenn Sie mit einer kleinen Gruppe anreisen und Kosten teilen möchten, schreiben Sie Ihren Ort und ungefähren Zeitraum einfach in die <em>Besonderen Anmerkungen</em> im Formular oder rufen Sie uns an: <a href="tel:+4985422415">08542 / 2415</a> (Mo–Fr 09:00–14:00 Uhr).
+          Für eigene Wunschtermine an Ihrer Schule oder ein anderes Stück nutzen Sie direkt unseren <a href="index.html#rechner">Preisrechner &amp; Terminanfrage</a> oder rufen Sie uns an unter <a href="tel:+4985422415">08542 / 2415</a>.
         </p>
       </div>
     </section>
@@ -502,6 +759,119 @@
       <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum &amp; Datenschutz</a>
     </p>
   </footer>
+
+  <script>
+    (function () {
+      var SLOTS = {
+        '2027-07-05': {
+          label: 'Mo, 05. Juli 2027 · Das Glückskind',
+          stueck: 'Das Glückskind',
+          formValue: 'Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)',
+          infoText: 'ca. 135 freie Plätze (Vorstellungen um 09:15 & 10:45 Uhr)',
+          fillCount: 135,
+          fillButtonText: 'Komplett auffüllen (135)',
+          hintDefault: 'Noch ca. 135 freie Plätze – Gruppengröße eingeben oder komplett auffüllen.'
+        },
+        '2027-07-06': {
+          label: 'Di, 06. Juli 2027 · Das Glückskind',
+          stueck: 'Das Glückskind',
+          formValue: 'Di, 06. Juli 2027 – Das Glückskind (09:00 Uhr ca. 25 Restplätze / 2. Aufführung ab 10:45 Uhr)',
+          infoText: '09:00 Uhr: ca. 25 Restplätze · Frühester Beginn 2. Aufführung: ab 10:45 Uhr (bis 180 Kinder)',
+          fillCount: 180,
+          fillButtonText: 'Zusatzaufführung voll (180)',
+          hintDefault: 'Frühester Beginn der 2. Aufführung ab 10:45 Uhr (bis 180 Kinder) oder Restplätze anfragen.'
+        },
+        '2027-07-12': {
+          label: 'Mo, 12. Juli 2027 · Die Prinzessin auf dem Baum',
+          stueck: 'Die Prinzessin auf dem Baum',
+          formValue: 'Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 Uhr ca. 60 frei / 2. Aufführung um 11:00 Uhr)',
+          infoText: '09:30 Uhr: ca. 60 Plätze frei · Frühester Beginn 2. Aufführung: um 11:00 Uhr (bis 180 Kinder)',
+          fillCount: 180,
+          fillButtonText: 'Zusatzaufführung voll (180)',
+          hintDefault: 'ca. 60 Plätze um 09:30 Uhr frei · Frühester Beginn 2. Aufführung um 11:00 Uhr (bis 180 Kinder).'
+        },
+        '2027-07-19': {
+          label: 'Mo, 19. Juli 2027 · Die Zauberflöte',
+          stueck: 'Die Zauberflöte',
+          formValue: 'Mo, 19. Juli 2027 – Die Zauberflöte (09:15 / 13:15 Uhr)',
+          infoText: 'ca. 100 freie Plätze (Vorstellungen um 09:15 & 13:15 Uhr)',
+          fillCount: 100,
+          fillButtonText: 'Komplett auffüllen (100)',
+          hintDefault: 'Noch ca. 100 freie Plätze – Gruppengröße eingeben oder komplett auffüllen.'
+        },
+        '2027-07-22': {
+          label: 'Do, 22. Juli 2027 · Das Glückskind',
+          stueck: 'Das Glückskind',
+          formValue: 'Do, 22. Juli 2027 – Das Glückskind (09:00 Uhr ca. 25 Restplätze / 2. Aufführung ab 10:45 Uhr)',
+          infoText: '09:00 Uhr: ca. 25 Restplätze · Frühester Beginn 2. Aufführung: ab 10:45 Uhr (bis 180 Kinder)',
+          fillCount: 180,
+          fillButtonText: 'Zusatzaufführung voll (180)',
+          hintDefault: 'Frühester Beginn der 2. Aufführung ab 10:45 Uhr (bis 180 Kinder) oder Restplätze anfragen.'
+        }
+      };
+
+      var currentSlotId = '2027-07-05';
+      var kinderInput = document.getElementById('boerse-kinder');
+      var fillBtn = document.getElementById('btn-komplett-auffuellen');
+      var fillStatus = document.getElementById('fill-status');
+      var modusInput = document.getElementById('boerse-modus-input');
+
+      function applySlot(slotId, shouldScroll) {
+        var slot = SLOTS[slotId];
+        if (!slot) return;
+        currentSlotId = slotId;
+
+        document.querySelectorAll('.slot-card').forEach(function (card) {
+          card.classList.toggle('active-slot', card.getAttribute('data-slot-id') === slotId);
+        });
+
+        document.getElementById('banner-main').textContent = slot.label;
+        document.getElementById('banner-info').textContent = slot.infoText;
+        document.getElementById('boerse-termin-input').value = slot.formValue;
+        document.getElementById('boerse-stueck-input').value = slot.stueck;
+
+        fillBtn.textContent = slot.fillButtonText;
+        fillBtn.classList.remove('active');
+        modusInput.value = 'Gruppengröße';
+        fillStatus.textContent = slot.hintDefault;
+
+        if (shouldScroll) {
+          var target = document.getElementById('boerse-formular');
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setTimeout(function () {
+              if (kinderInput) kinderInput.focus();
+            }, 350);
+          }
+        }
+      }
+
+      document.querySelectorAll('.select-slot-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applySlot(this.getAttribute('data-slot'), true);
+        });
+      });
+
+      if (fillBtn && kinderInput) {
+        fillBtn.addEventListener('click', function () {
+          var slot = SLOTS[currentSlotId];
+          if (!slot) return;
+          kinderInput.value = String(slot.fillCount);
+          fillBtn.classList.add('active');
+          modusInput.value = 'Komplett auffüllen (' + slot.fillCount + ')';
+          fillStatus.textContent = 'Auf ' + slot.fillCount + ' gesetzt – bei Bedarf können Sie die Zahl direkt im Feld anpassen.';
+          kinderInput.focus();
+        });
+
+        kinderInput.addEventListener('input', function () {
+          fillBtn.classList.remove('active');
+          modusInput.value = 'Gruppengröße';
+        });
+      }
+
+      applySlot('2027-07-05', false);
+    })();
+  </script>
 
 </body>
 </html>
