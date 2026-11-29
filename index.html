@@ -10,7 +10,6 @@
   <style>
     :root {
       --maskara-orange: #D26E00;
-      --maskara-orange-deep: #B85D00;
       --maskara-red: #9E1B24;
       --maskara-red-dark: #7A1219;
       --cream: #FFFDF9;
@@ -18,9 +17,7 @@
       --ink: #231F20;
       --muted: #574F4A;
       --white: #FFFFFF;
-      --dark-card: #181818;
-      --input-bg: #2B2B2B;
-      --accent-yellow: #F1C40F;
+      --gold: #FDE68A;
       --radius: 16px;
     }
 
@@ -30,15 +27,13 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--maskara-orange);
       color: var(--white);
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -47,14 +42,14 @@
       line-height: 1.2;
     }
 
-    /* Schlanke Kopfzeile mit präsentem Logo & Menü */
+    /* Kopfzeile mit präsentem Logo & Menü */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--maskara-red);
       border-bottom: 3px solid rgba(0, 0, 0, 0.18);
-      padding: 0.65rem 1.15rem;
+      padding: 0.6rem 1.15rem;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
@@ -65,21 +60,21 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.75rem 1rem;
+      gap: 0.65rem 1rem;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.8rem;
+      gap: 0.75rem;
       text-decoration: none;
       color: var(--white);
     }
 
     .logo-img {
-      height: 68px;
+      height: 64px;
       width: auto;
-      max-width: 190px;
+      max-width: 185px;
       object-fit: contain;
       display: block;
     }
@@ -87,30 +82,28 @@
     .brand-sub {
       font-size: 0.95rem;
       font-weight: 700;
-      color: #FDE68A;
-      letter-spacing: 0.02em;
+      color: var(--gold);
     }
 
     .menu-nav {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.35rem 0.65rem;
+      gap: 0.35rem 0.6rem;
     }
 
     .menu-link {
-      color: rgba(255, 255, 255, 0.92);
+      color: var(--white);
       text-decoration: none;
       font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.4rem 0.65rem;
+      padding: 0.38rem 0.65rem;
       border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .menu-link:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FDE68A;
+      background: rgba(255, 255, 255, 0.15);
+      color: var(--gold);
     }
 
     .nav-cta {
@@ -119,16 +112,9 @@
       text-decoration: none;
       font-weight: 700;
       font-size: 0.85rem;
-      padding: 0.55rem 1rem;
+      padding: 0.52rem 0.95rem;
       border-radius: 999px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
       white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    .nav-cta:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
     }
 
     .container {
@@ -137,46 +123,39 @@
       padding: 0 1.15rem;
     }
 
-    section[id] {
-      scroll-margin-top: 96px;
-    }
+    section[id] { scroll-margin-top: 92px; }
+    section { padding: 1.75rem 0; }
 
-    .hero {
-      padding: 2rem 0 1.5rem;
-    }
+    .hero { padding: 1.85rem 0 1.25rem; }
 
     .eyebrow {
       display: inline-block;
       background: rgba(0, 0, 0, 0.22);
       color: #FEF3C7;
       font-weight: 700;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      padding: 0.35rem 0.8rem;
+      padding: 0.3rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.75rem;
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 5.5vw, 2.85rem);
-      color: var(--white);
-      margin-bottom: 0.85rem;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      font-size: clamp(1.85rem, 5vw, 2.75rem);
+      margin-bottom: 0.75rem;
     }
 
     .hero p {
-      font-size: 1.05rem;
-      color: rgba(255, 255, 255, 0.95);
-      max-width: 650px;
-      margin-bottom: 1.4rem;
+      font-size: 1.02rem;
+      max-width: 640px;
+      margin-bottom: 1.25rem;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.85rem;
+      gap: 0.7rem;
     }
 
     .btn-red {
@@ -188,228 +167,125 @@
       color: var(--white);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.98rem;
-      padding: 0.9rem 1.4rem;
+      font-size: 0.95rem;
+      padding: 0.82rem 1.3rem;
       border-radius: 12px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-      transition: background 0.2s ease, transform 0.15s ease;
+      transition: background 0.15s ease;
       width: 100%;
     }
 
-    .btn-red:hover {
-      background: var(--maskara-red-dark);
-      transform: translateY(-1px);
-    }
+    .btn-red:hover { background: var(--maskara-red-dark); }
 
     .btn-glass {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
       color: var(--white);
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.85rem 1.35rem;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.25rem;
       border-radius: 12px;
       width: 100%;
-      transition: background 0.2s ease;
-    }
-
-    .btn-glass:hover {
-      background: rgba(255, 255, 255, 0.25);
     }
 
     @media (min-width: 600px) {
-      .btn-red, .btn-glass {
-        width: auto;
-      }
-    }
-
-    .weiherhaus-spotlight {
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 20px;
-      padding: 1.4rem;
-      margin-bottom: 1rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-      border-left: 6px solid var(--maskara-red);
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    @media (min-width: 720px) {
-      .weiherhaus-spotlight {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.75rem 2rem;
-      }
-    }
-
-    .wh-top {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .wh-logo {
-      height: 44px;
-      width: auto;
-      object-fit: contain;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .wh-badge {
-      display: inline-block;
-      background: #FEE2E2;
-      color: var(--maskara-red);
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 6px;
-    }
-
-    .weiherhaus-spotlight h2 {
-      font-size: 1.32rem;
-      color: var(--ink);
-      margin-bottom: 0.35rem;
-    }
-
-    .weiherhaus-spotlight p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      max-width: 550px;
-    }
-
-    .wh-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      flex-shrink: 0;
-    }
-
-    section {
-      padding: 2rem 0;
+      .btn-red, .btn-glass { width: auto; }
     }
 
     .section-title {
-      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
-      margin-bottom: 0.45rem;
+      font-size: clamp(1.45rem, 4vw, 1.95rem);
+      margin-bottom: 0.35rem;
     }
 
     .section-lead {
-      color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 1.35rem;
+      color: rgba(255, 255, 255, 0.94);
+      margin-bottom: 1.2rem;
       max-width: 640px;
     }
 
-    /* Drei Boxen mit eigener Farbgebung auf orangefarbenem Hintergrund */
+    /* Drei Boxen mit eigener Farbgebung */
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 0.95rem;
     }
 
     @media (min-width: 680px) {
-      .benefit-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .benefit-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .benefit-box {
       border-radius: var(--radius);
-      padding: 1.35rem;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+      padding: 1.25rem;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
     }
 
-    .benefit-box h3 {
-      font-size: 1.18rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .benefit-box p {
-      font-size: 0.92rem;
-      line-height: 1.5;
-    }
+    .benefit-box h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+    .benefit-box p { font-size: 0.9rem; }
 
     .box-cream {
       background: var(--cream);
       color: var(--ink);
       border-top: 4px solid var(--maskara-red);
     }
-
     .box-cream h3 { color: var(--maskara-red); }
     .box-cream p { color: var(--muted); }
 
     .box-red {
       background: var(--maskara-red);
       color: var(--white);
-      border-top: 4px solid #FDE68A;
+      border-top: 4px solid var(--gold);
     }
-
-    .box-red h3 { color: #FDE68A; }
-    .box-red p { color: rgba(255, 255, 255, 0.94); }
+    .box-red h3 { color: var(--gold); }
 
     .box-dark {
       background: #4A2511;
       color: var(--white);
       border-top: 4px solid #F59E0B;
     }
+    .box-dark h3 { color: var(--gold); }
 
-    .box-dark h3 { color: #FDE68A; }
-    .box-dark p { color: rgba(255, 255, 255, 0.92); }
-
-    /* Filter & Karten */
+    /* Plakate & Filter */
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      margin-bottom: 1.4rem;
+      margin-bottom: 1.25rem;
     }
 
     .pill {
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
       background: rgba(0, 0, 0, 0.16);
       color: var(--white);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .pill.active, .pill:hover {
       background: var(--maskara-red);
       border-color: var(--maskara-red);
-      color: var(--white);
     }
 
     .poster-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
+      gap: 1.15rem;
     }
 
     @media (min-width: 720px) {
-      .poster-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.35rem;
-      }
+      .poster-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .flip-card {
-      background-color: transparent;
       aspect-ratio: 2 / 3;
       perspective: 1200px;
       cursor: pointer;
@@ -422,18 +298,13 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
       border-radius: 16px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
     }
 
     @media (hover: hover) {
-      .flip-card:hover .flip-inner {
-        transform: rotateY(180deg);
-      }
+      .flip-card:hover .flip-inner { transform: rotateY(180deg); }
     }
-
-    .flip-card.flipped .flip-inner {
-      transform: rotateY(180deg);
-    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
 
     .flip-front, .flip-back {
       position: absolute;
@@ -449,9 +320,6 @@
     .flip-front {
       background: #231F20;
       border: 3px solid rgba(255, 255, 255, 0.9);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
     }
 
     .flip-front img {
@@ -471,99 +339,59 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 1.25rem;
+      padding: 1rem;
       background: linear-gradient(160deg, var(--maskara-red) 0%, #3E0B10 100%);
-      color: var(--white);
     }
 
     .poster-fallback span {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #FDE68A;
-      margin-bottom: 0.45rem;
+      color: var(--gold);
+      margin-bottom: 0.35rem;
     }
 
     .poster-fallback strong {
       font-family: 'Fraunces', serif;
-      font-size: 1.35rem;
-      line-height: 1.25;
+      font-size: 1.25rem;
     }
 
     .flip-hint {
       position: absolute;
-      bottom: 0.75rem;
-      right: 0.75rem;
+      bottom: 0.7rem;
+      right: 0.7rem;
       z-index: 2;
       background: rgba(0, 0, 0, 0.75);
       color: var(--white);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 0.35rem 0.75rem;
+      padding: 0.3rem 0.7rem;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
     }
 
     .flip-back {
       background: var(--cream);
       color: var(--ink);
       transform: rotateY(180deg);
-      padding: 1.15rem;
+      padding: 1.05rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.55rem;
+      gap: 0.5rem;
       border: 3px solid var(--maskara-red);
-      overflow: hidden;
     }
 
-    .back-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .back-sub {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .back-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.18rem;
-      color: var(--maskara-red);
-      line-height: 1.18;
-    }
-
+    .back-body { display: flex; flex-direction: column; gap: 0.4rem; }
+    .back-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .back-title { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--maskara-red); }
     .back-specs {
       list-style: none;
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--sand);
-      padding: 0.5rem 0.7rem;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .back-summary {
-      font-size: 0.84rem;
-      color: var(--muted);
-      line-height: 1.42;
-    }
-
-    .back-extra {
       font-size: 0.78rem;
-      color: var(--ink);
-      background: #FEF3C7;
-      padding: 0.48rem 0.65rem;
+      background: var(--sand);
+      padding: 0.45rem 0.65rem;
       border-radius: 10px;
-      line-height: 1.35;
     }
+    .back-summary { font-size: 0.82rem; color: var(--muted); }
+    .back-extra { font-size: 0.76rem; background: #FEF3C7; padding: 0.42rem 0.6rem; border-radius: 10px; }
 
     .btn-mini {
       display: block;
@@ -572,358 +400,364 @@
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      padding: 0.65rem 0.85rem;
+      padding: 0.6rem 0.8rem;
       border-radius: 10px;
-      transition: background 0.15s ease;
-      flex-shrink: 0;
     }
 
-    .btn-mini:hover {
-      background: var(--maskara-red-dark);
-    }
-
-    /* Ablauf-Box */
+    /* Ablauf */
     .steps-box {
       background: rgba(0, 0, 0, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.25);
       border-radius: 20px;
-      padding: 1.65rem 1.35rem;
+      padding: 1.5rem 1.25rem;
     }
 
     .steps-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1.25rem;
-      margin-top: 1.25rem;
+      gap: 1.1rem;
+      margin-top: 1.1rem;
     }
 
     @media (min-width: 680px) {
-      .steps-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .steps-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .step-item {
-      display: flex;
-      gap: 0.85rem;
-      align-items: flex-start;
-    }
-
+    .step-item { display: flex; gap: 0.75rem; align-items: flex-start; }
     .step-num {
       flex-shrink: 0;
-      width: 30px;
-      height: 30px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--maskara-red);
       color: var(--white);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 0.1rem;
     }
+    .step-item h4 { font-size: 0.98rem; margin-bottom: 0.15rem; }
+    .step-item p { font-size: 0.86rem; color: rgba(255, 255, 255, 0.92); }
 
-    .step-item h4 {
-      font-size: 1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .step-item p {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    /* Integriertes Buchungs- & Rechner-Modul */
-    .booking-box {
-      background: var(--dark-card);
-      color: var(--white);
+    /* Ausflug ins Weiherhaus direkt unter Ablauf */
+    .weiherhaus-box {
+      background: var(--cream);
+      color: var(--ink);
       border-radius: 20px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .booking-head {
-      background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-red));
-      padding: 1.35rem 1.5rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .booking-head h2 {
-      font-size: clamp(1.4rem, 3.8vw, 1.85rem);
-      margin-bottom: 0.3rem;
-    }
-
-    .booking-head p {
-      font-size: 0.92rem;
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .contact-card {
-      background: rgba(255, 255, 255, 0.04);
-      margin: 1.1rem 1.25rem 0;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
+      padding: 1.4rem;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      border-left: 6px solid var(--maskara-red);
       display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      border-left: 4px solid var(--maskara-orange);
+      flex-direction: column;
+      gap: 1rem;
     }
 
-    .contact-avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--brand-red-bright);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    @media (min-width: 720px) {
+      .weiherhaus-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1.6rem 1.85rem;
+      }
+    }
+
+    .wh-top { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.45rem; }
+    .wh-logo { height: 42px; width: auto; object-fit: contain; border-radius: 8px; }
+    .wh-badge {
+      background: #FEE2E2;
+      color: var(--maskara-red);
+      font-size: 0.72rem;
       font-weight: 700;
-      font-size: 0.92rem;
-      flex-shrink: 0;
-      color: #fff;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+    .weiherhaus-box h2 { font-size: 1.28rem; margin-bottom: 0.3rem; }
+    .weiherhaus-box p { font-size: 0.92rem; color: var(--muted); max-width: 560px; }
+
+    /* Heller einspaltiger Rechner */
+    .calc-shell {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      border-top: 6px solid var(--maskara-red);
     }
 
-    .contact-info h4 { font-size: 0.9rem; margin-bottom: 0.1rem; }
-    .contact-info p { font-size: 0.8rem; color: #bbb; }
+    .calc-head {
+      padding: 1.35rem 1.35rem 0.5rem;
+    }
 
+    .calc-head h2 {
+      color: var(--maskara-red);
+      font-size: clamp(1.4rem, 3.8vw, 1.8rem);
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Klar sichtbarer Tab-Umschalter */
     .tabs {
       display: flex;
-      margin: 1rem 1.25rem 0;
-      background: var(--input-bg);
-      border-radius: 10px;
-      padding: 4px;
-      gap: 4px;
+      margin: 1rem 1.35rem 0;
+      background: var(--sand);
+      border: 1.5px solid #D8CFC2;
+      border-radius: 12px;
+      padding: 5px;
+      gap: 6px;
     }
 
     .tab-btn {
       flex: 1;
-      padding: 0.65rem 0.75rem;
-      min-height: 44px;
-      border: none;
-      background: transparent;
-      color: #bbb;
+      padding: 0.7rem 0.8rem;
+      min-height: 46px;
+      border: 1.5px solid transparent;
+      background: var(--white);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 8px;
-      transition: 0.2s;
+      border-radius: 9px;
+      transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--brand-red-bright);
-      color: #fff;
+      background: var(--maskara-red);
+      color: var(--white);
+      border-color: var(--maskara-red-dark);
+      box-shadow: 0 3px 10px rgba(158, 27, 36, 0.28);
     }
 
-    .booking-box form {
-      padding: 1.25rem;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-
-    @media (min-width: 640px) {
-      .form-row-2 {
-        grid-template-columns: 1fr 1fr;
-      }
+    .calc-shell form {
+      padding: 1.25rem 1.35rem 1.5rem;
     }
 
     .form-group {
-      margin-bottom: 0.95rem;
+      margin-bottom: 1rem;
       width: 100%;
     }
 
-    .booking-box label {
+    .calc-shell label {
       display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       margin-bottom: 0.35rem;
-      color: #e5e5e5;
+      color: var(--ink);
     }
 
-    .booking-box input,
-    .booking-box select,
-    .booking-box textarea {
+    .calc-shell input,
+    .calc-shell select,
+    .calc-shell textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
-      background: var(--input-bg);
-      border: 1px solid #444;
-      border-radius: 8px;
-      color: #fff;
+      padding: 0.72rem 0.85rem;
+      background: var(--white);
+      border: 1.5px solid #CBBFA8;
+      border-radius: 10px;
+      color: var(--ink);
       font-size: 16px;
       font-family: inherit;
     }
 
-    .booking-box input[type=number]::-webkit-inner-spin-button,
-    .booking-box input[type=number]::-webkit-outer-spin-button {
+    .calc-shell input[type=number]::-webkit-inner-spin-button,
+    .calc-shell input[type=number]::-webkit-outer-spin-button {
       -webkit-appearance: none;
       margin: 0;
     }
+    .calc-shell input[type=number] { -moz-appearance: textfield; }
+    .calc-shell textarea { resize: vertical; min-height: 68px; }
 
-    .booking-box input[type=number] {
-      -moz-appearance: textfield;
-    }
-
-    .booking-box textarea {
-      resize: vertical;
-      min-height: 70px;
-    }
-
-    .booking-box input:focus,
-    .booking-box select:focus,
-    .booking-box textarea:focus {
+    .calc-shell input:focus,
+    .calc-shell select:focus,
+    .calc-shell textarea:focus {
       outline: none;
-      border-color: var(--maskara-orange);
+      border-color: var(--maskara-red);
+    }
+
+    /* Mini-Plakat-Auswahl */
+    .poster-picker {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.45rem;
+      margin-top: 0.35rem;
+    }
+
+    @media (max-width: 480px) {
+      .poster-picker { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .mini-poster {
+      position: relative;
+      border: 2px solid #D8CFC2;
+      background: var(--white);
+      border-radius: 8px;
+      padding: 0.25rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.2rem;
+      text-align: center;
+      font-family: inherit;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .mini-poster img {
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .mini-poster span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .mini-poster.active {
+      border-color: var(--maskara-red);
+      background: #FEF2F2;
+      box-shadow: 0 0 0 2px rgba(158, 27, 36, 0.22);
     }
 
     .price-card {
-      background: linear-gradient(135deg, #701111, #4a0909);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 10px;
-      padding: 0.95rem 1.1rem;
-      margin: 1rem 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      background: var(--maskara-red);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      margin: 1.1rem 0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
     }
 
     .price-card-title {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.8px;
-      color: var(--accent-yellow);
+      letter-spacing: 0.06em;
+      color: var(--gold);
       text-transform: uppercase;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
     }
 
     .price-display {
       display: flex;
       align-items: baseline;
-      gap: 0.55rem;
-      margin-bottom: 0.25rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
     }
 
     .price-amount {
       font-family: 'Cinzel', serif;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 700;
-      color: #fff;
       line-height: 1;
     }
 
-    .price-per-child {
-      font-size: 0.88rem;
-      color: rgba(255, 255, 255, 0.88);
-    }
+    .price-per-child { font-size: 0.86rem; color: rgba(255, 255, 255, 0.9); }
 
     .price-includes {
       font-size: 0.78rem;
-      color: rgba(255, 255, 255, 0.78);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
       padding-top: 0.45rem;
       margin-top: 0.45rem;
-      line-height: 1.4;
     }
 
     .static-note {
       font-size: 0.8rem;
-      color: #ccc;
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      background: var(--sand);
       border-left: 3px solid var(--maskara-orange);
       padding: 0.65rem 0.8rem;
       margin-bottom: 1rem;
-      border-radius: 0 6px 6px 0;
-      line-height: 1.45;
+      border-radius: 0 8px 8px 0;
     }
 
-    .static-note a {
-      color: var(--accent-yellow);
-      font-weight: 600;
-    }
+    .static-note a { color: var(--maskara-red); font-weight: 700; }
 
     .checkbox-group {
       display: flex;
       align-items: flex-start;
-      gap: 0.65rem;
-      margin: 0.9rem 0 1.1rem;
-      background: rgba(255, 255, 255, 0.02);
-      padding: 0.75rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid #333;
+      gap: 0.6rem;
+      margin: 0.9rem 0 1rem;
+      background: var(--sand);
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
     }
 
     .checkbox-group input[type="checkbox"] {
       width: 18px;
       height: 18px;
       margin-top: 2px;
-      accent-color: var(--brand-red-bright);
-      cursor: pointer;
+      accent-color: var(--maskara-red);
       flex-shrink: 0;
     }
 
     .checkbox-group label {
       margin-bottom: 0;
-      font-size: 0.82rem;
-      color: #ccc;
+      font-size: 0.8rem;
+      color: var(--ink);
+      font-weight: 400;
       cursor: pointer;
-      font-weight: normal;
     }
 
     .hinweis {
-      margin: 0 0 0.8rem;
+      margin: 0 0 0.75rem;
       padding: 0.55rem 0.8rem;
-      font-size: 0.84rem;
-      background: rgba(241, 196, 15, 0.12);
-      border-left: 3px solid var(--accent-yellow);
-      border-radius: 0 6px 6px 0;
-      color: #f6e27a;
+      font-size: 0.82rem;
+      background: #FEF3C7;
+      border-left: 3px solid var(--maskara-orange);
+      border-radius: 0 8px 8px 0;
+      color: var(--ink);
+      font-weight: 600;
     }
 
-    .field-hint {
-      font-size: 0.76rem;
-      color: #aaa;
-      margin-top: 0.3rem;
+    .field-hint { font-size: 0.74rem; color: var(--muted); margin-top: 0.25rem; }
+
+    .contact-footer-note {
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--sand);
+      padding: 0.7rem 0.85rem;
+      border-radius: 10px;
+      margin-bottom: 0.85rem;
     }
+
+    .contact-footer-note a { color: var(--maskara-red); font-weight: 700; }
 
     .privacy-note {
-      font-size: 0.76rem;
-      color: #aaa;
-      line-height: 1.4;
-      margin: 0 0 0.9rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
     }
 
-    .privacy-note a {
-      color: #ddd;
-      text-decoration: underline;
-    }
+    .privacy-note a { color: var(--maskara-red); }
 
     .hidden { display: none !important; }
 
     footer {
       background: var(--maskara-red-dark);
-      padding: 1.75rem 1.25rem 2.25rem;
+      padding: 1.65rem 1.25rem 2rem;
       text-align: center;
-      font-size: 0.86rem;
-      line-height: 1.7;
-      color: rgba(255, 255, 255, 0.88);
-      margin-top: 2rem;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.9);
+      margin-top: 1.75rem;
     }
 
-    footer a {
-      color: #FDE68A;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
+    footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -937,8 +771,8 @@
 
       <nav class="menu-nav" aria-label="Seitenmenü">
         <a href="#stuecke" class="menu-link">Stücke</a>
-        <a href="#weiherhaus" class="menu-link">Weiherhaus</a>
         <a href="#ablauf" class="menu-link">Ablauf</a>
+        <a href="#weiherhaus" class="menu-link">Weiherhaus</a>
         <a href="#rechner" class="nav-cta">Rechner &amp; Anfrage</a>
       </nav>
     </div>
@@ -952,40 +786,15 @@
       <p>
         Handgefertigte Ledermasken, Live-Musik und große Geschichten: Wir verwandeln Turnhalle oder Aula in eine Bühne, die Schülerinnen und Schüler nachhaltig berührt.
       </p>
-
       <div class="hero-actions">
-        <a href="#rechner" class="btn-red">
-          Unverbindlich Preis berechnen &amp; anfragen
-        </a>
-        <a href="#stuecke" class="btn-glass">
-          Stücke &amp; Plakate ansehen
-        </a>
-      </div>
-
-      <div id="weiherhaus" class="weiherhaus-spotlight">
-        <div>
-          <div class="wh-top">
-            <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="wh-logo" onerror="this.style.display='none'">
-            <span class="wh-badge">Ausflug ins Theater · Ortenburg</span>
-          </div>
-          <h2>Sie wollen mit Ihrer Schule zu uns ins Weiherhaus Theater kommen?</h2>
-          <p>
-            Besuchen Sie uns auf unserer eigenen Holzbühne am Weiher! Freie Vormittagstermine für Schulklassen oder gemeinsame Spieltage stimmen wir direkt mit Ihnen ab – tragen Sie Ihren Terminwunsch einfach unten im Formular ein oder rufen Sie uns an.
-          </p>
-        </div>
-        <div class="wh-links">
-          <a href="#rechner" onclick="prefillWeiherhaus()" class="btn-red">
-            Terminwunsch / Rückruf →
-          </a>
-        </div>
+        <a href="#rechner" class="btn-red">Preis berechnen &amp; anfragen</a>
+        <a href="#stuecke" class="btn-glass">Stücke &amp; Plakate ansehen</a>
       </div>
     </section>
 
     <section>
       <h2 class="section-title">Warum Maskentheater in der Schule wirkt</h2>
-      <p class="section-lead">
-        Echte Begegnung im Raum statt Bildschirm – mit Handwerk zum Anfassen.
-      </p>
+      <p class="section-lead">Echte Begegnung im Raum statt Bildschirm – mit Handwerk zum Anfassen.</p>
 
       <div class="benefit-grid">
         <div class="benefit-box box-cream">
@@ -1007,9 +816,7 @@
 
     <section id="stuecke">
       <h2 class="section-title">Unsere Stücke für Schulen</h2>
-      <p class="section-lead">
-        Plakat antippen oder berühren zum Umdrehen – filtern Sie nach Spieler.
-      </p>
+      <p class="section-lead">Plakat antippen oder berühren zum Umdrehen – filtern Sie nach Spieler.</p>
 
       <div class="filter-pills" role="tablist">
         <button type="button" class="pill active" onclick="filterShows('alle', this)">Alle</button>
@@ -1020,15 +827,10 @@
       </div>
 
       <div class="poster-grid">
-
-        <!-- 1. Za -> Die Zauberflöte -->
         <div class="flip-card" data-players="floris heribert stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Masken-Singspiel</span>
-                <strong>Die Zauberflöte</strong>
-              </div>
+              <div class="poster-fallback"><span>Masken-Singspiel</span><strong>Die Zauberflöte</strong></div>
               <img src="Info-Za.webp" alt="Plakat Die Zauberflöte" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1043,19 +845,15 @@
                 <p class="back-summary">Drei Herren, die als Kinder die drei Knaben sangen, schwelgen in Erinnerungen und erwecken Mozarts Werk mit Masken, Musik und Gesang zum Leben.</p>
                 <div class="back-extra">Idee: Stefan Knoll · Regie: Ulrike Möckel · Masken, Kostüme &amp; Bühne: Frieder Kahlert</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('zauberfloete', 'Die Zauberflöte')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('zauberfloete', 'Die Zauberflöte')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 2. G -> Das Glückskind -->
         <div class="flip-card" data-players="floris" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Das Glückskind</strong>
-              </div>
+              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Glückskind</strong></div>
               <img src="Info-G.webp" alt="Plakat Das Glückskind" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1070,19 +868,15 @@
                 <p class="back-summary">Dem Glückskind wird die Königstochter geweissagt. Trotz böser Pläne des Königs geht es furchtlos seinen Weg und trifft auf helfende Menschen.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken, Bühnenbild &amp; Produktion: Frieder Kahlert</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Das Glückskind')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Glückskind')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 3. HZ -> Zottelhaube -->
         <div class="flip-card" data-players="heribert" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Norwegisches Volksmärchen</span>
-                <strong>Zottelhaube</strong>
-              </div>
+              <div class="poster-fallback"><span>Norwegisches Volksmärchen</span><strong>Zottelhaube</strong></div>
               <img src="Info-HZ.webp" alt="Plakat Zottelhaube" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1097,19 +891,15 @@
                 <p class="back-summary">Als Goldhaar im Kampf mit Trollweibern ihren Kopf verliert, segelt die unzertrennliche Schwester Zottelhaube ins Land der Trollweiber, um sie zu erlösen.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Zottelhaube')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Zottelhaube')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 4. V -> Der goldene Vogel -->
         <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Der goldene Vogel</strong>
-              </div>
+              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Der goldene Vogel</strong></div>
               <img src="Info-V.webp" alt="Plakat Der goldene Vogel" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1124,19 +914,15 @@
                 <p class="back-summary">Während die älteren Brüder ihren Auftrag vergessen, macht sich der jüngste Sohn auf die Suche nach dem goldenen Vogel – und bekommt Rat und Hilfe von einem Fuchs.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Der goldene Vogel')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Der goldene Vogel')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 5. B -> Die Prinzessin auf dem Baum -->
         <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Märchen aus Deutschland</span>
-                <strong>Die Prinzessin auf dem Baum</strong>
-              </div>
+              <div class="poster-fallback"><span>Märchen aus Deutschland</span><strong>Die Prinzessin auf dem Baum</strong></div>
               <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1151,19 +937,15 @@
                 <p class="back-summary">Ein junger Schweinehirt klettert auf einen himmelhohen Baum und findet eine verwünschte Prinzessin. Als sie verschwindet, helfen ihm drei wilde Tiere auf dem Weg zur Befreiung.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Die Prinzessin auf dem Baum')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Die Prinzessin auf dem Baum')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 6. Es -> Das Eselein -->
         <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Das Eselein</strong>
-              </div>
+              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Eselein</strong></div>
               <img src="Info-Es.webp" alt="Plakat Das Eselein" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1178,19 +960,15 @@
                 <p class="back-summary">Trotz seiner Eseleinsgestalt ist der Königssohn ein meisterlicher Lautenspieler. Er zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
                 <div class="back-extra">Regie &amp; Bearbeitung: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Das Eselein')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Eselein')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 7. K -> Die Kristallkugel -->
         <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Brüder Grimm</span>
-                <strong>Die Kristallkugel</strong>
-              </div>
+              <div class="poster-fallback"><span>Brüder Grimm</span><strong>Die Kristallkugel</strong></div>
               <img src="Info-K.webp" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1205,19 +983,15 @@
                 <p class="back-summary">Zwei Brüder werden von der Zauberin verzaubert. Der jüngste Sohn stellt sich den Aufgaben im Schloss von der goldenen Sonne und erlöst mit der Kristallkugel alle.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Die Kristallkugel')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Die Kristallkugel')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 8. Wa -> Das Wasser des Lebens -->
         <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Brüder Grimm</span>
-                <strong>Das Wasser des Lebens</strong>
-              </div>
+              <div class="poster-fallback"><span>Brüder Grimm</span><strong>Das Wasser des Lebens</strong></div>
               <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1232,19 +1006,15 @@
                 <p class="back-summary">Für seinen kranken Vater sucht der jüngste Königssohn das Wasser des Lebens. Dank seiner Freundlichkeit hilft ihm ein Zwerg – doch der Weg ins verwünschte Schloss hat seine Tücken.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Das Wasser des Lebens')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Wasser des Lebens')">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 9. L -> Der faule Lars und die Prinzessin -->
         <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Dänisches Volksmärchen</span>
-                <strong>Der faule Lars und die Prinzessin</strong>
-              </div>
+              <div class="poster-fallback"><span>Dänisches Volksmärchen</span><strong>Der faule Lars und die Prinzessin</strong></div>
               <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
@@ -1259,62 +1029,63 @@
                 <p class="back-summary">Der zufriedene Lars wird von der Prinzessin verspottet. Mit Hilfe eines Frosches und eigener Wunschkraft wächst er über sich hinaus und wird ihr ebenbürtig.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="selectShowInCalculator('solo', 'Der faule Lars und die Prinzessin')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Der faule Lars und die Prinzessin')">Anfragen</a>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <section id="ablauf">
       <div class="steps-box">
         <h2 class="section-title">So unkompliziert kommt das Theater zu Ihnen</h2>
-        <p class="section-lead" style="margin-bottom: 0;">
-          Minimaler Aufwand für das Kollegium – wir bringen Bühne, Kulisse und Technik selbst mit.
-        </p>
+        <p class="section-lead" style="margin-bottom:0;">Minimaler Aufwand für das Kollegium – wir bringen Bühne, Kulisse und Technik mit.</p>
 
         <div class="steps-grid">
           <div class="step-item">
             <div class="step-num">1</div>
             <div>
-              <h4>Unverbindlich kalkulieren</h4>
-              <p>Direkt unten im Rechner sehen Sie sofort die Konditionen passend zu Ihrer Schülerzahl.</p>
+              <h4>Preis kalkulieren</h4>
+              <p>Unten im Rechner sehen Sie sofort den Preis passend zur Kinderzahl.</p>
             </div>
           </div>
-
           <div class="step-item">
             <div class="step-num">2</div>
             <div>
-              <h4>Wunschtermin abstimmen</h4>
-              <p>Wir melden uns persönlich bei Ihnen und finden einen Termin, der entspannt in Ihren Schulkalender passt.</p>
+              <h4>Termin abstimmen</h4>
+              <p>Wir melden uns persönlich und finden einen passenden Schultag.</p>
             </div>
           </div>
-
           <div class="step-item">
             <div class="step-num">3</div>
             <div>
-              <h4>Vorhang auf in Turnhalle oder Aula</h4>
-              <p>Wir bauen unsere Bühne in ca. 60 Minuten auf. Alles, was wir brauchen, ist ein ebener Raum und eine Steckdose.</p>
+              <h4>Aufbau in ca. 60 Min.</h4>
+              <p>Benötigt wird nur ein ebener Raum (Turnhalle oder Aula) und eine Steckdose.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="rechner">
-      <div class="booking-box">
-        <div class="booking-head">
-          <h2>Preisrechner &amp; Terminanfrage</h2>
-          <p>Kalkulieren Sie Ihr Honorar oder fordern Sie direkt einen Rückruf an.</p>
-        </div>
-
-        <div class="contact-card">
-          <div class="contact-avatar">NG</div>
-          <div class="contact-info">
-            <h4>Norbert Galiger – Theaterbüro</h4>
-            <p>Tel: <a href="tel:+4985422415" style="color:inherit">08542 / 2415</a> &bull; Mo–Fr 09:00 bis 14:00 Uhr</p>
+    <section id="weiherhaus">
+      <div class="weiherhaus-box">
+        <div>
+          <div class="wh-top">
+            <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="wh-logo" onerror="this.style.display='none'">
+            <span class="wh-badge">Ausflug ins Theater · Ortenburg</span>
           </div>
+          <h2>Mit der Schule ins Weiherhaus Theater?</h2>
+          <p>Freie Vormittagstermine oder gemeinsame Spieltage am Weiher stimmen wir gerne direkt ab – Wunsch einfach unten eintragen oder anrufen.</p>
+        </div>
+        <a href="#rechner" onclick="prefillWeiherhaus()" class="btn-red">Terminwunsch / Rückruf →</a>
+      </div>
+    </section>
+
+    <section id="rechner">
+      <div class="calc-shell">
+        <div class="calc-head">
+          <h2>Preisrechner &amp; Terminanfrage</h2>
+          <p>Honorar berechnen, Wunschstück wählen oder Rückruf anfordern.</p>
         </div>
 
         <div class="tabs">
@@ -1322,26 +1093,63 @@
           <button type="button" class="tab-btn" onclick="switchTab('rueckruf')">Rückruf anfordern</button>
         </div>
 
-        <!-- FORMULAR 1: Termin-Anfrage -->
+        <!-- FORMULAR 1: Termin-Anfrage (einspaltig) -->
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="termin-anfrage">
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
+          <input type="hidden" id="stueck" name="stueck" value="solo">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="kinder">Anzahl der Kinder *</label>
-              <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required oninput="calculate()">
-            </div>
+          <div class="form-group">
+            <label for="kinder">Anzahl der Kinder *</label>
+            <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required oninput="calculate()">
+          </div>
 
-            <div class="form-group">
-              <label for="stueck">Vorstellung / Stück</label>
-              <select id="stueck" name="stueck" onchange="calculate()">
-                <option value="solo">Solostück (1 Schauspieler)</option>
-                <option value="zauberfloete">Die Zauberflöte (3 Spieler)</option>
-              </select>
+          <div class="form-group">
+            <label>Vorstellung / Stück (Plakat antippen)</label>
+            <div class="poster-picker">
+              <button type="button" class="mini-poster" data-type="zauberfloete" data-title="Die Zauberflöte" onclick="selectMiniPoster(this)">
+                <img src="Info-Za.webp" alt="Die Zauberflöte">
+                <span>Zauberflöte (3)</span>
+              </button>
+              <button type="button" class="mini-poster active" data-type="solo" data-title="Das Glückskind" onclick="selectMiniPoster(this)">
+                <img src="Info-G.webp" alt="Das Glückskind">
+                <span>Glückskind</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Zottelhaube" onclick="selectMiniPoster(this)">
+                <img src="Info-HZ.webp" alt="Zottelhaube">
+                <span>Zottelhaube</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Der goldene Vogel" onclick="selectMiniPoster(this)">
+                <img src="Info-V.webp" alt="Goldener Vogel">
+                <span>Gold. Vogel</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Die Prinzessin auf dem Baum" onclick="selectMiniPoster(this)">
+                <img src="Info-B.webp" alt="Prinzessin auf dem Baum">
+                <span>Prinzessin</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Das Eselein" onclick="selectMiniPoster(this)">
+                <img src="Info-Es.webp" alt="Das Eselein">
+                <span>Eselein</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Die Kristallkugel" onclick="selectMiniPoster(this)">
+                <img src="Info-K.webp" alt="Die Kristallkugel">
+                <span>Kristallkugel</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Das Wasser des Lebens" onclick="selectMiniPoster(this)">
+                <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
+                <span>Wasser d. L.</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="Der faule Lars und die Prinzessin" onclick="selectMiniPoster(this)">
+                <img src="Info-L.webp" alt="Der faule Lars">
+                <span>Fauler Lars</span>
+              </button>
+              <button type="button" class="mini-poster" data-type="solo" data-title="" onclick="selectMiniPoster(this)">
+                <div style="width:100%;aspect-ratio:2/3;background:#F5EFE6;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#9E1B24;font-size:0.75rem;">Solo</div>
+                <span>Frei wählen</span>
+              </button>
             </div>
           </div>
 
@@ -1354,8 +1162,8 @@
           </div>
 
           <div class="form-group">
-            <label for="wunschstueck">Gewünschtes Stück oder sonstige Wünsche</label>
-            <textarea id="wunschstueck" name="wunschstueck_anmerkungen" placeholder="Welches Stück, Weiherhaus-Besuch oder sonstige Anmerkungen liegen Ihnen am Herzen?"></textarea>
+            <label for="wunschstueck">Gewähltes Stück / Anmerkungen</label>
+            <textarea id="wunschstueck" name="wunschstueck_anmerkungen" placeholder="Stück, Weiherhaus-Wunsch oder besondere Hinweise"></textarea>
           </div>
 
           <p class="hinweis hidden" id="hinweis"></p>
@@ -1367,90 +1175,88 @@
             </div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Bitte Kinderzahl eingeben</span>
-              All-in: deckt Anfahrt, Übernachtung, Technik und alle Spesen ab. Steuerfrei nach § 4 Nr. 20 Buchst. a UStG. Gültig im Schuljahr 2026/27.
+              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
             </div>
           </div>
 
           <div class="static-note">
-            Kleine Schulen und Vorschulgruppen können sich gerne für einen Spieltag zusammenschließen, um sich die anfallenden Kosten zu teilen. Für Fragen oder einen Besuch im Weiherhaus Theater rufen Sie gerne direkt an: <a href="tel:+4985422415">08542 2415</a>
+            Kleine Schulen und Vorschulgruppen können sich für einen Spieltag zusammenschließen und Kosten teilen.
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="schule">Schule / Einrichtung *</label>
-              <input type="text" id="schule" name="schule" required placeholder="Name der Schule">
-            </div>
-
-            <div class="form-group">
-              <label for="ort-name">Ort der Schule *</label>
-              <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
-            </div>
+          <div class="form-group">
+            <label for="schule">Schule / Einrichtung *</label>
+            <input type="text" id="schule" name="schule" required placeholder="Name der Schule">
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="email">E-Mail für Bestätigung *</label>
-              <input type="email" id="email" name="email" required placeholder="lehrkraft@schule.de">
-            </div>
-
-            <div class="form-group">
-              <label for="telefon">Telefonnummer</label>
-              <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
-            </div>
+          <div class="form-group">
+            <label for="ort-name">Ort der Schule *</label>
+            <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="t1">Wunschtermin 1 *</label>
-              <input type="date" id="t1" name="wunschtermin_1" required>
-            </div>
+          <div class="form-group">
+            <label for="email">E-Mail für Bestätigung *</label>
+            <input type="email" id="email" name="email" required placeholder="lehrkraft@schule.de">
+          </div>
 
-            <div class="form-group">
-              <label for="t2">Wunschtermin 2</label>
-              <input type="date" id="t2" name="wunschtermin_2">
-            </div>
+          <div class="form-group">
+            <label for="telefon">Telefonnummer</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
+          </div>
+
+          <div class="form-group">
+            <label for="t1">Wunschtermin 1 *</label>
+            <input type="date" id="t1" name="wunschtermin_1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="t2">Wunschtermin 2</label>
+            <input type="date" id="t2" name="wunschtermin_2">
           </div>
 
           <div class="checkbox-group">
             <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="erinnerung">Ja, bitte erinnern Sie mich im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung. (Jederzeit widerrufbar)</label>
+            <label for="erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
           </div>
 
-          <p class="privacy-note">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. Mehr dazu: <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Hinweise zum Datenschutz</a>.</p>
+          <div class="contact-footer-note">
+            Fragen vorab? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
           <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
-        <!-- FORMULAR 2: Nur Rückruf -->
+        <!-- FORMULAR 2: Rückruf (einspaltig) -->
         <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="rueckruf-anfrage">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="rr-name">Ihr Name *</label>
-              <input type="text" id="rr-name" name="name" required placeholder="Vor- und Nachname">
-            </div>
-
-            <div class="form-group">
-              <label for="rr-schule">Schule / Einrichtung *</label>
-              <input type="text" id="rr-schule" name="schule" required placeholder="Name der Schule &amp; Ort">
-            </div>
+          <div class="form-group">
+            <label for="rr-name">Ihr Name *</label>
+            <input type="text" id="rr-name" name="name" required placeholder="Vor- und Nachname">
           </div>
 
-          <div class="form-row-2">
-            <div class="form-group">
-              <label for="rr-telefon">Telefonnummer *</label>
-              <input type="tel" id="rr-telefon" name="telefon" required placeholder="Direktwahl oder Sekretariat">
-            </div>
-
-            <div class="form-group">
-              <label for="rr-zeit">Wunschzeit für Rückruf (im 15-Minuten-Takt)</label>
-              <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900" onblur="snapToQuarterHour(this)">
-              <div class="field-hint">Mo–Fr 09:00–14:00 Uhr (rundet auf 15 Min.)</div>
-            </div>
+          <div class="form-group">
+            <label for="rr-schule">Schule / Einrichtung *</label>
+            <input type="text" id="rr-schule" name="schule" required placeholder="Name der Schule &amp; Ort">
           </div>
 
-          <p class="privacy-note">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. Mehr dazu: <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Hinweise zum Datenschutz</a>.</p>
+          <div class="form-group">
+            <label for="rr-telefon">Telefonnummer *</label>
+            <input type="tel" id="rr-telefon" name="telefon" required placeholder="Direktwahl oder Sekretariat">
+          </div>
+
+          <div class="form-group">
+            <label for="rr-zeit">Wunschzeit für Rückruf (15-Minuten-Takt)</label>
+            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900" onblur="snapToQuarterHour(this)">
+            <div class="field-hint">Mo–Fr 09:00–14:00 Uhr (rundet auf 15 Min.)</div>
+          </div>
+
+          <div class="contact-footer-note">
+            Direkt erreichbar: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
           <button type="submit" class="btn-red" style="width:100%">Rückruf anfordern</button>
         </form>
       </div>
@@ -1476,34 +1282,38 @@
     function filterShows(playerKey, btn) {
       document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-
       document.querySelectorAll('.flip-card').forEach(card => {
         const players = (card.getAttribute('data-players') || '').split(' ');
-        if (playerKey === 'alle' || players.includes(playerKey)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
+        card.style.display = (playerKey === 'alle' || players.includes(playerKey)) ? 'block' : 'none';
       });
     }
 
-    function selectShowInCalculator(type, title) {
+    function selectMiniPoster(btn) {
+      document.querySelectorAll('.mini-poster').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const type = btn.getAttribute('data-type') || 'solo';
+      const title = btn.getAttribute('data-title') || '';
+      document.getElementById('stueck').value = type;
+      const wunsch = document.getElementById('wunschstueck');
+      wunsch.value = title ? (type === 'zauberfloete' ? 'Die Zauberflöte' : title) : '';
+      calculate();
+    }
+
+    function pickPoster(type, title) {
       switchTab('anfrage');
-      const stueckSelect = document.getElementById('stueck');
-      const wunschField = document.getElementById('wunschstueck');
-      if (stueckSelect) stueckSelect.value = type;
-      if (wunschField && type === 'solo') {
-        wunschField.value = 'Wunschstück: ' + title;
-      }
+      document.getElementById('stueck').value = type;
+      document.getElementById('wunschstueck').value = title;
+      document.querySelectorAll('.mini-poster').forEach(p => {
+        const match = (p.getAttribute('data-title') === title) || (type === 'zauberfloete' && p.getAttribute('data-type') === 'zauberfloete');
+        p.classList.toggle('active', match);
+      });
       calculate();
     }
 
     function prefillWeiherhaus() {
       switchTab('anfrage');
-      const wunschField = document.getElementById('wunschstueck');
-      if (wunschField && !wunschField.value) {
-        wunschField.value = 'Besuch im Weiherhaus Theater (Ortenburg)';
-      }
+      const wunsch = document.getElementById('wunschstueck');
+      if (wunsch && !wunsch.value) wunsch.value = 'Besuch im Weiherhaus Theater (Ortenburg)';
     }
 
     var PREISE = {
@@ -1538,16 +1348,8 @@
       var h = parseInt(parts[0], 10);
       var m = parseInt(parts[1], 10);
       if (isNaN(h) || isNaN(m)) return;
-
-      var totalMin = h * 60 + m;
-      var snappedMin = Math.round(totalMin / 15) * 15;
-
-      if (snappedMin < 540) snappedMin = 540;
-      if (snappedMin > 840) snappedMin = 840;
-
-      var newH = String(Math.floor(snappedMin / 60)).padStart(2, '0');
-      var newM = String(snappedMin % 60).padStart(2, '0');
-      input.value = newH + ':' + newM;
+      var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
+      input.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
     }
 
     function stufe(tabelle, n) {
@@ -1583,32 +1385,28 @@
       if (n >= 450) {
         priceVal.innerText = 'Auf Anfrage';
         perKind.innerText = ''; inPerKind.value = '';
-        note.innerText = 'Für 450 und mehr Kinder erstellen wir Ihnen gern ein persönliches Angebot.';
+        note.innerText = 'Ab 450 Kindern erstellen wir Ihnen gerne ein persönliches Angebot.';
         inPreis.value = 'Auf Anfrage'; inStufe.value = 'ab 450';
         return;
       }
-
       if (n > 269 && sel.value === '1') {
         sel.value = '2';
-        hinweis.innerText = 'Ab 270 Kindern spielen wir zwei Vorstellungen. Wir haben das für Sie umgestellt.';
+        hinweis.innerText = 'Ab 270 Kindern spielen wir zwei Vorstellungen – automatisch umgestellt.';
         hinweis.classList.remove('hidden');
       }
       var v = parseInt(sel.value, 10);
-
       if (v === 1) {
         var s1 = stufe(PREISE.eine[stueck], n);
         preis = s1.preis;
         stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
-        text = '';
       } else if (n < 240) {
         preis = PREISE.pauschaleZwei[stueck];
         stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
-        text = 'Festpauschale für zwei Vorstellungen mit weniger als 240 Kindern';
+        text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
       } else {
         var s2 = stufe(PREISE.zwei[stueck], n);
         preis = s2.preis;
         stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
-        text = '';
       }
 
       var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
