@@ -525,29 +525,34 @@
     .calc-head p { font-size: 0.88rem; color: var(--muted); }
 
     .tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       margin: 0.85rem 1rem 0;
       background: var(--sand);
       border: 1.5px solid #D8CFC2;
       border-radius: 12px;
       padding: 4px;
-      gap: 6px;
+      gap: 4px;
     }
-    @media (min-width: 600px) { .tabs { margin: 1rem 1.4rem 0; } }
+    @media (min-width: 600px) { .tabs { margin: 1rem 1.4rem 0; gap: 6px; } }
 
     .tab-btn {
-      flex: 1;
-      padding: 0.65rem 0.5rem;
+      padding: 0.55rem 0.35rem;
       min-height: 44px;
       border: 1.5px solid transparent;
       background: var(--white);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       border-radius: 9px;
       transition: all 0.15s ease;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 480px) {
+      .tab-btn { font-size: 0.84rem; padding: 0.65rem 0.5rem; }
     }
 
     .tab-btn.active {
@@ -662,6 +667,85 @@
 
     .round-item.active span {
       color: var(--maskara-red);
+    }
+
+    /* Börsen-Slot-Infobox & Schnellwahl-Buttons */
+    .boerse-slot-card {
+      background: var(--sand);
+      border: 1.5px solid #D8CFC2;
+      border-left: 5px solid var(--maskara-red);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .boerse-slot-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .boerse-slot-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--maskara-red);
+      flex-shrink: 0;
+    }
+
+    .boerse-slot-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .boerse-slot-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--maskara-red);
+    }
+
+    .boerse-slot-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .boerse-slot-facts {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .quick-btn {
+      border: 1.5px solid var(--maskara-red);
+      background: var(--white);
+      color: var(--maskara-red);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-btn.active, .quick-btn:hover {
+      background: var(--maskara-red);
+      color: var(--white);
     }
 
     .price-card {
@@ -1115,16 +1199,17 @@
     <section id="rechner">
       <div class="calc-shell">
         <div class="calc-head">
-          <h2>Preisrechner &amp; Terminanfrage</h2>
-          <p>Stück wählen, Kinderzahl eingeben und unverbindlich anfragen.</p>
+          <h2 id="calc-main-title">Preisrechner &amp; Terminanfrage</h2>
+          <p id="calc-main-sub">Stück wählen, Kinderzahl eingeben und unverbindlich anfragen.</p>
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="anfrage">Termin anfragen</button>
+          <button type="button" class="tab-btn active" data-tab="anfrage">Gastspiel anfragen</button>
+          <button type="button" class="tab-btn" data-tab="boerse">Spieltag-Börse</button>
           <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
-        <!-- FORMULAR 1: Stück -> Kinder -> Vorstellungen -> Preis -> Schule/Termine -> Besondere Anmerkungen -->
+        <!-- FORMULAR 1: Gastspiel an Ihrer Schule -->
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="termin-anfrage">
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
@@ -1134,7 +1219,6 @@
           <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="Das Glückskind">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <!-- 1. Vorstellung / Stück -->
           <div class="form-group">
             <label>1. Vorstellung / Stück</label>
             <div class="round-picker">
@@ -1177,13 +1261,11 @@
             </div>
           </div>
 
-          <!-- 2. Anzahl Kinder -->
           <div class="form-group">
             <label for="kinder">2. Anzahl der Kinder *</label>
             <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required>
           </div>
 
-          <!-- 3. Anzahl Vorstellungen -->
           <div class="form-group">
             <label for="vorstellungen">3. Anzahl Vorstellungen</label>
             <select id="vorstellungen" name="vorstellungen">
@@ -1192,7 +1274,6 @@
             </select>
           </div>
 
-          <!-- 4. Preis -->
           <p class="hinweis hidden" id="hinweis"></p>
           <div class="price-card">
             <div class="price-card-title">4. Honorarübersicht</div>
@@ -1242,7 +1323,7 @@
 
           <div class="form-group">
             <label for="anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Weiherhaus-Wunsch, Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
+            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
           </div>
 
           <div class="checkbox-group">
@@ -1258,7 +1339,98 @@
           <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
-        <!-- FORMULAR 2: Rückruf -->
+        <!-- FORMULAR 2: Dazubuchen in der Spieltag-Börse (Weiherhaus Theater Ortenburg) -->
+        <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="boerse-anfrage">
+          <input type="hidden" id="boerse-termin-text" name="gewaehlter_termin" value="">
+          <input type="hidden" id="boerse-buchungsart" name="buchungsart" value="Freie Plätze dazubuchen">
+          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+
+          <!-- 1. Feststehender Spieltag wählen -->
+          <div class="form-group">
+            <label for="boerse-slot-select">1. Spieltag im Weiherhaus Theater Ortenburg *</label>
+            <select id="boerse-slot-select" name="spieltag_id">
+              <option value="05-07-2027">Mo, 05. Juli 2027 – Das Glückskind (09:15 &amp; 10:45 Uhr)</option>
+              <option value="06-07-2027">Di, 06. Juli 2027 – Das Glückskind (09:00 Uhr / Zusatz 10:45 Uhr)</option>
+              <option value="12-07-2027">Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 / 11:00 Uhr)</option>
+              <option value="19-07-2027">Mo, 19. Juli 2027 – Die Zauberflöte (09:15 &amp; 13:15 Uhr)</option>
+              <option value="22-07-2027">Do, 22. Juli 2027 – Das Glückskind (09:00 Uhr / Zusatz 10:45 Uhr)</option>
+            </select>
+          </div>
+
+          <!-- Kompakte Übersicht zum gewählten Spieltag -->
+          <div class="boerse-slot-card">
+            <div class="boerse-slot-head">
+              <div class="boerse-slot-avatar"><img id="boerse-img" src="Info-G.webp" alt="Stückbild"></div>
+              <div>
+                <div class="boerse-slot-badge" id="boerse-badge">Plätze frei</div>
+                <div class="boerse-slot-title" id="boerse-title">Das Glückskind</div>
+              </div>
+            </div>
+            <div class="boerse-slot-facts" id="boerse-facts">
+              <strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr · <strong>Frei:</strong> ca. 135 Plätze
+            </div>
+          </div>
+
+          <!-- 2. Option: Restplätze oder Zusatzvorstellung (nur sichtbar wenn Zusatztermin möglich) -->
+          <div class="form-group hidden" id="boerse-option-wrap">
+            <label>2. Gewünschte Vorstellung an diesem Tag</label>
+            <div class="quick-pills" id="boerse-option-pills">
+              <button type="button" class="quick-btn active" data-mode="rest" id="btn-mode-rest">In bestehende Vorstellung (Restplätze)</button>
+              <button type="button" class="quick-btn" data-mode="zusatz" id="btn-mode-zusatz">Eigene Zusatzvorstellung (bis 180 Kinder)</button>
+            </div>
+          </div>
+
+          <!-- 3. Gruppengröße mit Ein-Klick-Button "Komplett auffüllen" -->
+          <div class="form-group">
+            <label for="boerse-kinder" id="boerse-kinder-label">2. Gruppengröße / Anzahl der Kinder *</label>
+            <div class="quick-pills">
+              <button type="button" class="quick-btn" id="btn-fill-all">Komplett auffüllen (135 Kinder)</button>
+              <button type="button" class="quick-btn active" id="btn-custom-size">Eigene Gruppengröße</button>
+            </div>
+            <input type="number" id="boerse-kinder" name="kinderzahl" placeholder="z. B. 25" min="1" required>
+            <div class="field-hint" id="boerse-kinder-hint">Maximal verfügbare Plätze für diese Auswahl: 135 Kinder.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-einrichtung">Schule / Kindergarten / Einrichtung *</label>
+            <input type="text" id="boerse-einrichtung" name="einrichtung" required placeholder="Name der Einrichtung">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-ort">Ort *</label>
+            <input type="text" id="boerse-ort" name="ort" required placeholder="PLZ &amp; Ort">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-email">E-Mail für Bestätigung *</label>
+            <input type="email" id="boerse-email" name="email" required placeholder="ansprechpartner@einrichtung.de">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-telefon">Telefonnummer</label>
+            <input type="tel" id="boerse-telefon" name="telefon" placeholder="Für Rückfragen">
+          </div>
+
+          <div class="form-group">
+            <label for="boerse-anmerkungen">Anmerkungen (z. B. gewünschte Uhrzeit oder Begleitpersonen)</label>
+            <textarea id="boerse-anmerkungen" name="anmerkungen" placeholder="Optional: gewünschte Uhrzeit, Anreise oder sonstige Hinweise..."></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="boerse-erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+            <label for="boerse-erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
+          </div>
+
+          <div class="contact-footer-note">
+            Direkt abstimmen? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
+          <button type="submit" class="btn-red" style="width:100%">Plätze unverbindlich anfragen</button>
+        </form>
+
+        <!-- FORMULAR 3: Rückruf -->
         <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="rueckruf-anfrage">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
@@ -1324,185 +1496,12 @@
         pauschaleZwei: { solo: 1810, zf: 3110 }
       };
 
-      function switchTab(tabName) {
-        var tabs = document.querySelectorAll('.tab-btn');
-        var fa = document.getElementById('form-anfrage');
-        var fr = document.getElementById('form-rueckruf');
-        var isAnfrage = tabName === 'anfrage';
-        tabs.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
-        });
-        if (fa) fa.classList.toggle('hidden', !isAnfrage);
-        if (fr) fr.classList.toggle('hidden', isAnfrage);
-      }
-
-      function stufe(tabelle, n) {
-        var von = 1;
-        for (var i = 0; i < tabelle.length; i++) {
-          if (n <= tabelle[i][0]) return { preis: tabelle[i][1], von: von, bis: tabelle[i][0] };
-          von = tabelle[i][0] + 1;
-        }
-        return null;
-      }
-
-      function calculate() {
-        var kinderEl = document.getElementById('kinder');
-        var stueckEl = document.getElementById('stueck');
-        var sel = document.getElementById('vorstellungen');
-        var priceVal = document.getElementById('price-val');
-        var note = document.getElementById('price-note');
-        var inPreis = document.getElementById('calc-price-input');
-        var inStufe = document.getElementById('calc-stufe-input');
-        var perKind = document.getElementById('price-per-child');
-        var inPerKind = document.getElementById('calc-perkind-input');
-        var hinweis = document.getElementById('hinweis');
-        if (!kinderEl || !priceVal) return;
-
-        var n = parseInt(kinderEl.value, 10) || 0;
-        var mode = stueckEl && stueckEl.value === 'zauberfloete' ? 'zf' : 'solo';
-        var preis = null, text = '', stufeTxt = '';
-        hinweis.classList.add('hidden');
-
-        if (n <= 0) {
-          priceVal.innerText = '— €';
-          perKind.innerText = '';
-          inPerKind.value = '';
-          note.innerText = 'Bitte Kinderzahl eingeben';
-          inPreis.value = '';
-          inStufe.value = '';
-          return;
-        }
-        if (n >= 450) {
-          priceVal.innerText = 'Auf Anfrage';
-          perKind.innerText = '';
-          inPerKind.value = '';
-          note.innerText = 'Ab 450 Kindern erstellen wir Ihnen gerne ein persönliches Angebot.';
-          inPreis.value = 'Auf Anfrage';
-          inStufe.value = 'ab 450';
-          return;
-        }
-        if (n > 269 && sel.value === '1') {
-          sel.value = '2';
-          hinweis.innerText = 'Ab 270 Kindern spielen wir zwei Vorstellungen – automatisch umgestellt.';
-          hinweis.classList.remove('hidden');
-        }
-        var v = parseInt(sel.value, 10);
-        if (v === 1) {
-          var s1 = stufe(PREISE.eine[mode], n);
-          preis = s1.preis;
-          stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
-        } else if (n < 240) {
-          preis = PREISE.pauschaleZwei[mode];
-          stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
-          text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
-        } else {
-          var s2 = stufe(PREISE.zwei[mode], n);
-          preis = s2.preis;
-          stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
-        }
-
-        var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        perKind.innerText = '(ca. ' + pk + ' € pro Kind)';
-        inPerKind.value = pk + ' EUR';
-        priceVal.innerText = preis.toLocaleString('de-DE') + ' €';
-        note.innerText = text;
-        inPreis.value = preis + ' EUR';
-        inStufe.value = stufeTxt;
-      }
-
-      function syncRoundSelection(type, title) {
-        var stueckInput = document.getElementById('stueck');
-        var titleInput = document.getElementById('stueck-titel-input');
-        if (stueckInput) stueckInput.value = type;
-        if (titleInput) titleInput.value = title;
-        document.querySelectorAll('.round-item').forEach(function (btn) {
-          var pTitle = btn.getAttribute('data-title');
-          var pType = btn.getAttribute('data-type');
-          var match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
-          btn.classList.toggle('active', match);
-        });
-        calculate();
-      }
-
-      document.querySelectorAll('.pill').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var playerKey = this.getAttribute('data-filter') || 'alle';
-          document.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
-          this.classList.add('active');
-          document.querySelectorAll('.flip-card').forEach(function (card) {
-            var players = (card.getAttribute('data-players') || '').split(' ');
-            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
-          });
-        });
-      });
-
-      document.querySelectorAll('.flip-card').forEach(function (card) {
-        card.addEventListener('click', function (e) {
-          if (e.target.closest('a')) return;
-          card.classList.toggle('flipped');
-        });
-      });
-
-      document.querySelectorAll('.btn-mini').forEach(function (link) {
-        link.addEventListener('click', function () {
-          switchTab('anfrage');
-          var pType = this.getAttribute('data-pick-type') || 'solo';
-          var pTitle = this.getAttribute('data-pick-title') || '';
-          syncRoundSelection(pType, pTitle);
-        });
-      });
-
-      document.querySelectorAll('.round-item').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          syncRoundSelection(this.getAttribute('data-type') || 'solo', this.getAttribute('data-title') || '');
-        });
-      });
-
-      document.querySelectorAll('.tab-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          switchTab(this.getAttribute('data-tab'));
-        });
-      });
-
-      var kinderInput = document.getElementById('kinder');
-      var vorstSelect = document.getElementById('vorstellungen');
-      if (kinderInput) kinderInput.addEventListener('input', calculate);
-      if (vorstSelect) vorstSelect.addEventListener('change', calculate);
-
-      var rrZeit = document.getElementById('rr-zeit');
-      if (rrZeit) {
-        rrZeit.addEventListener('blur', function () {
-          if (!this.value) return;
-          var parts = this.value.split(':');
-          var h = parseInt(parts[0], 10);
-          var m = parseInt(parts[1], 10);
-          if (isNaN(h) || isNaN(m)) return;
-          var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
-          this.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
-        });
-      }
-
-      var d = new Date();
-      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      var t1 = document.getElementById('t1');
-      var t2 = document.getElementById('t2');
-      if (t1) t1.min = iso;
-      if (t2) t2.min = iso;
-
-      var params = new URLSearchParams(window.location.search);
-      var stueckParam = params.get('stueck');
-      var titelParam = params.get('titel');
-      var wunschParam = params.get('wunsch');
-
-      if (stueckParam === 'zauberfloete' || stueckParam === 'solo') {
-        syncRoundSelection(stueckParam, titelParam || (stueckParam === 'zauberfloete' ? 'Die Zauberflöte' : 'Das Glückskind'));
-      }
-      if (wunschParam) {
-        var bem = document.getElementById('anmerkungen');
-        if (bem) bem.value = wunschParam;
-      }
-    })();
-  </script>
-
-</body>
-</html>
+      var BOERSE_SLOTS = {
+        '05-07-2027': {
+          datum: 'Mo, 05. Juli 2027',
+          titel: 'Das Glückskind',
+          bild: 'Info-G.webp',
+          badge: 'Plätze frei',
+          facts: '<strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr · <strong>Frei:</strong> ca. 135 Plätze für Gruppen &amp; Klassen',
+          restMax: 135,
+          restLabel: 'Vor
