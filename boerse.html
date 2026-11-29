@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weiherhaus Theater – Spieltag-Börse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-orange: #df7213;
+      --brand-red: #801212;
+      --brand-red-bright: #a31d1d;
+      --input-bg: #2b2b2b;
+      --text-light: #f4f4f4;
+      --text-muted: #b3b3b3;
+      --accent-yellow: #f1c40f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-orange);
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text-light);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+    }
+
+    /* THEATERVORHANG OVERLAY */
+    .theater-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: repeating-linear-gradient(
+        90deg,
+        #5e0a0a 0px,
+        #8a1313 18px,
+        #a31d1d 32px,
+        #6e0d0d 48px,
+        #4a0707 64px
+      );
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.65);
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 3px solid #380404;
+      box-shadow: 6px 0 25px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.65);
+      transform: translateX(-100%);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 3px solid #380404;
+      box-shadow: -6px 0 25px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.65);
+      transform: translateX(100%);
+    }
+
+    .theater-curtain.closed .curtain-left,
+    .theater-curtain.closed .curtain-right {
+      transform: translateX(0);
+    }
+
+    .theater-curtain.no-anim .curtain-panel {
+      transition: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      background: #181818;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-red));
+      padding: 24px 20px 20px 20px;
+      text-align: center;
+      border-bottom: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .header a.logo-link {
+      display: inline-block;
+      transition: transform 0.2s;
+      margin-bottom: 12px;
+    }
+
+    .header a.logo-link:hover {
+      transform: scale(1.02);
+    }
+
+    .header img.logo {
+      max-width: 190px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .header .pedagogical-claim {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.45;
+      font-weight: 600;
+    }
+
+    .back-bar {
+      padding: 12px 16px 0 16px;
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: var(--accent-yellow);
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      margin: 12px 16px 0 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-left: 4px solid var(--bg-orange);
+    }
+
+    .contact-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--brand-red-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .contact-info h4 { font-size: 0.88rem; margin-bottom: 2px; }
+    .contact-info p { font-size: 0.78rem; color: var(--text-muted); }
+
+    .boerse-intro {
+      background: rgba(255,255,255,0.02);
+      border-left: 3px solid var(--accent-yellow);
+      padding: 10px 12px;
+      margin: 16px 16px 0 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.82rem;
+      color: #ddd;
+      line-height: 1.45;
+    }
+
+    form { padding: 18px 16px 22px 16px; }
+    
+    .form-group { 
+      margin-bottom: 14px; 
+      width: 100%;
+    }
+
+    label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #ddd; }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--input-bg);
+      border: 1px solid #444;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      font-family: 'Open Sans', sans-serif;
+    }
+
+    input[type=number]::-webkit-inner-spin-button, 
+    input[type=number]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--bg-orange);
+    }
+
+    .gig-card {
+      background: var(--input-bg);
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .gig-card:hover {
+      border-color: var(--bg-orange);
+    }
+
+    .gig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .gig-date {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+    }
+
+    .gig-badge {
+      background: rgba(223, 114, 19, 0.2);
+      color: var(--bg-orange);
+      border: 1px solid var(--bg-orange);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .gig-details {
+      font-size: 0.8rem;
+      color: #ccc;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .gig-details strong { color: #fff; }
+
+    .btn-select-gig {
+      width: 100%;
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-select-gig:hover, .btn-select-gig.selected {
+      background: var(--brand-red-bright);
+      border-color: var(--brand-red-bright);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 18px 0;
+      background: rgba(255,255,255,0.02);
+      padding: 10px 12px;
+      border-radius: 6px;
+      border: 1px solid #333;
+    }
+
+    .checkbox-group input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand-red-bright);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-size: 0.8rem;
+      color: #ccc;
+      cursor: pointer;
+      font-weight: normal;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      min-height: 48px;
+      background: var(--brand-red-bright);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit:hover { background: var(--brand-red); }
+
+    .privacy-note { font-size: 0.74rem; color: var(--text-muted); line-height: 1.4; margin: 0 0 12px 0; }
+    .privacy-note a { color: #ddd; text-decoration: underline; }
+
+    .footer {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    .footer-links a:first-child { text-align: right; }
+    .footer-links a:last-child { text-align: left; }
+    .footer-links span { text-align: center; }
+
+    @media (max-width: 400px) {
+      .footer { padding: 14px 8px; }
+      .footer-links { column-gap: 8px; }
+      .footer-links a { font-size: 0.72rem; }
+      .footer-links.legal a { font-size: 0.72rem; }
+    }
+
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links span { color: #666 !important; }
+
+    .footer-links.legal a { font-size: 0.74rem; color: #9a9a9a; }
+
+    .footer-links a:hover {
+      color: var(--bg-orange);
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- Theatervorhang -->
+<div id="curtain" class="theater-curtain closed no-anim">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+</div>
+
+<div class="container">
+  <div class="header">
+    <a href="https://www.theater-maskara.de" class="logo-link" target="_blank" rel="noopener">
+      <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo">
+    </a>
+    <div class="pedagogical-claim">Spieltag-Börse: Gemeinsam echtes Theater erleben im Weiherhaus Theater Ortenburg.</div>
+  </div>
+
+  <div class="back-bar">
+    <a href="index.html" class="back-link curtain-link">&larr; Zurück zum Tournee-Preisrechner</a>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-avatar">NG</div>
+    <div class="contact-info">
+      <h4>Norbert Galiger – Koordination &amp; Schulkontakt</h4>
+      <p>Tel: <a href="tel:+4985422415" style="color:inherit">08542 / 2415</a> &bull; Mo–Fr 09:00 bis 14:00 Uhr</p>
+    </div>
+  </div>
+
+  <div class="boerse-intro">
+    <strong>Für kleine Schulen, Kindergärten &amp; Gruppen:</strong><br>
+    Schließen Sie sich bestehenden Vorstellungen im Weiherhaus Theater Ortenburg an oder fragen Sie freie Zusatzvorstellungen am selben Spieltag an!
+  </div>
+
+  <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field" class="curtain-form">
+    <input type="hidden" name="form-name" value="boerse-anfrage">
+    <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage">
+    <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+
+    <label style="margin-bottom: 8px;">Aktuelle Spieltage im Weiherhaus Theater</label>
+
+    <!-- Termin 1: 05.07.2027 -->
+    <div class="gig-card">
+      <div class="gig-header">
+        <div class="gig-date">Mo, 05. Juli 2027</div>
+        <span class="gig-badge">Plätze frei</span>
+      </div>
+      <div class="gig-details">
+        <p><strong>Stück:</strong> „Das Glückskind“ (Vorstellungen um 09:15 &amp; 10:45 Uhr)</p>
+        <p><strong>Kapazität:</strong> Noch ca. 135 freie Plätze für Gruppen &amp; Klassen</p>
+      </div>
+      <button type="button" class="btn-select-gig" onclick="selectTermin('Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)', this)">Diesen Termin anfragen</button>
+    </div>
+
+    <!-- Termin 2: 06.07.2027 -->
+    <div class="gig-card">
+      <div class="gig-header">
+        <div class="gig-date">Di, 06. Juli 2027</div>
+        <span class="gig-badge">2. Vorstellung möglich</span>
+      </div>
+      <div class="gig-details">
+        <p><strong>Stück:</strong> „Das Glückskind“ (09:00 Uhr: noch ca. 25 Restplätze)</p>
+        <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
+      </div>
+      <button type="button" class="btn-select-gig" onclick="selectTermin('Di, 06. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)', this)">Diesen Termin anfragen</button>
+    </div>
+
+    <!-- Termin 3: 12.07.2027 -->
+    <div class="gig-card">
+      <div class="gig-header">
+        <div class="gig-date">Mo, 12. Juli 2027</div>
+        <span class="gig-badge">Plätze &amp; Zusatztermin</span>
+      </div>
+      <div class="gig-details">
+        <p><strong>Stück:</strong> „Die Prinzessin auf dem Baum“ (09:30 Uhr: ca. 60 Plätze frei)</p>
+        <p><strong>Zusatztermin:</strong> Um 11:00 Uhr weitere Vorstellung bis 180 Kinder möglich</p>
+      </div>
+      <button type="button" class="btn-select-gig" onclick="selectTermin('Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 / 11:00 Uhr)', this)">Diesen Termin anfragen</button>
+    </div>
+
+    <!-- Termin 4: 19.07.2027 -->
+    <div class="gig-card">
+      <div class="gig-header">
+        <div class="gig-date">Mo, 19. Juli 2027</div>
+        <span class="gig-badge">Plätze frei</span>
+      </div>
+      <div class="gig-details">
+        <p><strong>Stück:</strong> „Die Zauberflöte“ (Vorstellungen um 09:15 &amp; 13:15 Uhr)</p>
+        <p><strong>Kapazität:</strong> Noch ca. 100 freie Plätze für Gruppen &amp; Klassen</p>
+      </div>
+      <button type="button" class="btn-select-gig" onclick="selectTermin('Mo, 19. Juli 2027 – Die Zauberflöte (09:15 / 13:15 Uhr)', this)">Diesen Termin anfragen</button>
+    </div>
+
+    <!-- Termin 5: 22.07.2027 -->
+    <div class="gig-card">
+      <div class="gig-header">
+        <div class="gig-date">Do, 22. Juli 2027</div>
+        <span class="gig-badge">2. Vorstellung möglich</span>
+      </div>
+      <div class="gig-details">
+        <p><strong>Stück:</strong> „Das Glückskind“ (09:00 Uhr: noch ca. 25 Restplätze)</p>
+        <p><strong>Zusatztermin:</strong> Ab 10:45 Uhr freie Vorstellung für bis zu 180 Kinder</p>
+      </div>
+      <button type="button" class="btn-select-gig" onclick="selectTermin('Do, 22. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)', this)">Diesen Termin anfragen</button>
+    </div>
+
+    <div class="form-group" style="margin-top: 18px;">
+      <label for="kinder">Anzahl der Kinder / Gruppengröße *</label>
+      <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 25" required>
+    </div>
+
+    <div class="form-group">
+      <label for="einrichtung">Schule / Kindergarten / Einrichtung *</label>
+      <input type="text" id="einrichtung" name="einrichtung" required placeholder="Name der Einrichtung">
+    </div>
+
+    <div class="form-group">
+      <label for="ort-name">Ort *</label>
+      <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-Mail für Bestätigung *</label>
+      <input type="email" id="email" name="email" required placeholder="ansprechpartner@einrichtung.de">
+    </div>
+
+    <div class="form-group">
+      <label for="telefon">Telefonnummer</label>
+      <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
+    </div>
+
+    <div class="form-group">
+      <label for="anmerkungen">Anmerkungen oder eigener Wunschtermin</label>
+      <textarea id="anmerkungen" name="anmerkungen" placeholder="Ihre Nachricht, gewünschte Uhrzeit oder ein eigener Wunschtermin..."></textarea>
+    </div>
+
+    <div class="checkbox-group">
+      <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+      <label for="erinnerung">Ja, bitte erinnern Sie mich im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung. (Jederzeit widerrufbar)</label>
+    </div>
+
+    <p class="privacy-note">Ihre Angaben verwenden wir nur, um Ihre Anfrage zu bearbeiten. Mehr dazu: <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Hinweise zum Datenschutz</a>.</p>
+    <button type="submit" class="btn-submit">Anfrage an die Spieltag-Börse senden</button>
+  </form>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">www.theater-maskara.de</a>
+      <span>|</span>
+      <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">www.weiherhaus-theater.de</a>
+    </div>
+    <div class="footer-links legal" style="margin-top:8px">
+      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum</a>
+      <span>|</span>
+      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function openCurtain() {
+    var curtain = document.getElementById('curtain');
+    if (!curtain) return;
+    setTimeout(function() {
+      curtain.classList.remove('no-anim');
+      void curtain.offsetWidth;
+      curtain.classList.remove('closed');
+    }, 100);
+  }
+
+  openCurtain();
+  window.addEventListener('pageshow', function(e) {
+    if (e.persisted) {
+      openCurtain();
+    }
+  });
+
+  document.querySelectorAll('a.curtain-link').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var targetUrl = this.getAttribute('href');
+      if (!targetUrl) return;
+      e.preventDefault();
+      var curtain = document.getElementById('curtain');
+      curtain.classList.remove('no-anim');
+      curtain.classList.add('closed');
+      setTimeout(function() {
+        window.location.href = targetUrl;
+      }, 650);
+    });
+  });
+
+  document.querySelectorAll('form.curtain-form').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      if (form.dataset.submitting === 'true') return;
+      e.preventDefault();
+      form.dataset.submitting = 'true';
+      var curtain = document.getElementById('curtain');
+      curtain.classList.remove('no-anim');
+      curtain.classList.add('closed');
+      setTimeout(function() {
+        form.submit();
+      }, 650);
+    });
+  });
+
+  function selectTermin(terminText, btn) {
+    var btns = document.querySelectorAll('.btn-select-gig');
+    btns.forEach(function(b) {
+      b.classList.remove('selected');
+      b.innerText = 'Diesen Termin anfragen';
+    });
+    
+    btn.classList.add('selected');
+    btn.innerText = '✓ Termin ausgewählt';
+    document.getElementById('selected-termin').value = terminText;
+  }
+</script>
+
+</body>
+</html>
