@@ -50,7 +50,7 @@
       z-index: 50;
       background: var(--maskara-red);
       border-bottom: 3px solid rgba(0, 0, 0, 0.15);
-      padding: 0.75rem 1.25rem;
+      padding: 0.65rem 1.25rem;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     }
 
@@ -71,7 +71,25 @@
       color: var(--white);
     }
 
+    .logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      max-width: 90px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
     .brand-oval {
+      display: none;
       background: var(--maskara-red-dark);
       border: 2px solid rgba(255, 255, 255, 0.25);
       color: var(--white);
@@ -83,6 +101,10 @@
       border-radius: 999px;
       text-align: center;
       letter-spacing: 0.03em;
+    }
+
+    .logo-img.hidden + .brand-oval {
+      display: inline-block;
     }
 
     .brand-sub {
@@ -691,7 +713,10 @@
   <header>
     <div class="nav-inner">
       <a href="#" class="brand">
-        <span class="brand-oval">THEATER<br>MASKARA</span>
+        <span class="logo-wrap">
+          <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.classList.add('hidden')">
+          <span class="brand-oval">THEATER<br>MASKARA</span>
+        </span>
         <span class="brand-sub">an Schulen</span>
       </a>
       <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="nav-cta">
