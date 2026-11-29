@@ -819,7 +819,7 @@
       <nav class="menu-nav" aria-label="Seitenmenü">
         <a href="#stuecke" class="menu-link">Stücke</a>
         <a href="#ablauf" class="menu-link">Ablauf</a>
-        <a href="#weiherhaus" class="menu-link">Weiherhaus</a>
+        <a href="boerse.html" class="menu-link">Spieltag-Börse</a>
         <a href="#rechner" class="nav-cta">Rechner &amp; Anfrage</a>
       </nav>
     </div>
@@ -1119,12 +1119,12 @@
         <div>
           <div class="wh-top">
             <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="wh-logo" onerror="this.style.display='none'">
-            <span class="wh-badge">Ausflug ins Theater · Ortenburg</span>
+            <span class="wh-badge">Weiherhaus Theater · Ortenburg</span>
           </div>
           <h2>Mit der Schule ins Weiherhaus Theater?</h2>
-          <p>Freie Vormittagstermine oder gemeinsame Spieltage am Weiher stimmen wir gerne direkt ab – Wunsch einfach unten eintragen oder anrufen.</p>
+          <p>In unserer Spieltag-Börse sehen Sie Termine und Möglichkeiten für Gruppen aus der Umgebung – oder starten direkt unten eine eigene Anfrage.</p>
         </div>
-        <a href="#rechner" onclick="prefillWeiherhaus()" class="btn-red">Terminwunsch / Rückruf →</a>
+        <a href="boerse.html" class="btn-red">Zur Spieltag-Börse →</a>
       </div>
     </section>
 
@@ -1260,7 +1260,7 @@
           <!-- Nach Wunschtermin 2: Besondere Anmerkungen -->
           <div class="form-group">
             <label for="anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Weiherhaus-Wunsch, Raumverhältnisse, Spieltag-Teilung oder Sonstiges"></textarea>
+            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Weiherhaus-Wunsch, Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
           </div>
 
           <div class="checkbox-group">
@@ -1343,33 +1343,27 @@
       });
     }
 
-    function selectRoundItem(btn) {
-      document.querySelectorAll('.round-item').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const type = btn.getAttribute('data-type') || 'solo';
-      const title = btn.getAttribute('data-title') || '';
-      document.getElementById('stueck').value = type;
-      document.getElementById('stueck-titel-input').value = title;
-      calculate();
-    }
-
-    function pickPoster(type, title) {
-      switchTab('anfrage');
+    function syncRoundSelection(type, title) {
       document.getElementById('stueck').value = type;
       document.getElementById('stueck-titel-input').value = title;
       document.querySelectorAll('.round-item').forEach(p => {
-        const match = (p.getAttribute('data-title') === title) || (type === 'zauberfloete' && p.getAttribute('data-type') === 'zauberfloete');
+        const pTitle = p.getAttribute('data-title');
+        const pType = p.getAttribute('data-type');
+        const match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
         p.classList.toggle('active', match);
       });
       calculate();
     }
 
-    function prefillWeiherhaus() {
+    function selectRoundItem(btn) {
+      const type = btn.getAttribute('data-type') || 'solo';
+      const title = btn.getAttribute('data-title') || '';
+      syncRoundSelection(type, title);
+    }
+
+    function pickPoster(type, title) {
       switchTab('anfrage');
-      const bem = document.getElementById('anmerkungen');
-      if (bem && !bem.value.includes('Weiherhaus')) {
-        bem.value = bem.value ? bem.value + ' – Weiherhaus Theater' : 'Wunsch: Besuch im Weiherhaus Theater (Ortenburg)';
-      }
+      syncRoundSelection(type, title);
     }
 
     var PREISE = {
@@ -1385,6 +1379,19 @@
       var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       document.getElementById('t1').min = iso;
       document.getElementById('t2').min = iso;
+
+      var params = new URLSearchParams(window.location.search);
+      var stueckParam = params.get('stueck');
+      var titelParam = params.get('titel');
+      var wunschParam = params.get('wunsch');
+
+      if (stueckParam === 'zauberfloete' || stueckParam === 'solo') {
+        syncRoundSelection(stueckParam, titelParam || (stueckParam === 'zauberfloete' ? 'Die Zauberflöte' : ''));
+      }
+      if (wunschParam) {
+        var bem = document.getElementById('anmerkungen');
+        if (bem) bem.value = wunschParam;
+      }
     })();
 
     function switchTab(tab) {
