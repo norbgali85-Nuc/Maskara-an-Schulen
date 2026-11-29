@@ -21,12 +21,7 @@
       --radius: 16px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -38,10 +33,7 @@
       overflow-x: hidden;
     }
 
-    h1, h2, h3 {
-      font-family: 'Fraunces', Georgia, serif;
-      line-height: 1.2;
-    }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
 
     header {
       position: sticky;
@@ -63,39 +55,12 @@
       gap: 0.5rem 0.85rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      text-decoration: none;
-      color: var(--white);
-    }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--white); }
+    .logo-img { height: 56px; width: auto; max-width: 170px; object-fit: contain; display: block; }
+    @media (min-width: 640px) { .logo-img { height: 64px; max-width: 190px; } }
+    .brand-sub { font-size: 0.92rem; font-weight: 700; color: var(--gold); }
 
-    .logo-img {
-      height: 56px;
-      width: auto;
-      max-width: 170px;
-      object-fit: contain;
-      display: block;
-    }
-
-    @media (min-width: 640px) {
-      .logo-img { height: 64px; max-width: 190px; }
-    }
-
-    .brand-sub {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .menu-nav {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.45rem;
-    }
-
+    .menu-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.45rem; }
     .menu-link {
       color: var(--white);
       text-decoration: none;
@@ -104,11 +69,7 @@
       padding: 0.35rem 0.55rem;
       border-radius: 8px;
     }
-
-    .menu-link:hover {
-      background: rgba(255, 255, 255, 0.15);
-      color: var(--gold);
-    }
+    .menu-link:hover { background: rgba(255, 255, 255, 0.15); color: var(--gold); }
 
     .nav-cta {
       background: var(--white);
@@ -121,20 +82,11 @@
       white-space: nowrap;
     }
 
-    .container {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 0.9rem;
-    }
-
-    @media (min-width: 640px) {
-      .container { padding: 0 1.25rem; }
-    }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 0.9rem; }
+    @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
 
     section[id] { scroll-margin-top: 88px; }
     section { padding: 1.5rem 0; }
-
     .hero { padding: 1.5rem 0 1.1rem; }
 
     .eyebrow {
@@ -150,26 +102,11 @@
       margin-bottom: 0.65rem;
     }
 
-    .hero h1 {
-      font-size: clamp(1.7rem, 6vw, 2.7rem);
-      margin-bottom: 0.65rem;
-    }
+    .hero h1 { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 0.65rem; }
+    .hero p { font-size: 0.98rem; max-width: 640px; margin-bottom: 1.15rem; }
 
-    .hero p {
-      font-size: 0.98rem;
-      max-width: 640px;
-      margin-bottom: 1.15rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    @media (min-width: 560px) {
-      .hero-actions { flex-direction: row; flex-wrap: wrap; }
-    }
+    .hero-actions { display: flex; flex-direction: column; gap: 0.65rem; }
+    @media (min-width: 560px) { .hero-actions { flex-direction: row; flex-wrap: wrap; } }
 
     .btn-red {
       display: inline-flex;
@@ -179,6 +116,7 @@
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
+      font-family: inherit;
       font-weight: 700;
       font-size: 0.95rem;
       min-height: 46px;
@@ -189,7 +127,6 @@
       transition: background 0.15s ease;
       width: 100%;
     }
-
     .btn-red:hover { background: var(--maskara-red-dark); }
 
     .btn-glass {
@@ -208,70 +145,29 @@
       width: 100%;
     }
 
-    @media (min-width: 560px) {
-      .btn-red, .btn-glass { width: auto; }
-    }
+    @media (min-width: 560px) { .btn-red, .btn-glass { width: auto; } }
 
-    .section-title {
-      font-size: clamp(1.38rem, 4.8vw, 1.9rem);
-      margin-bottom: 0.3rem;
-    }
+    .section-title { font-size: clamp(1.38rem, 4.8vw, 1.9rem); margin-bottom: 0.3rem; }
+    .section-lead { color: rgba(255, 255, 255, 0.94); font-size: 0.94rem; margin-bottom: 1.1rem; max-width: 640px; }
 
-    .section-lead {
-      color: rgba(255, 255, 255, 0.94);
-      font-size: 0.94rem;
-      margin-bottom: 1.1rem;
-      max-width: 640px;
-    }
+    .benefit-grid { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
+    @media (min-width: 680px) { .benefit-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
 
-    .benefit-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.85rem;
-    }
-
-    @media (min-width: 680px) {
-      .benefit-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-    }
-
-    .benefit-box {
-      border-radius: var(--radius);
-      padding: 1.15rem;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
-    }
-
+    .benefit-box { border-radius: var(--radius); padding: 1.15rem; box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16); }
     .benefit-box h3 { font-size: 1.12rem; margin-bottom: 0.35rem; }
     .benefit-box p { font-size: 0.88rem; }
 
-    .box-cream {
-      background: var(--cream);
-      color: var(--ink);
-      border-top: 4px solid var(--maskara-red);
-    }
+    .box-cream { background: var(--cream); color: var(--ink); border-top: 4px solid var(--maskara-red); }
     .box-cream h3 { color: var(--maskara-red); }
     .box-cream p { color: var(--muted); }
 
-    .box-red {
-      background: var(--maskara-red);
-      color: var(--white);
-      border-top: 4px solid var(--gold);
-    }
+    .box-red { background: var(--maskara-red); color: var(--white); border-top: 4px solid var(--gold); }
     .box-red h3 { color: var(--gold); }
 
-    .box-dark {
-      background: #4A2511;
-      color: var(--white);
-      border-top: 4px solid #F59E0B;
-    }
+    .box-dark { background: #4A2511; color: var(--white); border-top: 4px solid #F59E0B; }
     .box-dark h3 { color: var(--gold); }
 
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.15rem;
-    }
-
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.15rem; }
     .pill {
       border: 1.5px solid rgba(255, 255, 255, 0.5);
       background: rgba(0, 0, 0, 0.16);
@@ -284,32 +180,13 @@
       border-radius: 999px;
       cursor: pointer;
     }
+    .pill.active, .pill:hover { background: var(--maskara-red); border-color: var(--maskara-red); }
 
-    .pill.active, .pill:hover {
-      background: var(--maskara-red);
-      border-color: var(--maskara-red);
-    }
+    .poster-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 540px) { .poster-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 820px) { .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
 
-    .poster-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-
-    @media (min-width: 540px) {
-      .poster-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (min-width: 820px) {
-      .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-    }
-
-    .flip-card {
-      aspect-ratio: 2 / 3;
-      perspective: 1200px;
-      cursor: pointer;
-    }
-
+    .flip-card { aspect-ratio: 2 / 3; perspective: 1200px; cursor: pointer; }
     .flip-inner {
       position: relative;
       width: 100%;
@@ -320,9 +197,7 @@
       box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
     }
 
-    @media (hover: hover) {
-      .flip-card:hover .flip-inner { transform: rotateY(180deg); }
-    }
+    @media (hover: hover) { .flip-card:hover .flip-inner { transform: rotateY(180deg); } }
     .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
 
     .flip-front, .flip-back {
@@ -336,18 +211,8 @@
       overflow: hidden;
     }
 
-    .flip-front {
-      background: #231F20;
-      border: 3px solid rgba(255, 255, 255, 0.9);
-    }
-
-    .flip-front img {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .flip-front { background: #231F20; border: 3px solid rgba(255, 255, 255, 0.9); }
+    .flip-front img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 
     .poster-fallback {
       position: absolute;
@@ -361,18 +226,8 @@
       padding: 1rem;
       background: linear-gradient(160deg, var(--maskara-red) 0%, #3E0B10 100%);
     }
-
-    .poster-fallback span {
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.35rem;
-    }
-
-    .poster-fallback strong {
-      font-family: 'Fraunces', serif;
-      font-size: 1.25rem;
-    }
+    .poster-fallback span { font-size: 0.74rem; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+    .poster-fallback strong { font-family: 'Fraunces', serif; font-size: 1.25rem; }
 
     .flip-hint {
       position: absolute;
@@ -398,17 +253,10 @@
       gap: 0.45rem;
       border: 3px solid var(--maskara-red);
     }
-
     .back-body { display: flex; flex-direction: column; gap: 0.38rem; }
     .back-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
     .back-title { font-family: 'Fraunces', serif; font-size: 1.12rem; color: var(--maskara-red); }
-    .back-specs {
-      list-style: none;
-      font-size: 0.76rem;
-      background: var(--sand);
-      padding: 0.42rem 0.6rem;
-      border-radius: 10px;
-    }
+    .back-specs { list-style: none; font-size: 0.76rem; background: var(--sand); padding: 0.42rem 0.6rem; border-radius: 10px; }
     .back-summary { font-size: 0.8rem; color: var(--muted); }
     .back-extra { font-size: 0.74rem; background: #FEF3C7; padding: 0.4rem 0.58rem; border-radius: 10px; }
 
@@ -434,21 +282,10 @@
       border-radius: 20px;
       padding: 1.25rem 1rem;
     }
+    @media (min-width: 640px) { .steps-box { padding: 1.5rem 1.35rem; } }
 
-    @media (min-width: 640px) {
-      .steps-box { padding: 1.5rem 1.35rem; }
-    }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      margin-top: 1rem;
-    }
-
-    @media (min-width: 680px) {
-      .steps-grid { grid-template-columns: repeat(3, 1fr); }
-    }
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1rem; }
+    @media (min-width: 680px) { .steps-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .step-item { display: flex; gap: 0.7rem; align-items: flex-start; }
     .step-num {
@@ -478,27 +315,12 @@
       flex-direction: column;
       gap: 0.95rem;
     }
-
     @media (min-width: 720px) {
-      .weiherhaus-box {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1.55rem 1.8rem;
-      }
+      .weiherhaus-box { flex-direction: row; align-items: center; justify-content: space-between; padding: 1.55rem 1.8rem; }
     }
-
     .wh-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.4rem; }
     .wh-logo { height: 40px; width: auto; object-fit: contain; border-radius: 8px; }
-    .wh-badge {
-      background: #FEE2E2;
-      color: var(--maskara-red);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
+    .wh-badge { background: #FEE2E2; color: var(--maskara-red); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 6px; }
     .weiherhaus-box h2 { font-size: 1.22rem; margin-bottom: 0.25rem; }
     .weiherhaus-box p { font-size: 0.9rem; color: var(--muted); max-width: 560px; }
 
@@ -516,67 +338,41 @@
 
     .calc-head { padding: 1.15rem 1rem 0.35rem; }
     @media (min-width: 600px) { .calc-head { padding: 1.35rem 1.4rem 0.4rem; } }
-
-    .calc-head h2 {
-      color: var(--maskara-red);
-      font-size: clamp(1.32rem, 4.5vw, 1.75rem);
-      margin-bottom: 0.2rem;
-    }
-    .calc-head p { font-size: 0.88rem; color: var(--muted); }
+    .calc-head h2 { color: var(--maskara-red); font-size: clamp(1.32rem, 4.5vw, 1.75rem); }
 
     .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
       margin: 0.85rem 1rem 0;
       background: var(--sand);
       border: 1.5px solid #D8CFC2;
       border-radius: 12px;
       padding: 4px;
-      gap: 4px;
+      gap: 6px;
     }
-    @media (min-width: 600px) { .tabs { margin: 1rem 1.4rem 0; gap: 6px; } }
+    @media (min-width: 600px) { .tabs { margin: 1rem 1.4rem 0; } }
 
     .tab-btn {
-      padding: 0.55rem 0.35rem;
+      flex: 1;
+      padding: 0.65rem 0.5rem;
       min-height: 44px;
       border: 1.5px solid transparent;
       background: var(--white);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
       border-radius: 9px;
       transition: all 0.15s ease;
-      line-height: 1.2;
     }
-
-    @media (min-width: 480px) {
-      .tab-btn { font-size: 0.84rem; padding: 0.65rem 0.5rem; }
-    }
-
-    .tab-btn.active {
-      background: var(--maskara-red);
-      color: var(--white);
-      border-color: var(--maskara-red-dark);
-      box-shadow: 0 3px 10px rgba(158, 27, 36, 0.28);
-    }
+    .tab-btn.active { background: var(--maskara-red); color: var(--white); border-color: var(--maskara-red-dark); }
 
     .calc-shell form { padding: 1.1rem 1rem 1.35rem; }
     @media (min-width: 600px) { .calc-shell form { padding: 1.25rem 1.4rem 1.5rem; } }
 
-    .form-group {
-      margin-bottom: 0.95rem;
-      width: 100%;
-    }
+    .form-group { margin-bottom: 0.9rem; width: 100%; }
 
-    .calc-shell label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.35rem;
-      color: var(--ink);
-    }
+    .calc-shell label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
     .calc-shell input,
     .calc-shell select,
@@ -593,27 +389,12 @@
     }
 
     .calc-shell input[type=number]::-webkit-inner-spin-button,
-    .calc-shell input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
+    .calc-shell input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     .calc-shell input[type=number] { -moz-appearance: textfield; }
-    .calc-shell textarea { resize: vertical; min-height: 72px; }
+    .calc-shell textarea { resize: vertical; min-height: 68px; }
+    .calc-shell input:focus, .calc-shell select:focus, .calc-shell textarea:focus { outline: none; border-color: var(--maskara-red); }
 
-    .calc-shell input:focus,
-    .calc-shell select:focus,
-    .calc-shell textarea:focus {
-      outline: none;
-      border-color: var(--maskara-red);
-    }
-
-    .round-picker {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.7rem 0.45rem;
-      margin-top: 0.35rem;
-    }
-
+    .round-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.7rem 0.45rem; margin-top: 0.35rem; }
     .round-item {
       border: 2px solid transparent;
       background: transparent;
@@ -628,7 +409,6 @@
       font-family: inherit;
       min-height: 44px;
     }
-
     .round-avatar {
       width: 66px;
       height: 66px;
@@ -637,116 +417,12 @@
       border: 2.5px solid #D8CFC2;
       background: var(--sand);
       flex-shrink: 0;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
-    @media (min-width: 480px) {
-      .round-avatar { width: 74px; height: 74px; }
-    }
-
-    .round-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-    }
-
-    .round-item span {
-      font-size: 0.74rem;
-      font-weight: 700;
-      line-height: 1.2;
-      color: var(--ink);
-      max-width: 100%;
-    }
-
-    .round-item.active .round-avatar {
-      border-color: var(--maskara-red);
-      box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.25);
-    }
-
-    .round-item.active span {
-      color: var(--maskara-red);
-    }
-
-    /* Börsen-Slot-Infobox & Schnellwahl-Buttons */
-    .boerse-slot-card {
-      background: var(--sand);
-      border: 1.5px solid #D8CFC2;
-      border-left: 5px solid var(--maskara-red);
-      border-radius: 12px;
-      padding: 0.85rem 0.95rem;
-      margin-bottom: 1rem;
-    }
-
-    .boerse-slot-head {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .boerse-slot-avatar {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--maskara-red);
-      flex-shrink: 0;
-    }
-
-    .boerse-slot-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-    }
-
-    .boerse-slot-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--maskara-red);
-    }
-
-    .boerse-slot-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.08rem;
-      color: var(--ink);
-    }
-
-    .boerse-slot-facts {
-      font-size: 0.83rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .quick-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-bottom: 0.55rem;
-    }
-
-    .quick-btn {
-      border: 1.5px solid var(--maskara-red);
-      background: var(--white);
-      color: var(--maskara-red);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      min-height: 38px;
-      padding: 0.4rem 0.75rem;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .quick-btn.active, .quick-btn:hover {
-      background: var(--maskara-red);
-      color: var(--white);
-    }
+    @media (min-width: 480px) { .round-avatar { width: 74px; height: 74px; } }
+    .round-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
+    .round-item span { font-size: 0.74rem; font-weight: 700; line-height: 1.2; color: var(--ink); max-width: 100%; }
+    .round-item.active .round-avatar { border-color: var(--maskara-red); box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.25); }
+    .round-item.active span { color: var(--maskara-red); }
 
     .price-card {
       background: var(--maskara-red);
@@ -754,51 +430,12 @@
       border-radius: 12px;
       padding: 0.95rem 1.05rem;
       margin: 1rem 0;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
     }
-
-    .price-card-title {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 0.22rem;
-    }
-
-    .price-display {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .price-amount {
-      font-family: 'Cinzel', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
+    .price-card-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold); text-transform: uppercase; margin-bottom: 0.22rem; }
+    .price-display { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .price-amount { font-family: 'Cinzel', serif; font-size: 1.65rem; font-weight: 700; line-height: 1; }
     .price-per-child { font-size: 0.84rem; color: rgba(255, 255, 255, 0.9); }
-
-    .price-includes {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.86);
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      padding-top: 0.42rem;
-      margin-top: 0.42rem;
-    }
-
-    .static-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      background: var(--sand);
-      border-left: 3px solid var(--maskara-orange);
-      padding: 0.6rem 0.75rem;
-      margin-bottom: 0.95rem;
-      border-radius: 0 8px 8px 0;
-    }
+    .price-includes { font-size: 0.76rem; color: rgba(255, 255, 255, 0.86); border-top: 1px solid rgba(255, 255, 255, 0.18); padding-top: 0.42rem; margin-top: 0.42rem; }
 
     .checkbox-group {
       display: flex;
@@ -809,23 +446,8 @@
       padding: 0.68rem 0.75rem;
       border-radius: 10px;
     }
-
-    .checkbox-group input[type="checkbox"] {
-      width: 20px;
-      height: 20px;
-      min-height: 20px;
-      margin-top: 1px;
-      accent-color: var(--maskara-red);
-      flex-shrink: 0;
-    }
-
-    .checkbox-group label {
-      margin-bottom: 0;
-      font-size: 0.78rem;
-      color: var(--ink);
-      font-weight: 400;
-      cursor: pointer;
-    }
+    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--maskara-red); flex-shrink: 0; }
+    .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
 
     .hinweis {
       margin: 0 0 0.7rem;
@@ -838,27 +460,10 @@
       font-weight: 600;
     }
 
-    .field-hint { font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
-
-    .contact-footer-note {
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--sand);
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      margin-bottom: 0.8rem;
-    }
-
+    .contact-footer-note { font-size: 0.8rem; color: var(--ink); background: var(--sand); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.8rem; }
     .contact-footer-note a { color: var(--maskara-red); font-weight: 700; }
-
-    .privacy-note {
-      font-size: 0.74rem;
-      color: var(--muted);
-      margin-bottom: 0.8rem;
-    }
-
+    .privacy-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.8rem; }
     .privacy-note a { color: var(--maskara-red); }
-
     .hidden { display: none !important; }
 
     footer {
@@ -870,7 +475,6 @@
       color: rgba(255, 255, 255, 0.9);
       margin-top: 1.5rem;
     }
-
     footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
   </style>
@@ -1199,17 +803,14 @@
     <section id="rechner">
       <div class="calc-shell">
         <div class="calc-head">
-          <h2 id="calc-main-title">Preisrechner &amp; Terminanfrage</h2>
-          <p id="calc-main-sub">Stück wählen, Kinderzahl eingeben und unverbindlich anfragen.</p>
+          <h2>Preisrechner &amp; Terminanfrage</h2>
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="anfrage">Gastspiel anfragen</button>
-          <button type="button" class="tab-btn" data-tab="boerse">Spieltag-Börse</button>
+          <button type="button" class="tab-btn active" data-tab="anfrage">Termin anfragen</button>
           <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
-        <!-- FORMULAR 1: Gastspiel an Ihrer Schule -->
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="termin-anfrage">
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
@@ -1263,7 +864,7 @@
 
           <div class="form-group">
             <label for="kinder">2. Anzahl der Kinder *</label>
-            <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required>
+            <input type="number" id="kinder" name="kinderzahl" min="1" required>
           </div>
 
           <div class="form-group">
@@ -1282,33 +883,29 @@
               <span class="price-per-child" id="price-per-child"></span>
             </div>
             <div class="price-includes">
-              <span id="price-note" style="display:block">Bitte Kinderzahl eingeben</span>
+              <span id="price-note" style="display:block">Kinderzahl eingeben</span>
               All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
             </div>
           </div>
 
-          <div class="static-note">
-            Kleine Schulen und Vorschulgruppen können sich für einen Spieltag zusammenschließen und Kosten teilen.
-          </div>
-
           <div class="form-group">
             <label for="schule">Schule / Einrichtung *</label>
-            <input type="text" id="schule" name="schule" required placeholder="Name der Schule">
+            <input type="text" id="schule" name="schule" required>
           </div>
 
           <div class="form-group">
-            <label for="ort-name">Ort der Schule *</label>
-            <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
+            <label for="ort-name">PLZ &amp; Ort *</label>
+            <input type="text" id="ort-name" name="ort" required>
           </div>
 
           <div class="form-group">
-            <label for="email">E-Mail für Bestätigung *</label>
-            <input type="email" id="email" name="email" required placeholder="lehrkraft@schule.de">
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" required>
           </div>
 
           <div class="form-group">
-            <label for="telefon">Telefonnummer</label>
-            <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" name="telefon">
           </div>
 
           <div class="form-group">
@@ -1323,149 +920,56 @@
 
           <div class="form-group">
             <label for="anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
+            <textarea id="anmerkungen" name="besondere_anmerkungen"></textarea>
           </div>
 
           <div class="checkbox-group">
             <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
+            <label for="erinnerung">Im nächsten Schuljahr per E-Mail erinnern (jederzeit widerrufbar).</label>
           </div>
 
           <div class="contact-footer-note">
-            Fragen vorab? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+            Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
+          <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
           <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
-        <!-- FORMULAR 2: Dazubuchen in der Spieltag-Börse (Weiherhaus Theater Ortenburg) -->
-        <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
-          <input type="hidden" name="form-name" value="boerse-anfrage">
-          <input type="hidden" id="boerse-termin-text" name="gewaehlter_termin" value="">
-          <input type="hidden" id="boerse-buchungsart" name="buchungsart" value="Freie Plätze dazubuchen">
-          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
-
-          <!-- 1. Feststehender Spieltag wählen -->
-          <div class="form-group">
-            <label for="boerse-slot-select">1. Spieltag im Weiherhaus Theater Ortenburg *</label>
-            <select id="boerse-slot-select" name="spieltag_id">
-              <option value="05-07-2027">Mo, 05. Juli 2027 – Das Glückskind (09:15 &amp; 10:45 Uhr)</option>
-              <option value="06-07-2027">Di, 06. Juli 2027 – Das Glückskind (09:00 Uhr / Zusatz 10:45 Uhr)</option>
-              <option value="12-07-2027">Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 / 11:00 Uhr)</option>
-              <option value="19-07-2027">Mo, 19. Juli 2027 – Die Zauberflöte (09:15 &amp; 13:15 Uhr)</option>
-              <option value="22-07-2027">Do, 22. Juli 2027 – Das Glückskind (09:00 Uhr / Zusatz 10:45 Uhr)</option>
-            </select>
-          </div>
-
-          <!-- Kompakte Übersicht zum gewählten Spieltag -->
-          <div class="boerse-slot-card">
-            <div class="boerse-slot-head">
-              <div class="boerse-slot-avatar"><img id="boerse-img" src="Info-G.webp" alt="Stückbild"></div>
-              <div>
-                <div class="boerse-slot-badge" id="boerse-badge">Plätze frei</div>
-                <div class="boerse-slot-title" id="boerse-title">Das Glückskind</div>
-              </div>
-            </div>
-            <div class="boerse-slot-facts" id="boerse-facts">
-              <strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr · <strong>Frei:</strong> ca. 135 Plätze
-            </div>
-          </div>
-
-          <!-- 2. Option: Restplätze oder Zusatzvorstellung (nur sichtbar wenn Zusatztermin möglich) -->
-          <div class="form-group hidden" id="boerse-option-wrap">
-            <label>2. Gewünschte Vorstellung an diesem Tag</label>
-            <div class="quick-pills" id="boerse-option-pills">
-              <button type="button" class="quick-btn active" data-mode="rest" id="btn-mode-rest">In bestehende Vorstellung (Restplätze)</button>
-              <button type="button" class="quick-btn" data-mode="zusatz" id="btn-mode-zusatz">Eigene Zusatzvorstellung (bis 180 Kinder)</button>
-            </div>
-          </div>
-
-          <!-- 3. Gruppengröße mit Ein-Klick-Button "Komplett auffüllen" -->
-          <div class="form-group">
-            <label for="boerse-kinder" id="boerse-kinder-label">2. Gruppengröße / Anzahl der Kinder *</label>
-            <div class="quick-pills">
-              <button type="button" class="quick-btn" id="btn-fill-all">Komplett auffüllen (135 Kinder)</button>
-              <button type="button" class="quick-btn active" id="btn-custom-size">Eigene Gruppengröße</button>
-            </div>
-            <input type="number" id="boerse-kinder" name="kinderzahl" placeholder="z. B. 25" min="1" required>
-            <div class="field-hint" id="boerse-kinder-hint">Maximal verfügbare Plätze für diese Auswahl: 135 Kinder.</div>
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-einrichtung">Schule / Kindergarten / Einrichtung *</label>
-            <input type="text" id="boerse-einrichtung" name="einrichtung" required placeholder="Name der Einrichtung">
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-ort">Ort *</label>
-            <input type="text" id="boerse-ort" name="ort" required placeholder="PLZ &amp; Ort">
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-email">E-Mail für Bestätigung *</label>
-            <input type="email" id="boerse-email" name="email" required placeholder="ansprechpartner@einrichtung.de">
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-telefon">Telefonnummer</label>
-            <input type="tel" id="boerse-telefon" name="telefon" placeholder="Für Rückfragen">
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-anmerkungen">Anmerkungen (z. B. gewünschte Uhrzeit oder Begleitpersonen)</label>
-            <textarea id="boerse-anmerkungen" name="anmerkungen" placeholder="Optional: gewünschte Uhrzeit, Anreise oder sonstige Hinweise..."></textarea>
-          </div>
-
-          <div class="checkbox-group">
-            <input type="checkbox" id="boerse-erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="boerse-erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
-          </div>
-
-          <div class="contact-footer-note">
-            Direkt abstimmen? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
-          </div>
-
-          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
-          <button type="submit" class="btn-red" style="width:100%">Plätze unverbindlich anfragen</button>
-        </form>
-
-        <!-- FORMULAR 3: Rückruf -->
         <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="rueckruf-anfrage">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
-            <label for="rr-name">Ihr Name *</label>
-            <input type="text" id="rr-name" name="name" required placeholder="Vor- und Nachname">
+            <label for="rr-name">Name *</label>
+            <input type="text" id="rr-name" name="name" required>
           </div>
 
           <div class="form-group">
             <label for="rr-schule">Schule / Einrichtung *</label>
-            <input type="text" id="rr-schule" name="schule" required placeholder="Name der Schule &amp; Ort">
+            <input type="text" id="rr-schule" name="schule" required>
           </div>
 
           <div class="form-group">
-            <label for="rr-telefon">Telefonnummer *</label>
-            <input type="tel" id="rr-telefon" name="telefon" required placeholder="Direktwahl oder Sekretariat">
+            <label for="rr-telefon">Telefon *</label>
+            <input type="tel" id="rr-telefon" name="telefon" required>
           </div>
 
           <div class="form-group">
-            <label for="rr-zeit">Wunschzeit für Rückruf (15-Minuten-Takt)</label>
+            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
             <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
-            <div class="field-hint">Mo–Fr 09:00–14:00 Uhr (rundet auf 15 Min.)</div>
           </div>
 
           <div class="form-group">
             <label for="rr-anmerkungen">Besondere Anmerkungen</label>
-            <textarea id="rr-anmerkungen" name="besondere_anmerkungen" placeholder="Kurz worum es geht (optional)"></textarea>
+            <textarea id="rr-anmerkungen" name="besondere_anmerkungen"></textarea>
           </div>
 
           <div class="contact-footer-note">
-            Direkt erreichbar: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+            Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
+          <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
           <button type="submit" class="btn-red" style="width:100%">Rückruf anfordern</button>
         </form>
       </div>
@@ -1496,12 +1000,177 @@
         pauschaleZwei: { solo: 1810, zf: 3110 }
       };
 
-      var BOERSE_SLOTS = {
-        '05-07-2027': {
-          datum: 'Mo, 05. Juli 2027',
-          titel: 'Das Glückskind',
-          bild: 'Info-G.webp',
-          badge: 'Plätze frei',
-          facts: '<strong>Vorstellungen:</strong> 09:15 &amp; 10:45 Uhr · <strong>Frei:</strong> ca. 135 Plätze für Gruppen &amp; Klassen',
-          restMax: 135,
-          restLabel: 'Vor
+      function switchTab(tabName) {
+        var fa = document.getElementById('form-anfrage');
+        var fr = document.getElementById('form-rueckruf');
+        var isAnfrage = tabName === 'anfrage';
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        if (fa) fa.classList.toggle('hidden', !isAnfrage);
+        if (fr) fr.classList.toggle('hidden', isAnfrage);
+      }
+
+      function stufe(tabelle, n) {
+        var von = 1;
+        for (var i = 0; i < tabelle.length; i++) {
+          if (n <= tabelle[i][0]) return { preis: tabelle[i][1], von: von, bis: tabelle[i][0] };
+          von = tabelle[i][0] + 1;
+        }
+        return null;
+      }
+
+      function calculate() {
+        var kinderEl = document.getElementById('kinder');
+        var stueckEl = document.getElementById('stueck');
+        var sel = document.getElementById('vorstellungen');
+        var priceVal = document.getElementById('price-val');
+        var note = document.getElementById('price-note');
+        var inPreis = document.getElementById('calc-price-input');
+        var inStufe = document.getElementById('calc-stufe-input');
+        var perKind = document.getElementById('price-per-child');
+        var inPerKind = document.getElementById('calc-perkind-input');
+        var hinweis = document.getElementById('hinweis');
+        if (!kinderEl || !priceVal) return;
+
+        var n = parseInt(kinderEl.value, 10) || 0;
+        var mode = (stueckEl && stueckEl.value === 'zauberfloete') ? 'zf' : 'solo';
+        var preis = null, text = '', stufeTxt = '';
+        if (hinweis) hinweis.classList.add('hidden');
+
+        if (n <= 0) {
+          priceVal.textContent = '— €';
+          if (perKind) perKind.textContent = '';
+          if (inPerKind) inPerKind.value = '';
+          if (note) note.textContent = 'Kinderzahl eingeben';
+          if (inPreis) inPreis.value = '';
+          if (inStufe) inStufe.value = '';
+          return;
+        }
+        if (n >= 450) {
+          priceVal.textContent = 'Auf Anfrage';
+          if (perKind) perKind.textContent = '';
+          if (inPerKind) inPerKind.value = '';
+          if (note) note.textContent = 'Ab 450 Kindern erstellen wir ein persönliches Angebot.';
+          if (inPreis) inPreis.value = 'Auf Anfrage';
+          if (inStufe) inStufe.value = 'ab 450';
+          return;
+        }
+        if (n > 269 && sel && sel.value === '1') {
+          sel.value = '2';
+          if (hinweis) {
+            hinweis.textContent = 'Ab 270 Kindern zwei Vorstellungen – automatisch umgestellt.';
+            hinweis.classList.remove('hidden');
+          }
+        }
+        var v = sel ? parseInt(sel.value, 10) : 1;
+        if (v === 1) {
+          var s1 = stufe(PREISE.eine[mode], n);
+          preis = s1.preis;
+          stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
+        } else if (n < 240) {
+          preis = PREISE.pauschaleZwei[mode];
+          stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
+          text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
+        } else {
+          var s2 = stufe(PREISE.zwei[mode], n);
+          preis = s2.preis;
+          stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
+        }
+
+        var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (perKind) perKind.textContent = '(ca. ' + pk + ' € pro Kind)';
+        if (inPerKind) inPerKind.value = pk + ' EUR';
+        priceVal.textContent = preis.toLocaleString('de-DE') + ' €';
+        if (note) note.textContent = text;
+        if (inPreis) inPreis.value = preis + ' EUR';
+        if (inStufe) inStufe.value = stufeTxt;
+      }
+
+      function syncRoundSelection(type, title) {
+        var stueckInput = document.getElementById('stueck');
+        var titleInput = document.getElementById('stueck-titel-input');
+        if (stueckInput) stueckInput.value = type;
+        if (titleInput) titleInput.value = title;
+        document.querySelectorAll('.round-item').forEach(function (btn) {
+          var pTitle = btn.getAttribute('data-title');
+          var pType = btn.getAttribute('data-type');
+          var match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
+          btn.classList.toggle('active', match);
+        });
+        calculate();
+      }
+
+      document.addEventListener('click', function (e) {
+        var pill = e.target.closest('.pill');
+        if (pill) {
+          var playerKey = pill.getAttribute('data-filter') || 'alle';
+          document.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
+          pill.classList.add('active');
+          document.querySelectorAll('.flip-card').forEach(function (card) {
+            var players = (card.getAttribute('data-players') || '').split(' ');
+            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
+          });
+          return;
+        }
+
+        var mini = e.target.closest('.btn-mini');
+        if (mini) {
+          switchTab('anfrage');
+          syncRoundSelection(mini.getAttribute('data-pick-type') || 'solo', mini.getAttribute('data-pick-title') || '');
+          return;
+        }
+
+        var card = e.target.closest('.flip-card');
+        if (card && !e.target.closest('a')) {
+          card.classList.toggle('flipped');
+          return;
+        }
+
+        var round = e.target.closest('.round-item');
+        if (round) {
+          syncRoundSelection(round.getAttribute('data-type') || 'solo', round.getAttribute('data-title') || '');
+          return;
+        }
+
+        var tab = e.target.closest('.tab-btn');
+        if (tab) {
+          switchTab(tab.getAttribute('data-tab'));
+        }
+      });
+
+      document.addEventListener('input', function (e) {
+        if (e.target && e.target.id === 'kinder') {
+          calculate();
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target && e.target.id === 'vorstellungen') {
+          calculate();
+        }
+      });
+
+      document.addEventListener('blur', function (e) {
+        if (e.target && e.target.id === 'rr-zeit' && e.target.value) {
+          var parts = e.target.value.split(':');
+          var h = parseInt(parts[0], 10);
+          var m = parseInt(parts[1], 10);
+          if (!isNaN(h) && !isNaN(m)) {
+            var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
+            e.target.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
+          }
+        }
+      }, true);
+
+      var d = new Date();
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var t1 = document.getElementById('t1');
+      var t2 = document.getElementById('t2');
+      if (t1) t1.min = iso;
+      if (t2) t2.min = iso;
+    })();
+  </script>
+
+</body>
+</html>
