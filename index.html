@@ -44,7 +44,6 @@
       line-height: 1.2;
     }
 
-    /* Sticky Header im Original-Look */
     header {
       position: sticky;
       top: 0;
@@ -116,7 +115,6 @@
       padding: 0 1.25rem;
     }
 
-    /* Hero */
     .hero {
       padding: 2.25rem 0 2rem;
     }
@@ -202,7 +200,6 @@
       }
     }
 
-    /* Prominente Weiherhaus-Box (Spieltag-Börse) */
     .weiherhaus-spotlight {
       background: var(--cream);
       color: var(--ink);
@@ -254,7 +251,6 @@
       flex-shrink: 0;
     }
 
-    /* Emotion / Bilder Karten */
     .visual-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -321,7 +317,6 @@
       color: rgba(255, 255, 255, 0.92);
     }
 
-    /* Sections */
     section {
       padding: 2.25rem 0;
     }
@@ -337,7 +332,6 @@
       max-width: 620px;
     }
 
-    /* Pädagogischer Mehrwert */
     .benefit-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -382,7 +376,6 @@
       color: var(--muted);
     }
 
-    /* Filter Pills */
     .filter-pills {
       display: flex;
       flex-wrap: wrap;
@@ -409,7 +402,6 @@
       color: var(--white);
     }
 
-    /* Flip-Plakate Grid */
     .poster-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -418,7 +410,7 @@
 
     @media (min-width: 720px) {
       .poster-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 1.25rem;
       }
     }
@@ -440,7 +432,6 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     }
 
-    /* Umdrehen bei Hover (Desktop) oder Klick (.flipped auf Mobile/Desktop) */
     @media (hover: hover) {
       .flip-card:hover .flip-inner {
         transform: rotateY(180deg);
@@ -462,7 +453,6 @@
       overflow: hidden;
     }
 
-    /* Vorderseite: Nur Plakatbild */
     .flip-front {
       background: #231F20;
       border: 3px solid rgba(255, 255, 255, 0.85);
@@ -472,17 +462,17 @@
     }
 
     .flip-front img {
-      position: absolute;
-      inset: 0;
+      position: relative;
+      z-index: 1;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    /* Fallback-Optik falls das Bild noch nicht im Ordner liegt */
     .poster-fallback {
       position: absolute;
       inset: 0;
+      z-index: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -508,11 +498,11 @@
     }
 
     .flip-hint {
-      position: relative;
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.5rem;
       z-index: 2;
-      align-self: flex-end;
-      margin: 0.5rem;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
       color: var(--white);
       font-size: 0.72rem;
       font-weight: 600;
@@ -521,7 +511,6 @@
       backdrop-filter: blur(4px);
     }
 
-    /* Rückseite: Kompakte Eckdaten */
     .flip-back {
       background: var(--cream);
       color: var(--ink);
@@ -584,7 +573,6 @@
       background: var(--maskara-red-dark);
     }
 
-    /* Ablauf */
     .steps-box {
       background: rgba(0, 0, 0, 0.18);
       border: 1.5px solid rgba(255, 255, 255, 0.25);
@@ -636,7 +624,6 @@
       color: rgba(255, 255, 255, 0.9);
     }
 
-    /* Abschluss-Banner */
     .cta-banner {
       background: var(--maskara-red);
       color: var(--white);
@@ -701,7 +688,6 @@
 </head>
 <body>
 
-  <!-- Navigation -->
   <header>
     <div class="nav-inner">
       <a href="#" class="brand">
@@ -716,7 +702,6 @@
 
   <main class="container">
 
-    <!-- Hero -->
     <section class="hero">
       <span class="eyebrow">Seit über 30 Jahren an bayerischen Schulen</span>
       <h1>Lebendiges Maskentheater – direkt in Ihrer Schule.</h1>
@@ -733,7 +718,6 @@
         </a>
       </div>
 
-      <!-- Prominente Weiherhaus / Spieltag-Börse Karte -->
       <div class="weiherhaus-spotlight">
         <div>
           <span class="wh-badge">Ausflug ins Theater · Ortenburg</span>
@@ -749,10 +733,8 @@
         </div>
       </div>
 
-      <!-- Emotion & Atmosphäre (hier später eure echten Schulfotos verlinken) -->
       <div class="visual-grid">
         <div class="photo-card">
-          <!-- <img src="img/schule-turnhalle.jpg" alt="Kinder schauen gespannt in der Turnhalle zu"> -->
           <div class="photo-overlay">
             <span class="photo-tag">Gänsehaut & Staunen</span>
             <h3>Echte Emotionen statt Bildschirm</h3>
@@ -760,7 +742,6 @@
           </div>
         </div>
         <div class="photo-card alt">
-          <!-- <img src="img/masken-nah.jpg" alt="Handgefertigte Ledermasken zum Anfassen"> -->
           <div class="photo-overlay">
             <span class="photo-tag">Nahbar & Echt</span>
             <h3>Handwerk zum Anfassen</h3>
@@ -770,7 +751,6 @@
       </div>
     </section>
 
-    <!-- Pädagogischer Mehrwert -->
     <section>
       <h2 class="section-title">Warum Maskentheater im Schulalltag wirkt</h2>
       <p class="section-lead">
@@ -798,7 +778,6 @@
       </div>
     </section>
 
-    <!-- Stücke als interaktive Plakat-Karten -->
     <section id="stuecke">
       <h2 class="section-title">Unsere Stücke für Schulen</h2>
       <p class="section-lead">
@@ -813,7 +792,7 @@
 
       <div class="poster-grid">
 
-        <!-- 1. Die Zauberflöte -->
+        <!-- Za -> Die Zauberflöte -->
         <div class="flip-card" data-category="weiterfuehrend grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
@@ -821,7 +800,7 @@
                 <span>Masken-Singspiel</span>
                 <strong>Die Zauberflöte</strong>
               </div>
-              <img src="img/plakat-zauberfloete.jpg" alt="Plakat Die Zauberflöte" onerror="this.style.display='none'">
+              <img src="Info-Za.webp" alt="Plakat Die Zauberflöte" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
@@ -838,7 +817,7 @@
           </div>
         </div>
 
-        <!-- 2. Das Glückskind -->
+        <!-- G -> Das Glückskind -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
@@ -846,7 +825,7 @@
                 <span>Grimms Märchen</span>
                 <strong>Das Glückskind</strong>
               </div>
-              <img src="img/plakat-glueckskind.jpg" alt="Plakat Das Glückskind" onerror="this.style.display='none'">
+              <img src="Info-G.webp" alt="Plakat Das Glückskind" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
@@ -863,7 +842,7 @@
           </div>
         </div>
 
-        <!-- 3. Das Eselein -->
+        <!-- Es -> Das Eselein -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
@@ -871,7 +850,7 @@
                 <span>Grimms Märchen</span>
                 <strong>Das Eselein</strong>
               </div>
-              <img src="img/plakat-eselein.jpg" alt="Plakat Das Eselein" onerror="this.style.display='none'">
+              <img src="Info-Es.webp" alt="Plakat Das Eselein" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
@@ -888,7 +867,7 @@
           </div>
         </div>
 
-        <!-- 4. Die Kristallkugel -->
+        <!-- K -> Die Kristallkugel -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
@@ -896,7 +875,7 @@
                 <span>Grimms Märchen</span>
                 <strong>Die Kristallkugel</strong>
               </div>
-              <img src="img/plakat-kristallkugel.jpg" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
+              <img src="Info-K.webp" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
@@ -913,82 +892,57 @@
           </div>
         </div>
 
-        <!-- 5. Der Teufel mit den drei goldenen Haaren -->
+        <!-- Wa -> Das Wasser des Lebens -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
                 <span>Grimms Märchen</span>
-                <strong>Der Teufel mit den drei goldenen Haaren</strong>
+                <strong>Das Wasser des Lebens</strong>
               </div>
-              <img src="img/plakat-teufel.jpg" alt="Plakat Der Teufel mit den drei goldenen Haaren" onerror="this.style.display='none'">
+              <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
               <div>
-                <h3 class="back-title">Der Teufel mit den 3 goldenen Haaren</h3>
+                <h3 class="back-title">Das Wasser des Lebens</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Moise Schmidt (Solo)</li>
-                  <li><strong>Größe/Stufe:</strong> 1. – 6. Klasse</li>
-                </ul>
-                <p class="back-summary">Fliegender Rollenwechsel, feiner Humor und poetische Tiefe auf der abenteuerlichen Reise bis in die Hölle.</p>
-              </div>
-              <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Der goldene Vogel -->
-        <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Der goldene Vogel</strong>
-              </div>
-              <img src="img/plakat-goldener-vogel.jpg" alt="Plakat Der goldene Vogel" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div>
-                <h3 class="back-title">Der goldene Vogel</h3>
-                <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Moise Schmidt (Solo)</li>
+                  <li><strong>Spieler:</strong> Stefan Knoll (Solo)</li>
                   <li><strong>Größe/Stufe:</strong> 1. – 5. Klasse</li>
                 </ul>
-                <p class="back-summary">Warum es sich lohnt, auf einen guten Rat zu hören: Ein bildstarkes Märchen mit einem sprechenden Fuchs.</p>
+                <p class="back-summary">Eine märchenhafte Suche nach Heilung, Herzenswärme und dem richtigen Weg durch fremde Welten.</p>
               </div>
               <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 7. Die Prinzessin auf dem Baum -->
+        <!-- L -> Der faule Lars und die Prinzessin -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
                 <span>Märchen</span>
-                <strong>Die Prinzessin auf dem Baum</strong>
+                <strong>Der faule Lars und die Prinzessin</strong>
               </div>
-              <img src="img/plakat-prinzessin-baum.jpg" alt="Plakat Die Prinzessin auf dem Baum" onerror="this.style.display='none'">
+              <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
               <div>
-                <h3 class="back-title">Die Prinzessin auf dem Baum</h3>
+                <h3 class="back-title">Der faule Lars &amp; die Prinzessin</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Moise Schmidt (Solo)</li>
+                  <li><strong>Spieler:</strong> Stefan Knoll (Solo)</li>
                   <li><strong>Größe/Stufe:</strong> 1. – 5. Klasse</li>
                 </ul>
-                <p class="back-summary">Eine poetische Geschichte über Neugier, Naturverbundenheit und das Überwinden großer Hindernisse.</p>
+                <p class="back-summary">Augenzwinkerndes Märchen über Gelassenheit, unverhoffte Wendungen und ein Herz am rechten Fleck.</p>
               </div>
               <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <!-- 8. Zottelhaube -->
+        <!-- HZ -> Zottelhaube -->
         <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
           <div class="flip-inner">
             <div class="flip-front">
@@ -996,7 +950,7 @@
                 <span>Norwegisches Märchen</span>
                 <strong>Zottelhaube</strong>
               </div>
-              <img src="img/plakat-zottelhaube.jpg" alt="Plakat Zottelhaube" onerror="this.style.display='none'">
+              <img src="Info-HZ.webp" alt="Plakat Zottelhaube" onerror="this.style.display='none'">
               <span class="flip-hint">↻ Infos</span>
             </div>
             <div class="flip-back">
@@ -1013,10 +967,59 @@
           </div>
         </div>
 
+        <!-- V -> Der goldene Vogel -->
+        <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Grimms Märchen</span>
+                <strong>Der goldene Vogel</strong>
+              </div>
+              <img src="Info-V.webp" alt="Plakat Der goldene Vogel" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3 class="back-title">Der goldene Vogel</h3>
+                <ul class="back-specs">
+                  <li><strong>Spieler:</strong> Moise Schmidt (Solo)</li>
+                  <li><strong>Größe/Stufe:</strong> 1. – 5. Klasse</li>
+                </ul>
+                <p class="back-summary">Warum es sich lohnt, auf einen guten Rat zu hören: Ein bildstarkes Märchen mit einem sprechenden Fuchs.</p>
+              </div>
+              <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- B -> Die Prinzessin auf dem Baum -->
+        <div class="flip-card" data-category="grundschule" onclick="this.classList.toggle('flipped')">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Märchen</span>
+                <strong>Die Prinzessin auf dem Baum</strong>
+              </div>
+              <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div>
+                <h3 class="back-title">Die Prinzessin auf dem Baum</h3>
+                <ul class="back-specs">
+                  <li><strong>Spieler:</strong> Moise Schmidt (Solo)</li>
+                  <li><strong>Größe/Stufe:</strong> 1. – 5. Klasse</li>
+                </ul>
+                <p class="back-summary">Eine poetische Geschichte über Neugier, Naturverbundenheit und das Überwinden großer Hindernisse.</p>
+              </div>
+              <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <!-- Ablauf -->
     <section>
       <div class="steps-box">
         <h2 class="section-title">So unkompliziert kommt das Theater zu Ihnen</h2>
@@ -1052,7 +1055,6 @@
       </div>
     </section>
 
-    <!-- Einladender Abschluss -->
     <div class="cta-banner">
       <h2>Neugierig geworden?</h2>
       <p>
