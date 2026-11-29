@@ -602,7 +602,6 @@
       border-color: var(--maskara-red);
     }
 
-    /* Runde Plakat-Medaillons mit ausgeschriebenen Titeln */
     .round-picker {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -851,15 +850,15 @@
       <p class="section-lead">Plakat antippen oder berühren zum Umdrehen – filtern Sie nach Spieler.</p>
 
       <div class="filter-pills" role="tablist">
-        <button type="button" class="pill active" onclick="filterShows('alle', this)">Alle</button>
-        <button type="button" class="pill" onclick="filterShows('moise', this)">Moise Schmidt</button>
-        <button type="button" class="pill" onclick="filterShows('floris', this)">Floris Kahlert</button>
-        <button type="button" class="pill" onclick="filterShows('heribert', this)">Heribert Haider</button>
-        <button type="button" class="pill" onclick="filterShows('stefan', this)">Stefan Knoll</button>
+        <button type="button" class="pill active" data-filter="alle">Alle</button>
+        <button type="button" class="pill" data-filter="moise">Moise Schmidt</button>
+        <button type="button" class="pill" data-filter="floris">Floris Kahlert</button>
+        <button type="button" class="pill" data-filter="heribert">Heribert Haider</button>
+        <button type="button" class="pill" data-filter="stefan">Stefan Knoll</button>
       </div>
 
       <div class="poster-grid">
-        <div class="flip-card" data-players="floris heribert stefan" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="floris heribert stefan">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Masken-Singspiel</span><strong>Die Zauberflöte</strong></div>
@@ -877,12 +876,12 @@
                 <p class="back-summary">Drei Herren, die als Kinder die drei Knaben sangen, schwelgen in Erinnerungen und erwecken Mozarts Werk mit Masken, Musik und Gesang zum Leben.</p>
                 <div class="back-extra">Idee: Stefan Knoll · Regie: Ulrike Möckel · Masken, Kostüme &amp; Bühne: Frieder Kahlert</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('zauberfloete', 'Die Zauberflöte')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="floris" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="floris">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Glückskind</strong></div>
@@ -900,12 +899,12 @@
                 <p class="back-summary">Dem Glückskind wird die Königstochter geweissagt. Trotz böser Pläne des Königs geht es furchtlos seinen Weg und trifft auf helfende Menschen.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken, Bühnenbild &amp; Produktion: Frieder Kahlert</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Glückskind')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Glückskind">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="heribert" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="heribert">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Norwegisches Volksmärchen</span><strong>Zottelhaube</strong></div>
@@ -923,12 +922,12 @@
                 <p class="back-summary">Als Goldhaar im Kampf mit Trollweibern ihren Kopf verliert, segelt die unzertrennliche Schwester Zottelhaube ins Land der Trollweiber, um sie zu erlösen.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Zottelhaube')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Zottelhaube">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="moise">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Grimms Märchen</span><strong>Der goldene Vogel</strong></div>
@@ -946,12 +945,12 @@
                 <p class="back-summary">Während die älteren Brüder ihren Auftrag vergessen, macht sich der jüngste Sohn auf die Suche nach dem goldenen Vogel – und bekommt Rat und Hilfe von einem Fuchs.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Der goldene Vogel')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Der goldene Vogel">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="moise">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Märchen aus Deutschland</span><strong>Die Prinzessin auf dem Baum</strong></div>
@@ -969,12 +968,12 @@
                 <p class="back-summary">Ein junger Schweinehirt klettert auf einen himmelhohen Baum und findet eine verwünschte Prinzessin. Als sie verschwindet, helfen ihm drei wilde Tiere auf dem Weg zur Befreiung.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Die Prinzessin auf dem Baum')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="stefan">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Eselein</strong></div>
@@ -992,12 +991,12 @@
                 <p class="back-summary">Trotz seiner Eseleinsgestalt ist der Königssohn ein meisterlicher Lautenspieler. Er zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
                 <div class="back-extra">Regie &amp; Bearbeitung: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Eselein')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Eselein">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="stefan">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Brüder Grimm</span><strong>Die Kristallkugel</strong></div>
@@ -1015,12 +1014,12 @@
                 <p class="back-summary">Zwei Brüder werden von der Zauberin verzaubert. Der jüngste Sohn stellt sich den Aufgaben im Schloss von der goldenen Sonne und erlöst mit der Kristallkugel alle.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Die Kristallkugel')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Die Kristallkugel">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="stefan">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Brüder Grimm</span><strong>Das Wasser des Lebens</strong></div>
@@ -1038,12 +1037,12 @@
                 <p class="back-summary">Für seinen kranken Vater sucht der jüngste Königssohn das Wasser des Lebens. Dank seiner Freundlichkeit hilft ihm ein Zwerg – doch der Weg ins verwünschte Schloss hat seine Tücken.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Das Wasser des Lebens')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Anfragen</a>
             </div>
           </div>
         </div>
 
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+        <div class="flip-card" data-players="stefan">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback"><span>Dänisches Volksmärchen</span><strong>Der faule Lars und die Prinzessin</strong></div>
@@ -1061,7 +1060,7 @@
                 <p class="back-summary">Der zufriedene Lars wird von der Prinzessin verspottet. Mit Hilfe eines Frosches und eigener Wunschkraft wächst er über sich hinaus und wird ihr ebenbürtig.</p>
                 <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
-              <a href="#rechner" class="btn-mini" onclick="pickPoster('solo', 'Der faule Lars und die Prinzessin')">Anfragen</a>
+              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Anfragen</a>
             </div>
           </div>
         </div>
@@ -1121,8 +1120,8 @@
         </div>
 
         <div class="tabs">
-          <button type="button" class="tab-btn active" onclick="switchTab('anfrage')">Termin anfragen</button>
-          <button type="button" class="tab-btn" onclick="switchTab('rueckruf')">Rückruf anfordern</button>
+          <button type="button" class="tab-btn active" data-tab="anfrage">Termin anfragen</button>
+          <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
         <!-- FORMULAR 1: Stück -> Kinder -> Vorstellungen -> Preis -> Schule/Termine -> Besondere Anmerkungen -->
@@ -1135,43 +1134,43 @@
           <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="Das Glückskind">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <!-- 1. Vorstellung / Stück (ausgeschriebene Titel + Hover-Titel) -->
+          <!-- 1. Vorstellung / Stück -->
           <div class="form-group">
             <label>1. Vorstellung / Stück</label>
             <div class="round-picker">
-              <button type="button" class="round-item" title="Die Zauberflöte" data-type="zauberfloete" data-title="Die Zauberflöte" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Zauberflöte" data-type="zauberfloete" data-title="Die Zauberflöte">
                 <div class="round-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
                 <span>Die Zauberflöte</span>
               </button>
-              <button type="button" class="round-item active" title="Das Glückskind" data-type="solo" data-title="Das Glückskind" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item active" title="Das Glückskind" data-type="solo" data-title="Das Glückskind">
                 <div class="round-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
                 <span>Das Glückskind</span>
               </button>
-              <button type="button" class="round-item" title="Zottelhaube" data-type="solo" data-title="Zottelhaube" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Zottelhaube" data-type="solo" data-title="Zottelhaube">
                 <div class="round-avatar"><img src="Info-HZ.webp" alt="Zottelhaube"></div>
                 <span>Zottelhaube</span>
               </button>
-              <button type="button" class="round-item" title="Der goldene Vogel" data-type="solo" data-title="Der goldene Vogel" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Der goldene Vogel" data-type="solo" data-title="Der goldene Vogel">
                 <div class="round-avatar"><img src="Info-V.webp" alt="Der goldene Vogel"></div>
                 <span>Der goldene Vogel</span>
               </button>
-              <button type="button" class="round-item" title="Die Prinzessin auf dem Baum" data-type="solo" data-title="Die Prinzessin auf dem Baum" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Prinzessin auf dem Baum" data-type="solo" data-title="Die Prinzessin auf dem Baum">
                 <div class="round-avatar"><img src="Info-B.webp" alt="Die Prinzessin auf dem Baum"></div>
                 <span>Die Prinzessin auf dem Baum</span>
               </button>
-              <button type="button" class="round-item" title="Das Eselein" data-type="solo" data-title="Das Eselein" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Das Eselein" data-type="solo" data-title="Das Eselein">
                 <div class="round-avatar"><img src="Info-Es.webp" alt="Das Eselein"></div>
                 <span>Das Eselein</span>
               </button>
-              <button type="button" class="round-item" title="Die Kristallkugel" data-type="solo" data-title="Die Kristallkugel" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Die Kristallkugel" data-type="solo" data-title="Die Kristallkugel">
                 <div class="round-avatar"><img src="Info-K.webp" alt="Die Kristallkugel"></div>
                 <span>Die Kristallkugel</span>
               </button>
-              <button type="button" class="round-item" title="Das Wasser des Lebens" data-type="solo" data-title="Das Wasser des Lebens" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Das Wasser des Lebens" data-type="solo" data-title="Das Wasser des Lebens">
                 <div class="round-avatar"><img src="Info-Wa.webp" alt="Das Wasser des Lebens"></div>
                 <span>Das Wasser des Lebens</span>
               </button>
-              <button type="button" class="round-item" title="Der faule Lars und die Prinzessin" data-type="solo" data-title="Der faule Lars und die Prinzessin" onclick="selectRoundItem(this)">
+              <button type="button" class="round-item" title="Der faule Lars und die Prinzessin" data-type="solo" data-title="Der faule Lars und die Prinzessin">
                 <div class="round-avatar"><img src="Info-L.webp" alt="Der faule Lars und die Prinzessin"></div>
                 <span>Der faule Lars und die Prinzessin</span>
               </button>
@@ -1181,13 +1180,13 @@
           <!-- 2. Anzahl Kinder -->
           <div class="form-group">
             <label for="kinder">2. Anzahl der Kinder *</label>
-            <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required oninput="calculate()">
+            <input type="number" id="kinder" name="kinderzahl" placeholder="z. B. 120" min="1" required>
           </div>
 
           <!-- 3. Anzahl Vorstellungen -->
           <div class="form-group">
             <label for="vorstellungen">3. Anzahl Vorstellungen</label>
-            <select id="vorstellungen" name="vorstellungen" onchange="calculate()">
+            <select id="vorstellungen" name="vorstellungen">
               <option value="1">1 Vorstellung</option>
               <option value="2">2 Vorstellungen (am selben Tag)</option>
             </select>
@@ -1203,4 +1202,307 @@
             </div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Bitte Kinderzahl eingeben</span>
-              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20
+              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
+            </div>
+          </div>
+
+          <div class="static-note">
+            Kleine Schulen und Vorschulgruppen können sich für einen Spieltag zusammenschließen und Kosten teilen.
+          </div>
+
+          <div class="form-group">
+            <label for="schule">Schule / Einrichtung *</label>
+            <input type="text" id="schule" name="schule" required placeholder="Name der Schule">
+          </div>
+
+          <div class="form-group">
+            <label for="ort-name">Ort der Schule *</label>
+            <input type="text" id="ort-name" name="ort" required placeholder="PLZ &amp; Ort">
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-Mail für Bestätigung *</label>
+            <input type="email" id="email" name="email" required placeholder="lehrkraft@schule.de">
+          </div>
+
+          <div class="form-group">
+            <label for="telefon">Telefonnummer</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="Für Rückfragen">
+          </div>
+
+          <div class="form-group">
+            <label for="t1">Wunschtermin 1 *</label>
+            <input type="date" id="t1" name="wunschtermin_1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="t2">Wunschtermin 2</label>
+            <input type="date" id="t2" name="wunschtermin_2">
+          </div>
+
+          <div class="form-group">
+            <label for="anmerkungen">Besondere Anmerkungen</label>
+            <textarea id="anmerkungen" name="besondere_anmerkungen" placeholder="z. B. Weiherhaus-Wunsch, Raumverhältnisse, Bus-/Spieltag-Teilung oder Sonstiges"></textarea>
+          </div>
+
+          <div class="checkbox-group">
+            <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+            <label for="erinnerung">Im nächsten Schuljahr per E-Mail an eine rechtzeitige Buchung erinnern (jederzeit widerrufbar).</label>
+          </div>
+
+          <div class="contact-footer-note">
+            Fragen vorab? Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
+          <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
+        </form>
+
+        <!-- FORMULAR 2: Rückruf -->
+        <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="rueckruf-anfrage">
+          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+
+          <div class="form-group">
+            <label for="rr-name">Ihr Name *</label>
+            <input type="text" id="rr-name" name="name" required placeholder="Vor- und Nachname">
+          </div>
+
+          <div class="form-group">
+            <label for="rr-schule">Schule / Einrichtung *</label>
+            <input type="text" id="rr-schule" name="schule" required placeholder="Name der Schule &amp; Ort">
+          </div>
+
+          <div class="form-group">
+            <label for="rr-telefon">Telefonnummer *</label>
+            <input type="tel" id="rr-telefon" name="telefon" required placeholder="Direktwahl oder Sekretariat">
+          </div>
+
+          <div class="form-group">
+            <label for="rr-zeit">Wunschzeit für Rückruf (15-Minuten-Takt)</label>
+            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+            <div class="field-hint">Mo–Fr 09:00–14:00 Uhr (rundet auf 15 Min.)</div>
+          </div>
+
+          <div class="form-group">
+            <label for="rr-anmerkungen">Besondere Anmerkungen</label>
+            <textarea id="rr-anmerkungen" name="besondere_anmerkungen" placeholder="Kurz worum es geht (optional)"></textarea>
+          </div>
+
+          <div class="contact-footer-note">
+            Direkt erreichbar: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <p class="privacy-note">Angaben nur zur Bearbeitung Ihrer Anfrage. <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a>.</p>
+          <button type="submit" class="btn-red" style="width:100%">Rückruf anfordern</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
+      <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
+      <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
+      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum &amp; Datenschutz</a>
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var PREISE = {
+        eine: {
+          solo: [[149,1000],[179,1180],[209,1390],[239,1600],[269,1810]],
+          zf:   [[149,1670],[179,2030],[209,2390],[239,2750],[269,3110]]
+        },
+        zwei: {
+          solo: [[269,2010],[299,2220],[329,2430],[359,2640],[389,2850],[419,3060],[449,3270]],
+          zf:   [[269,3510],[299,3870],[329,4230],[359,4590],[389,4950],[419,5310],[449,5670]]
+        },
+        pauschaleZwei: { solo: 1810, zf: 3110 }
+      };
+
+      function switchTab(tabName) {
+        var tabs = document.querySelectorAll('.tab-btn');
+        var fa = document.getElementById('form-anfrage');
+        var fr = document.getElementById('form-rueckruf');
+        var isAnfrage = tabName === 'anfrage';
+        tabs.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        if (fa) fa.classList.toggle('hidden', !isAnfrage);
+        if (fr) fr.classList.toggle('hidden', isAnfrage);
+      }
+
+      function stufe(tabelle, n) {
+        var von = 1;
+        for (var i = 0; i < tabelle.length; i++) {
+          if (n <= tabelle[i][0]) return { preis: tabelle[i][1], von: von, bis: tabelle[i][0] };
+          von = tabelle[i][0] + 1;
+        }
+        return null;
+      }
+
+      function calculate() {
+        var kinderEl = document.getElementById('kinder');
+        var stueckEl = document.getElementById('stueck');
+        var sel = document.getElementById('vorstellungen');
+        var priceVal = document.getElementById('price-val');
+        var note = document.getElementById('price-note');
+        var inPreis = document.getElementById('calc-price-input');
+        var inStufe = document.getElementById('calc-stufe-input');
+        var perKind = document.getElementById('price-per-child');
+        var inPerKind = document.getElementById('calc-perkind-input');
+        var hinweis = document.getElementById('hinweis');
+        if (!kinderEl || !priceVal) return;
+
+        var n = parseInt(kinderEl.value, 10) || 0;
+        var mode = stueckEl && stueckEl.value === 'zauberfloete' ? 'zf' : 'solo';
+        var preis = null, text = '', stufeTxt = '';
+        hinweis.classList.add('hidden');
+
+        if (n <= 0) {
+          priceVal.innerText = '— €';
+          perKind.innerText = '';
+          inPerKind.value = '';
+          note.innerText = 'Bitte Kinderzahl eingeben';
+          inPreis.value = '';
+          inStufe.value = '';
+          return;
+        }
+        if (n >= 450) {
+          priceVal.innerText = 'Auf Anfrage';
+          perKind.innerText = '';
+          inPerKind.value = '';
+          note.innerText = 'Ab 450 Kindern erstellen wir Ihnen gerne ein persönliches Angebot.';
+          inPreis.value = 'Auf Anfrage';
+          inStufe.value = 'ab 450';
+          return;
+        }
+        if (n > 269 && sel.value === '1') {
+          sel.value = '2';
+          hinweis.innerText = 'Ab 270 Kindern spielen wir zwei Vorstellungen – automatisch umgestellt.';
+          hinweis.classList.remove('hidden');
+        }
+        var v = parseInt(sel.value, 10);
+        if (v === 1) {
+          var s1 = stufe(PREISE.eine[mode], n);
+          preis = s1.preis;
+          stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
+        } else if (n < 240) {
+          preis = PREISE.pauschaleZwei[mode];
+          stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
+          text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
+        } else {
+          var s2 = stufe(PREISE.zwei[mode], n);
+          preis = s2.preis;
+          stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
+        }
+
+        var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        perKind.innerText = '(ca. ' + pk + ' € pro Kind)';
+        inPerKind.value = pk + ' EUR';
+        priceVal.innerText = preis.toLocaleString('de-DE') + ' €';
+        note.innerText = text;
+        inPreis.value = preis + ' EUR';
+        inStufe.value = stufeTxt;
+      }
+
+      function syncRoundSelection(type, title) {
+        var stueckInput = document.getElementById('stueck');
+        var titleInput = document.getElementById('stueck-titel-input');
+        if (stueckInput) stueckInput.value = type;
+        if (titleInput) titleInput.value = title;
+        document.querySelectorAll('.round-item').forEach(function (btn) {
+          var pTitle = btn.getAttribute('data-title');
+          var pType = btn.getAttribute('data-type');
+          var match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
+          btn.classList.toggle('active', match);
+        });
+        calculate();
+      }
+
+      document.querySelectorAll('.pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var playerKey = this.getAttribute('data-filter') || 'alle';
+          document.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
+          this.classList.add('active');
+          document.querySelectorAll('.flip-card').forEach(function (card) {
+            var players = (card.getAttribute('data-players') || '').split(' ');
+            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
+          });
+        });
+      });
+
+      document.querySelectorAll('.flip-card').forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          if (e.target.closest('a')) return;
+          card.classList.toggle('flipped');
+        });
+      });
+
+      document.querySelectorAll('.btn-mini').forEach(function (link) {
+        link.addEventListener('click', function () {
+          switchTab('anfrage');
+          var pType = this.getAttribute('data-pick-type') || 'solo';
+          var pTitle = this.getAttribute('data-pick-title') || '';
+          syncRoundSelection(pType, pTitle);
+        });
+      });
+
+      document.querySelectorAll('.round-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          syncRoundSelection(this.getAttribute('data-type') || 'solo', this.getAttribute('data-title') || '');
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(this.getAttribute('data-tab'));
+        });
+      });
+
+      var kinderInput = document.getElementById('kinder');
+      var vorstSelect = document.getElementById('vorstellungen');
+      if (kinderInput) kinderInput.addEventListener('input', calculate);
+      if (vorstSelect) vorstSelect.addEventListener('change', calculate);
+
+      var rrZeit = document.getElementById('rr-zeit');
+      if (rrZeit) {
+        rrZeit.addEventListener('blur', function () {
+          if (!this.value) return;
+          var parts = this.value.split(':');
+          var h = parseInt(parts[0], 10);
+          var m = parseInt(parts[1], 10);
+          if (isNaN(h) || isNaN(m)) return;
+          var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
+          this.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
+        });
+      }
+
+      var d = new Date();
+      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      var t1 = document.getElementById('t1');
+      var t2 = document.getElementById('t2');
+      if (t1) t1.min = iso;
+      if (t2) t2.min = iso;
+
+      var params = new URLSearchParams(window.location.search);
+      var stueckParam = params.get('stueck');
+      var titelParam = params.get('titel');
+      var wunschParam = params.get('wunsch');
+
+      if (stueckParam === 'zauberfloete' || stueckParam === 'solo') {
+        syncRoundSelection(stueckParam, titelParam || (stueckParam === 'zauberfloete' ? 'Die Zauberflöte' : 'Das Glückskind'));
+      }
+      if (wunschParam) {
+        var bem = document.getElementById('anmerkungen');
+        if (bem) bem.value = wunschParam;
+      }
+    })();
+  </script>
+
+</body>
+</html>
