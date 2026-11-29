@@ -470,53 +470,62 @@
       background: var(--cream);
       color: var(--ink);
       transform: rotateY(180deg);
-      padding: 1.25rem;
+      padding: 1.2rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
       border: 3px solid var(--maskara-red);
     }
 
     .back-body {
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
       overflow-y: auto;
+    }
+
+    .back-sub {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: -0.25rem;
     }
 
     .back-title {
       font-family: 'Fraunces', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       color: var(--maskara-red);
       line-height: 1.2;
     }
 
     .back-specs {
       list-style: none;
-      font-size: 0.88rem;
+      font-size: 0.83rem;
       color: var(--ink);
       background: var(--sand);
-      padding: 0.65rem 0.8rem;
+      padding: 0.6rem 0.75rem;
       border-radius: 10px;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
 
     .back-summary {
-      font-size: 0.92rem;
+      font-size: 0.87rem;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     .back-extra {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: var(--ink);
       background: #FEF3C7;
-      padding: 0.55rem 0.75rem;
+      padding: 0.55rem 0.7rem;
       border-radius: 10px;
-      line-height: 1.4;
+      line-height: 1.38;
     }
 
     .back-actions {
@@ -763,15 +772,15 @@
 
       <div class="filter-pills" role="tablist">
         <button class="pill active" onclick="filterShows('alle', this)">Alle</button>
-        <button class="pill" onclick="filterShows('moise', this)">Moise</button>
-        <button class="pill" onclick="filterShows('floris', this)">Floris</button>
-        <button class="pill" onclick="filterShows('heribert', this)">Heribert</button>
-        <button class="pill" onclick="filterShows('stefan', this)">Stefan</button>
+        <button class="pill" onclick="filterShows('moise', this)">Moise Schmidt</button>
+        <button class="pill" onclick="filterShows('floris', this)">Floris Kahlert</button>
+        <button class="pill" onclick="filterShows('heribert', this)">Heribert Haider</button>
+        <button class="pill" onclick="filterShows('stefan', this)">Stefan Knoll</button>
       </div>
 
       <div class="poster-grid">
 
-        <!-- 1. Die Zauberflöte (Floris, Heribert, Stefan) -->
+        <!-- 1. Za -> Die Zauberflöte -->
         <div class="flip-card" data-players="floris heribert stefan" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
@@ -784,13 +793,14 @@
             </div>
             <div class="flip-back">
               <div class="back-body">
+                <span class="back-sub">Nach Mozart &amp; Schikaneder</span>
                 <h3 class="back-title">Die Zauberflöte</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Trio (S. Knoll, F. Kahlert, H. Haider)</li>
-                  <li><strong>Größe / Alter:</strong> Ab 3. Klasse bis Oberstufe</li>
+                  <li><strong>Mit:</strong> Stefan Knoll, Floris Kahlert, Heribert Haider</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · 6 × 8 m, Höhe 4,5 m</li>
                 </ul>
-                <p class="back-summary">Mozarts Meisterwerk als rasantes Masken-Singspiel mit Live-Musik, Gesang und viel Witz – ideal für Grund- und weiterführende Schulen.</p>
-                <div class="back-extra">Kommt direkt in die Schule oder ins Weiherhaus · Optional mit 90-Min.-Workshop.</div>
+                <p class="back-summary">Drei Herren, die als Kinder die drei Knaben sangen, schwelgen in Erinnerungen und erwecken Mozarts Werk mit Masken, Musik und Gesang zum Leben.</p>
+                <div class="back-extra">Idee: Stefan Knoll · Regie: Ulrike Möckel · Masken, Kostüme &amp; Bühne: Frieder Kahlert</div>
               </div>
               <div class="back-actions">
                 <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
@@ -800,7 +810,7 @@
           </div>
         </div>
 
-        <!-- 2. Das Glückskind (Floris) -->
+        <!-- 2. G -> Das Glückskind -->
         <div class="flip-card" data-players="floris" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
@@ -813,13 +823,14 @@
             </div>
             <div class="flip-back">
               <div class="back-body">
+                <span class="back-sub">Nach „Der Teufel mit den 3 goldenen Haaren“</span>
                 <h3 class="back-title">Das Glückskind</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Floris Kahlert</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse (auch Förderzentren)</li>
+                  <li><strong>Mit:</strong> Floris Kahlert</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m, Höhe 3 m</li>
                 </ul>
-                <p class="back-summary">Eine mitreißende Geschichte über Zuversicht, mutige Entscheidungen und die Frage, was im Leben wirklich zählt.</p>
-                <div class="back-extra">Eigene Bühnenkulisse &amp; Tontechnik · Ideal für Turnhalle, Aula oder Weiherhaus.</div>
+                <p class="back-summary">Dem Glückskind wird die Königstochter geweissagt. Trotz böser Pläne des Königs geht es furchtlos seinen Weg und trifft auf helfende Menschen.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken, Bühnenbild &amp; Produktion: Frieder Kahlert</div>
               </div>
               <div class="back-actions">
                 <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
@@ -829,128 +840,12 @@
           </div>
         </div>
 
-        <!-- 3. Das Eselein (Stefan) -->
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Das Eselein</strong>
-              </div>
-              <img src="Info-Es.webp" alt="Plakat Das Eselein" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <h3 class="back-title">Das Eselein</h3>
-                <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
-                </ul>
-                <p class="back-summary">Ein musikalisches Märchen über das Anderssein, Selbstvertrauen und die Kraft der Musik – mit Laute, Blasinstrumenten und feinem Humor.</p>
-                <div class="back-extra">Über 30 Jahre Schul-Erfahrung · Schafft sofort Gesprächsstoff für den Unterricht.</div>
-              </div>
-              <div class="back-actions">
-                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
-                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. Die Kristallkugel (Stefan) -->
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Die Kristallkugel</strong>
-              </div>
-              <img src="Info-K.webp" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <h3 class="back-title">Die Kristallkugel</h3>
-                <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
-                </ul>
-                <p class="back-summary">Spannendes Abenteuer um Mut, Hilfsbereitschaft und die Befreiung einer verwunschenen Königstochter.</p>
-                <div class="back-extra">Ausdrucksstarke Ledermasken &amp; atmosphärische Musik · Für Klassen aller Größen.</div>
-              </div>
-              <div class="back-actions">
-                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
-                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 5. Das Wasser des Lebens (Stefan) -->
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Grimms Märchen</span>
-                <strong>Das Wasser des Lebens</strong>
-              </div>
-              <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <h3 class="back-title">Das Wasser des Lebens</h3>
-                <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
-                </ul>
-                <p class="back-summary">Eine märchenhafte Suche nach Heilung, Herzenswärme und dem richtigen Weg durch fremde Welten.</p>
-                <div class="back-extra">Lebendiges Erzähl- und Maskenspiel · Unkompliziert in der Schule aufzubauen.</div>
-              </div>
-              <div class="back-actions">
-                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
-                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 6. Der faule Lars und die Prinzessin (Stefan) -->
-        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback">
-                <span>Märchen</span>
-                <strong>Der faule Lars und die Prinzessin</strong>
-              </div>
-              <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <h3 class="back-title">Der faule Lars &amp; die Prinzessin</h3>
-                <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Stefan Knoll</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
-                </ul>
-                <p class="back-summary">Augenzwinkerndes Märchen über Gelassenheit, unverhoffte Wendungen und ein Herz am rechten Fleck.</p>
-                <div class="back-extra">Viel Humor &amp; musikalische Akzente · Begeistert Kinder und Lehrkräfte gleichermaßen.</div>
-              </div>
-              <div class="back-actions">
-                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
-                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 7. Zottelhaube (Heribert) -->
+        <!-- 3. HZ -> Zottelhaube -->
         <div class="flip-card" data-players="heribert" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
-                <span>Norwegisches Märchen</span>
+                <span>Norwegisches Volksmärchen</span>
                 <strong>Zottelhaube</strong>
               </div>
               <img src="Info-HZ.webp" alt="Plakat Zottelhaube" onerror="this.style.display='none'">
@@ -958,13 +853,14 @@
             </div>
             <div class="flip-back">
               <div class="back-body">
+                <span class="back-sub">Norwegisches Volksmärchen</span>
                 <h3 class="back-title">Zottelhaube</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Heribert Haider</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
+                  <li><strong>Mit:</strong> Heribert Haider</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
                 </ul>
-                <p class="back-summary">Ein kraftvolles Märchen über Selbstbewusstsein, Schwesternliebe und kluge Lösungen – getragen von starkem Gesang.</p>
-                <div class="back-extra">Ausgebildeter Sänger &amp; Darsteller · Starke Rollenwechsel mit handgefertigten Masken.</div>
+                <p class="back-summary">Als Goldhaar im Kampf mit Trollweibern ihren Kopf verliert, segelt die unzertrennliche Schwester Zottelhaube ins Land der Trollweiber, um sie zu erlösen.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
               <div class="back-actions">
                 <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
@@ -974,7 +870,7 @@
           </div>
         </div>
 
-        <!-- 8. Der goldene Vogel (Moise) -->
+        <!-- 4. V -> Der goldene Vogel -->
         <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
@@ -987,13 +883,14 @@
             </div>
             <div class="flip-back">
               <div class="back-body">
+                <span class="back-sub">Märchen der Brüder Grimm</span>
                 <h3 class="back-title">Der goldene Vogel</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Moise Schmidt</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
+                  <li><strong>Mit:</strong> Moise Schmidt</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
                 </ul>
-                <p class="back-summary">Warum es sich lohnt, auf einen guten Rat zu hören: Ein bildstarkes Märchen mit einem klugen Fuchs und feiner Komik.</p>
-                <div class="back-extra">Dichtes, poetisches Spiel · Ideal für Turnhalle, Aula oder Schulklassenbesuch am Weiher.</div>
+                <p class="back-summary">Während die älteren Brüder ihren Auftrag vergessen, macht sich der jüngste Sohn auf die Suche nach dem goldenen Vogel – und bekommt Rat und Hilfe von einem Fuchs.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
               </div>
               <div class="back-actions">
                 <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
@@ -1003,12 +900,12 @@
           </div>
         </div>
 
-        <!-- 9. Die Prinzessin auf dem Baum (Moise) -->
+        <!-- 5. B -> Die Prinzessin auf dem Baum -->
         <div class="flip-card" data-players="moise" onclick="toggleCard(this, event)">
           <div class="flip-inner">
             <div class="flip-front">
               <div class="poster-fallback">
-                <span>Märchen</span>
+                <span>Märchen aus Deutschland</span>
                 <strong>Die Prinzessin auf dem Baum</strong>
               </div>
               <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum" onerror="this.style.display='none'">
@@ -1016,13 +913,134 @@
             </div>
             <div class="flip-back">
               <div class="back-body">
+                <span class="back-sub">Märchen aus Deutschland</span>
                 <h3 class="back-title">Die Prinzessin auf dem Baum</h3>
                 <ul class="back-specs">
-                  <li><strong>Spieler:</strong> Solo mit Moise Schmidt</li>
-                  <li><strong>Größe / Alter:</strong> 1. – 5. Klasse</li>
+                  <li><strong>Mit:</strong> Moise Schmidt</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 4 m</li>
                 </ul>
-                <p class="back-summary">Eine poetische Geschichte über Neugier, Naturverbundenheit und das Überwinden großer Hindernisse.</p>
-                <div class="back-extra">Feinfühliges Maskentheater mit Sprache &amp; Gitarre · Für kleine und große Gruppen.</div>
+                <p class="back-summary">Ein junger Schweinehirt klettert auf einen himmelhohen Baum und findet eine verwünschte Prinzessin. Als sie verschwindet, helfen ihm drei wilde Tiere auf dem Weg zur Befreiung.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
+              </div>
+              <div class="back-actions">
+                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Es -> Das Eselein -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Grimms Märchen</span>
+                <strong>Das Eselein</strong>
+              </div>
+              <img src="Info-Es.webp" alt="Plakat Das Eselein" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div class="back-body">
+                <span class="back-sub">Märchen der Brüder Grimm</span>
+                <h3 class="back-title">Das Eselein</h3>
+                <ul class="back-specs">
+                  <li><strong>Mit:</strong> Stefan Knoll</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
+                </ul>
+                <p class="back-summary">Trotz seiner Eseleinsgestalt ist der Königssohn ein meisterlicher Lautenspieler. Er zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
+                <div class="back-extra">Regie &amp; Bearbeitung: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
+              </div>
+              <div class="back-actions">
+                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. K -> Die Kristallkugel -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Brüder Grimm</span>
+                <strong>Die Kristallkugel</strong>
+              </div>
+              <img src="Info-K.webp" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div class="back-body">
+                <span class="back-sub">Märchen der Brüder Grimm</span>
+                <h3 class="back-title">Die Kristallkugel</h3>
+                <ul class="back-specs">
+                  <li><strong>Mit:</strong> Stefan Knoll</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</li>
+                </ul>
+                <p class="back-summary">Zwei Brüder werden von der Zauberin verzaubert. Der jüngste Sohn stellt sich den Aufgaben im Schloss von der goldenen Sonne und erlöst mit der Kristallkugel alle.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
+              </div>
+              <div class="back-actions">
+                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Wa -> Das Wasser des Lebens -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Brüder Grimm</span>
+                <strong>Das Wasser des Lebens</strong>
+              </div>
+              <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div class="back-body">
+                <span class="back-sub">Märchen der Brüder Grimm</span>
+                <h3 class="back-title">Das Wasser des Lebens</h3>
+                <ul class="back-specs">
+                  <li><strong>Mit:</strong> Stefan Knoll</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</li>
+                </ul>
+                <p class="back-summary">Für seinen kranken Vater sucht der jüngste Königssohn das Wasser des Lebens. Dank seiner Freundlichkeit hilft ihm ein Zwerg – doch der Weg ins verwünschte Schloss hat seine Tücken.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
+              </div>
+              <div class="back-actions">
+                <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
+                <button type="button" class="btn-turn-back" onclick="closeCard(this, event)">Plakat</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. L -> Der faule Lars und die Prinzessin -->
+        <div class="flip-card" data-players="stefan" onclick="toggleCard(this, event)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div class="poster-fallback">
+                <span>Dänisches Volksmärchen</span>
+                <strong>Der faule Lars und die Prinzessin</strong>
+              </div>
+              <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin" onerror="this.style.display='none'">
+              <span class="flip-hint">↻ Infos</span>
+            </div>
+            <div class="flip-back">
+              <div class="back-body">
+                <span class="back-sub">Solo-Erzählstück mit viel Musik</span>
+                <h3 class="back-title">Der faule Lars &amp; die Prinzessin</h3>
+                <ul class="back-specs">
+                  <li><strong>Mit:</strong> Stefan Knoll</li>
+                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 4 m</li>
+                </ul>
+                <p class="back-summary">Der zufriedene Lars wird von der Prinzessin verspottet. Mit Hilfe eines Frosches und eigener Wunschkraft wächst er über sich hinaus und wird ihr ebenbürtig.</p>
+                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
               </div>
               <div class="back-actions">
                 <a href="https://hallo-theatermaskara.netlify.app/" target="_blank" rel="noopener" class="btn-mini" onclick="event.stopPropagation()">Anfragen</a>
