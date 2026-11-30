@@ -35,18 +35,27 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* ZENTRIERTER HEADER: GROSSES LOGO OBEN, MENÜPUNKTE UNTEREINANDER */
+    /* HEADER ALS OBEN ANGESCHNITTENE KARTE IM GLEICHEN CONTAINER-RASTER */
+    .header-wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px) {
+      .header-wrap { padding: 0 1.25rem; }
+    }
+
     header {
       background: var(--maskara-red);
-      border-bottom: 2px solid rgba(0, 0, 0, 0.22);
-      padding: 1.05rem 1rem 1rem;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      border-radius: 0 0 20px 20px;
+      padding: 1.15rem 1.25rem 1.15rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
       text-align: center;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.16);
     }
 
     .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -73,7 +82,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.32rem;
+      gap: 0.34rem;
     }
 
     .nav-link {
@@ -98,7 +107,10 @@
     }
 
     @media (max-width: 640px) {
-      header { padding: 0.9rem 0.75rem 0.85rem; }
+      header {
+        border-radius: 0 0 16px 16px;
+        padding: 0.95rem 0.85rem 0.95rem;
+      }
       .header-inner { gap: 0.65rem; }
       .logo-img { height: 104px; }
       .main-nav { gap: 0.28rem; }
@@ -495,18 +507,20 @@
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <a href="#top" class="brand-center" aria-label="Theater Maskara Start">
-        <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
-      </a>
-      <nav class="main-nav" aria-label="Hauptmenü">
-        <a href="boerse.html" class="nav-link">Freie Plätze für Gruppen im Weiherhaus Theater</a>
-        <a href="#stuecke" class="nav-link">Stücke</a>
-        <a href="#anfrage" class="nav-link">Anfrage</a>
-      </nav>
-    </div>
-  </header>
+  <div class="header-wrap">
+    <header>
+      <div class="header-inner">
+        <a href="#top" class="brand-center" aria-label="Theater Maskara Start">
+          <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+        </a>
+        <nav class="main-nav" aria-label="Hauptmenü">
+          <a href="boerse.html" class="nav-link">Freie Gruppenplätze im Weiherhaus Theater</a>
+          <a href="#stuecke" class="nav-link">Stücke</a>
+          <a href="#anfrage" class="nav-link">Anfrage</a>
+        </nav>
+      </div>
+    </header>
+  </div>
 
   <main id="top" class="container">
 
