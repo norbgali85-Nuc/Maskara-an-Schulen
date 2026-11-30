@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --maskara-orange: #D26E00;
-      --maskara-red: #9E1B24;
-      --maskara-red-dark: #7A1219;
+      --maskara-orange: #C86A08;
+      --maskara-red: #961A22;
+      --maskara-red-dark: #751218;
       --cream: #FFFDF9;
-      --sand: #F5EFE6;
+      --sand: #F4EFE7;
       --ink: #231F20;
-      --muted: #574F4A;
+      --muted: #5A524D;
       --white: #FFFFFF;
       --gold: #FDE68A;
       --radius: 16px;
@@ -28,22 +28,22 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--maskara-orange);
       color: var(--white);
-      line-height: 1.45;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* HEADER: Links Weiherhaus | Mitte Logo | Rechts Schule */
+    /* RUHIGER HEADER: Links Weiherhaus | Mitte großes Logo | Rechts Schule */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--maskara-red);
-      border-bottom: 3px solid rgba(0, 0, 0, 0.18);
-      padding: 0.55rem 0.9rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.2);
+      padding: 0.5rem 1rem;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
     }
 
     .nav-grid {
@@ -52,63 +52,51 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 0.5rem 0.75rem;
+      gap: 0.75rem;
     }
 
     .nav-side {
       display: flex;
       flex-direction: column;
-      gap: 0.28rem;
+      gap: 0.15rem;
     }
 
-    .nav-left { align-items: flex-start; text-align: left; }
-    .nav-right { align-items: flex-end; text-align: right; }
+    .nav-left { align-items: flex-start; }
+    .nav-right { align-items: flex-end; }
 
-    .nav-group-label {
+    .nav-tag {
       font-size: 0.68rem;
-      font-weight: 700;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--gold);
-      line-height: 1;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
+      gap: 0.95rem;
       flex-wrap: wrap;
-      gap: 0.3rem;
     }
 
-    .nav-left .nav-links { justify-content: flex-start; }
-    .nav-right .nav-links { justify-content: flex-end; }
-
-    .menu-link {
+    .nav-text-link {
       color: var(--white);
       text-decoration: none;
-      font-size: 0.8rem;
+      font-size: 0.9rem;
       font-weight: 600;
-      padding: 0.32rem 0.6rem;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      white-space: nowrap;
-      transition: background 0.15s ease;
+      padding: 0.25rem 0;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .menu-link:hover {
-      background: rgba(255, 255, 255, 0.24);
+    .nav-text-link:hover {
       color: var(--gold);
+      border-bottom-color: var(--gold);
     }
 
-    .nav-cta {
-      background: var(--white);
-      color: var(--maskara-red);
-      text-decoration: none;
+    .nav-text-link.strong {
+      color: var(--gold);
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 0.34rem 0.72rem;
-      border-radius: 999px;
-      white-space: nowrap;
     }
 
     .brand-center {
@@ -118,58 +106,59 @@
       text-decoration: none;
     }
 
+    /* Deutlich größer als Plakat-Details */
     .logo-img {
-      height: 62px;
+      height: 88px;
       width: auto;
-      max-width: 170px;
+      max-width: 220px;
       object-fit: contain;
       display: block;
+      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.25));
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .nav-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
           "logo logo"
           "left right";
-        gap: 0.45rem 0.5rem;
+        gap: 0.35rem 0.6rem;
       }
       .brand-center { grid-area: logo; }
       .nav-left { grid-area: left; }
       .nav-right { grid-area: right; }
-      .logo-img { height: 50px; }
-      .menu-link, .nav-cta { font-size: 0.74rem; padding: 0.28rem 0.52rem; }
+      .logo-img { height: 70px; }
+      .nav-text-link { font-size: 0.84rem; }
+      .nav-links { gap: 0.65rem; }
     }
 
-    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 0.9rem; }
+    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
     @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
 
-    section[id] { scroll-margin-top: 96px; }
-    section { padding: 1.25rem 0; }
+    section[id] { scroll-margin-top: 112px; }
+    section { padding: 1.35rem 0; }
 
-    /* KOMPAKTER HERO */
+    /* SCHLICHTER EINSTIEG */
     .hero {
-      padding: 1.35rem 0 0.9rem;
+      padding: 1.6rem 0 1rem;
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
       gap: 0.75rem;
     }
 
-    .hero h1 { font-size: clamp(1.55rem, 4.5vw, 2.25rem); }
-
-    .hero-facts {
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.96);
+    .hero h1 {
+      font-size: clamp(1.6rem, 4.4vw, 2.25rem);
       max-width: 720px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 640px;
     }
 
-    .btn-red {
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -180,59 +169,56 @@
       font-weight: 700;
       font-size: 0.92rem;
       min-height: 44px;
-      padding: 0.65rem 1.15rem;
-      border-radius: 12px;
+      padding: 0.68rem 1.25rem;
+      border-radius: 10px;
       border: none;
       cursor: pointer;
       transition: background 0.15s ease;
     }
-    .btn-red:hover { background: var(--maskara-red-dark); }
+    .btn-primary:hover { background: var(--maskara-red-dark); }
 
-    .btn-glass {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      min-height: 44px;
-      padding: 0.65rem 1.15rem;
-      border-radius: 12px;
-    }
-
-    .section-head-row {
+    /* STÜCKE + RUHIGE FILTERZEILE */
+    .stuecke-top {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 0.35rem 1rem;
-      margin-bottom: 0.75rem;
+      gap: 0.75rem 1.25rem;
+      margin-bottom: 1.1rem;
     }
 
-    .section-title { font-size: clamp(1.32rem, 4vw, 1.75rem); }
-    .section-hint { font-size: 0.85rem; color: rgba(255, 255, 255, 0.9); }
+    .section-title { font-size: clamp(1.35rem, 3.8vw, 1.75rem); }
 
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
-    .pill {
-      border: 1.5px solid rgba(255, 255, 255, 0.5);
-      background: rgba(0, 0, 0, 0.16);
+    .filter-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .filter-select {
+      min-height: 38px;
+      padding: 0.4rem 0.75rem;
+      border-radius: 9px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      background: rgba(0, 0, 0, 0.22);
       color: var(--white);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      min-height: 36px;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
       cursor: pointer;
     }
-    .pill.active, .pill:hover { background: var(--maskara-red); border-color: var(--maskara-red); }
 
-    .poster-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .filter-select option {
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .poster-grid { display: grid; grid-template-columns: 1fr; gap: 1.05rem; }
     @media (min-width: 540px) { .poster-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 820px) { .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 1.15rem; } }
+    @media (min-width: 820px) { .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
 
     .flip-card { aspect-ratio: 2 / 3; perspective: 1200px; cursor: pointer; }
     .flip-inner {
@@ -241,8 +227,8 @@
       height: 100%;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
       transform-style: preserve-3d;
-      border-radius: 16px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24);
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
     @media (hover: hover) { .flip-card:hover .flip-inner { transform: rotateY(180deg); } }
@@ -255,11 +241,11 @@
       height: 100%;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
     }
 
-    .flip-front { background: #231F20; border: 3px solid rgba(255, 255, 255, 0.9); }
+    .flip-front { background: #231F20; border: 2px solid rgba(255, 255, 255, 0.85); }
     .flip-front img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
 
     .poster-fallback {
@@ -279,14 +265,14 @@
 
     .flip-hint {
       position: absolute;
-      bottom: 0.7rem;
-      right: 0.7rem;
+      bottom: 0.65rem;
+      right: 0.65rem;
       z-index: 2;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.72);
       color: var(--white);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.3rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
       border-radius: 999px;
     }
 
@@ -299,7 +285,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.45rem;
-      border: 3px solid var(--maskara-red);
+      border: 2px solid var(--maskara-red);
     }
     .back-body { display: flex; flex-direction: column; gap: 0.38rem; }
     .back-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
@@ -329,44 +315,43 @@
       width: 100%;
       background: var(--cream);
       color: var(--ink);
-      border-radius: 20px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
       overflow: hidden;
-      border-top: 6px solid var(--maskara-red);
+      border-top: 5px solid var(--maskara-red);
     }
 
-    .calc-head { padding: 1.2rem 1rem 0.3rem; }
-    @media (min-width: 640px) { .calc-head { padding: 1.4rem 1.6rem 0.35rem; } }
-    .calc-head h2 { color: var(--maskara-red); font-size: clamp(1.32rem, 4vw, 1.75rem); }
+    .calc-head { padding: 1.25rem 1rem 0.25rem; }
+    @media (min-width: 640px) { .calc-head { padding: 1.4rem 1.6rem 0.3rem; } }
+    .calc-head h2 { color: var(--maskara-red); font-size: clamp(1.35rem, 3.8vw, 1.75rem); }
 
     .tabs {
       display: flex;
       margin: 0.85rem 1rem 0;
       background: var(--sand);
-      border: 1.5px solid #D8CFC2;
-      border-radius: 12px;
+      border: 1px solid #DDD3C5;
+      border-radius: 10px;
       padding: 4px;
       gap: 6px;
     }
-    @media (min-width: 640px) { .tabs { margin: 1rem 1.6rem 0; } }
+    @media (min-width: 640px) { .tabs { margin: 0.95rem 1.6rem 0; } }
 
     .tab-btn {
       flex: 1;
-      padding: 0.65rem 0.5rem;
-      min-height: 44px;
-      border: 1.5px solid transparent;
+      padding: 0.62rem 0.5rem;
+      min-height: 42px;
+      border: 1px solid transparent;
       background: var(--white);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 9px;
-      transition: all 0.15s ease;
+      border-radius: 8px;
     }
-    .tab-btn.active { background: var(--maskara-red); color: var(--white); border-color: var(--maskara-red-dark); }
+    .tab-btn.active { background: var(--maskara-red); color: var(--white); }
 
-    .calc-shell form { padding: 1.1rem 1rem 1.4rem; }
+    .calc-shell form { padding: 1.15rem 1rem 1.45rem; }
     @media (min-width: 640px) { .calc-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
 
     .form-grid-2 {
@@ -379,7 +364,6 @@
     }
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
-
     .calc-shell label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
     .calc-shell input,
@@ -408,12 +392,8 @@
       gap: 0.65rem 0.45rem;
       margin-top: 0.35rem;
     }
-    @media (min-width: 640px) {
-      .round-picker { grid-template-columns: repeat(5, 1fr); }
-    }
-    @media (min-width: 860px) {
-      .round-picker { grid-template-columns: repeat(9, 1fr); }
-    }
+    @media (min-width: 640px) { .round-picker { grid-template-columns: repeat(5, 1fr); } }
+    @media (min-width: 860px) { .round-picker { grid-template-columns: repeat(9, 1fr); } }
 
     .round-item {
       border: 2px solid transparent;
@@ -440,7 +420,7 @@
     }
     .round-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
     .round-item span { font-size: 0.72rem; font-weight: 700; line-height: 1.18; color: var(--ink); max-width: 100%; }
-    .round-item.active .round-avatar { border-color: var(--maskara-red); box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.25); }
+    .round-item.active .round-avatar { border-color: var(--maskara-red); box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.22); }
     .round-item.active span { color: var(--maskara-red); }
 
     .price-card {
@@ -502,26 +482,23 @@
 
   <header>
     <div class="nav-grid">
-      <!-- LINKS: Weiherhaus Theater -->
       <div class="nav-side nav-left">
-        <span class="nav-group-label">Im Weiherhaus Ortenburg</span>
+        <span class="nav-tag">Weiherhaus Ortenburg</span>
         <div class="nav-links">
-          <a href="boerse.html" class="menu-link">Plätze dazubuchen</a>
-          <a href="#rechner" class="menu-link" id="nav-wh-termin">Termin anfragen</a>
+          <a href="boerse.html" class="nav-text-link">Dazubuchen</a>
+          <a href="#rechner" class="nav-text-link" id="nav-wh-termin">Termin anfragen</a>
         </div>
       </div>
 
-      <!-- MITTE: Logo -->
       <a href="#top" class="brand-center" aria-label="Theater Maskara Start">
         <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
       </a>
 
-      <!-- RECHTS: An Ihrer Schule -->
       <div class="nav-side nav-right">
-        <span class="nav-group-label">An Ihrer Schule</span>
+        <span class="nav-tag">An Ihrer Schule</span>
         <div class="nav-links">
-          <a href="#stuecke" class="menu-link">Stücke</a>
-          <a href="#rechner" class="nav-cta">Preis &amp; Termin</a>
+          <a href="#stuecke" class="nav-text-link">Stücke</a>
+          <a href="#rechner" class="nav-text-link strong">Preis &amp; Termin</a>
         </div>
       </div>
     </div>
@@ -530,28 +507,26 @@
   <main id="top" class="container">
 
     <section class="hero">
-      <h1>Live-Maskentheater für Schulen &amp; Kindergärten</h1>
-      <p class="hero-facts">
-        Ca. 60 Min. Spieldauer · Aufbau in 60 Min. in Aula oder Turnhalle · Alles inklusive · Oder mit Ihrer Klasse ins Weiherhaus Theater Ortenburg.
+      <h1>Maskentheater für Schulen &amp; Weiherhaus</h1>
+      <p>
+        Ca. 60 Min. Spieldauer · Aufbau in 60 Min. · Alles inklusive.
       </p>
-      <div class="hero-actions">
-        <a href="#rechner" class="btn-red">Preis berechnen &amp; Termin anfragen</a>
-        <a href="boerse.html" class="btn-glass">Weiherhaus Spieltag-Börse →</a>
-      </div>
+      <a href="#rechner" class="btn-primary">Preis berechnen &amp; anfragen</a>
     </section>
 
     <section id="stuecke">
-      <div class="section-head-row">
-        <h2 class="section-title">Unsere Stücke</h2>
-        <span class="section-hint">Plakat antippen für Infos · Filter nach Spieler</span>
-      </div>
-
-      <div class="filter-pills" role="tablist">
-        <button type="button" class="pill active" data-filter="alle">Alle</button>
-        <button type="button" class="pill" data-filter="moise">Moise Schmidt</button>
-        <button type="button" class="pill" data-filter="floris">Floris Kahlert</button>
-        <button type="button" class="pill" data-filter="heribert">Heribert Haider</button>
-        <button type="button" class="pill" data-filter="stefan">Stefan Knoll</button>
+      <div class="stuecke-top">
+        <h2 class="section-title">Stücke</h2>
+        <div class="filter-box">
+          <span>Plakat antippen für Infos</span>
+          <select id="player-filter" class="filter-select" aria-label="Nach Spieler filtern">
+            <option value="alle">Alle Spieler</option>
+            <option value="moise">Moise Schmidt</option>
+            <option value="floris">Floris Kahlert</option>
+            <option value="heribert">Heribert Haider</option>
+            <option value="stefan">Stefan Knoll</option>
+          </select>
+        </div>
       </div>
 
       <div class="poster-grid">
@@ -901,7 +876,7 @@
           </div>
 
           <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
-          <button type="submit" class="btn-red" style="width:100%">Unverbindliche Anfrage senden</button>
+          <button type="submit" class="btn-primary" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
         <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
@@ -940,7 +915,7 @@
           </div>
 
           <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
-          <button type="submit" class="btn-red" style="width:100%">Rückruf anfordern</button>
+          <button type="submit" class="btn-primary" style="width:100%">Rückruf anfordern</button>
         </form>
       </div>
     </section>
@@ -1082,18 +1057,6 @@
           return;
         }
 
-        var pill = e.target.closest('.pill');
-        if (pill) {
-          var playerKey = pill.getAttribute('data-filter') || 'alle';
-          document.querySelectorAll('.pill').forEach(function (p) { p.classList.remove('active'); });
-          pill.classList.add('active');
-          document.querySelectorAll('.flip-card').forEach(function (card) {
-            var players = (card.getAttribute('data-players') || '').split(' ');
-            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
-          });
-          return;
-        }
-
         var mini = e.target.closest('.btn-mini');
         if (mini) {
           switchTab('anfrage');
@@ -1126,8 +1089,15 @@
       });
 
       document.addEventListener('change', function (e) {
-        if (e.target && e.target.id === 'vorstellungen') {
+        if (!e.target) return;
+        if (e.target.id === 'vorstellungen') {
           calculate();
+        } else if (e.target.id === 'player-filter') {
+          var playerKey = e.target.value || 'alle';
+          document.querySelectorAll('.flip-card').forEach(function (card) {
+            var players = (card.getAttribute('data-players') || '').split(' ');
+            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
+          });
         }
       });
 
