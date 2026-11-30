@@ -35,14 +35,14 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* RUHIGER HEADER: Links Weiherhaus | Mitte großes Logo | Rechts Schule */
+    /* HEADER: Links Weiherhaus | Mitte sehr großes Logo | Rechts Schule */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--maskara-red);
       border-bottom: 2px solid rgba(0, 0, 0, 0.2);
-      padding: 0.5rem 1rem;
+      padding: 0.55rem 1rem;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
     }
 
@@ -52,7 +52,7 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.85rem;
     }
 
     .nav-side {
@@ -75,18 +75,17 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.95rem;
+      gap: 1rem;
       flex-wrap: wrap;
     }
 
     .nav-text-link {
       color: var(--white);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 600;
       padding: 0.25rem 0;
       border-bottom: 1.5px solid transparent;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
     .nav-text-link:hover {
@@ -106,17 +105,16 @@
       text-decoration: none;
     }
 
-    /* Deutlich größer als Plakat-Details */
     .logo-img {
-      height: 88px;
+      height: 112px;
       width: auto;
-      max-width: 220px;
+      max-width: 260px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.25));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .nav-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
@@ -127,36 +125,28 @@
       .brand-center { grid-area: logo; }
       .nav-left { grid-area: left; }
       .nav-right { grid-area: right; }
-      .logo-img { height: 70px; }
-      .nav-text-link { font-size: 0.84rem; }
-      .nav-links { gap: 0.65rem; }
+      .logo-img { height: 86px; }
+      .nav-text-link { font-size: 0.86rem; }
+      .nav-links { gap: 0.7rem; }
     }
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
     @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
 
-    section[id] { scroll-margin-top: 112px; }
-    section { padding: 1.35rem 0; }
+    section[id] { scroll-margin-top: 136px; }
+    section { padding: 1.4rem 0; }
 
-    /* SCHLICHTER EINSTIEG */
+    /* KOMPAKTER EINSTIEG */
     .hero {
-      padding: 1.6rem 0 1rem;
+      padding: 1.5rem 0 0.85rem;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
-    .hero h1 {
-      font-size: clamp(1.6rem, 4.4vw, 2.25rem);
-      max-width: 720px;
-    }
-
-    .hero p {
-      font-size: 0.96rem;
-      color: rgba(255, 255, 255, 0.94);
-      max-width: 640px;
-    }
+    .hero h1 { font-size: clamp(1.6rem, 4.4vw, 2.25rem); max-width: 720px; }
+    .hero p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.94); max-width: 640px; }
 
     .btn-primary {
       display: inline-flex;
@@ -173,144 +163,200 @@
       border-radius: 10px;
       border: none;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
     .btn-primary:hover { background: var(--maskara-red-dark); }
 
-    /* STÜCKE + RUHIGE FILTERZEILE */
-    .stuecke-top {
+    /* SCHIEBBARE STÜCKE-LEISTE (OHNE FLIP, MIT GROSSEM KREIS & BESCHREIBUNG) */
+    .slider-header {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem 1.25rem;
-      margin-bottom: 1.1rem;
+      gap: 1rem;
+      margin-bottom: 0.95rem;
+      flex-wrap: wrap;
     }
 
     .section-title { font-size: clamp(1.35rem, 3.8vw, 1.75rem); }
 
-    .filter-box {
+    .slider-controls {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.92);
+      gap: 0.6rem;
     }
 
-    .filter-select {
-      min-height: 38px;
-      padding: 0.4rem 0.75rem;
-      border-radius: 9px;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      background: rgba(0, 0, 0, 0.22);
+    .slider-note {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .slide-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      background: rgba(0, 0, 0, 0.2);
       color: var(--white);
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 1.1rem;
+      font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .filter-select option {
+    .slide-btn:hover {
+      background: var(--maskara-red);
+      border-color: var(--maskara-red);
+    }
+
+    .slide-track {
+      display: flex;
+      gap: 1.1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 0.75rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.45) transparent;
+    }
+
+    .slide-card {
+      flex: 0 0 300px;
+      scroll-snap-align: start;
       background: var(--cream);
       color: var(--ink);
-    }
-
-    .poster-grid { display: grid; grid-template-columns: 1fr; gap: 1.05rem; }
-    @media (min-width: 540px) { .poster-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 820px) { .poster-grid { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; } }
-
-    .flip-card { aspect-ratio: 2 / 3; perspective: 1200px; cursor: pointer; }
-    .flip-inner {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-      border-radius: 14px;
+      border-radius: var(--radius);
+      padding: 0.95rem;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    @media (hover: hover) { .flip-card:hover .flip-inner { transform: rotateY(180deg); } }
-    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
-
-    .flip-front, .flip-back {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border-radius: 14px;
-      overflow: hidden;
-    }
-
-    .flip-front { background: #231F20; border: 2px solid rgba(255, 255, 255, 0.85); }
-    .flip-front img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; }
-
-    .poster-fallback {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
       text-align: center;
-      padding: 1rem;
-      background: linear-gradient(160deg, var(--maskara-red) 0%, #3E0B10 100%);
+      gap: 0.7rem;
     }
-    .poster-fallback span { font-size: 0.74rem; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
-    .poster-fallback strong { font-family: 'Fraunces', serif; font-size: 1.25rem; }
 
-    .flip-hint {
+    @media (min-width: 640px) {
+      .slide-card { flex: 0 0 320px; }
+    }
+
+    .poster-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #231F20;
+      cursor: zoom-in;
+      border: 2px solid rgba(150, 26, 34, 0.18);
+    }
+
+    .poster-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .zoom-badge {
       position: absolute;
-      bottom: 0.65rem;
-      right: 0.65rem;
-      z-index: 2;
+      bottom: 0.55rem;
+      right: 0.55rem;
       background: rgba(0, 0, 0, 0.72);
       color: var(--white);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 999px;
     }
 
-    .flip-back {
-      background: var(--cream);
-      color: var(--ink);
-      transform: rotateY(180deg);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 0.45rem;
-      border: 2px solid var(--maskara-red);
+    /* Großer Kreis im Slide */
+    .slide-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--maskara-red);
+      background: var(--sand);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      flex-shrink: 0;
+      cursor: zoom-in;
     }
-    .back-body { display: flex; flex-direction: column; gap: 0.38rem; }
-    .back-sub { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
-    .back-title { font-family: 'Fraunces', serif; font-size: 1.12rem; color: var(--maskara-red); }
-    .back-specs { list-style: none; font-size: 0.76rem; background: var(--sand); padding: 0.42rem 0.6rem; border-radius: 10px; }
-    .back-summary { font-size: 0.8rem; color: var(--muted); }
-    .back-extra { font-size: 0.74rem; background: #FEF3C7; padding: 0.4rem 0.58rem; border-radius: 10px; }
 
-    .btn-mini {
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .slide-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+
+    .slide-title {
+      font-size: 1.15rem;
+      color: var(--maskara-red);
+    }
+
+    .slide-meta {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .slide-desc {
+      font-size: 0.86rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .btn-pick {
       width: 100%;
       min-height: 40px;
-      text-align: center;
+      margin-top: auto;
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      padding: 0.55rem 0.8rem;
       border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.85rem;
     }
 
-    /* RECHNER IN VOLLER CONTAINER-BREITE (980px) */
+    .btn-pick:hover { background: var(--maskara-red-dark); }
+
+    /* VOLLBILD-ANSICHT BEI KLICK */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      gap: 0.75rem;
+      cursor: zoom-out;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+    }
+
+    .lightbox-caption {
+      color: var(--white);
+      font-size: 0.88rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+    }
+
+    /* RECHNER IN VOLLER BREITE (980px) */
     .calc-shell {
       width: 100%;
       background: var(--cream);
@@ -385,43 +431,6 @@
     .calc-shell input[type=number] { -moz-appearance: textfield; }
     .calc-shell textarea { resize: vertical; min-height: 68px; }
     .calc-shell input:focus, .calc-shell select:focus, .calc-shell textarea:focus { outline: none; border-color: var(--maskara-red); }
-
-    .round-picker {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.65rem 0.45rem;
-      margin-top: 0.35rem;
-    }
-    @media (min-width: 640px) { .round-picker { grid-template-columns: repeat(5, 1fr); } }
-    @media (min-width: 860px) { .round-picker { grid-template-columns: repeat(9, 1fr); } }
-
-    .round-item {
-      border: 2px solid transparent;
-      background: transparent;
-      border-radius: 12px;
-      padding: 0.3rem 0.15rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.32rem;
-      text-align: center;
-      font-family: inherit;
-      min-height: 44px;
-    }
-    .round-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2.5px solid #D8CFC2;
-      background: var(--sand);
-      flex-shrink: 0;
-    }
-    .round-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; display: block; }
-    .round-item span { font-size: 0.72rem; font-weight: 700; line-height: 1.18; color: var(--ink); max-width: 100%; }
-    .round-item.active .round-avatar { border-color: var(--maskara-red); box-shadow: 0 0 0 3px rgba(158, 27, 36, 0.22); }
-    .round-item.active span { color: var(--maskara-red); }
 
     .price-card {
       background: var(--maskara-red);
@@ -508,234 +517,148 @@
 
     <section class="hero">
       <h1>Maskentheater für Schulen &amp; Weiherhaus</h1>
-      <p>
-        Ca. 60 Min. Spieldauer · Aufbau in 60 Min. · Alles inklusive.
-      </p>
+      <p>Ca. 60 Min. Spieldauer · Aufbau in 60 Min. · Alles inklusive.</p>
       <a href="#rechner" class="btn-primary">Preis berechnen &amp; anfragen</a>
     </section>
 
     <section id="stuecke">
-      <div class="stuecke-top">
-        <h2 class="section-title">Stücke</h2>
-        <div class="filter-box">
-          <span>Plakat antippen für Infos</span>
-          <select id="player-filter" class="filter-select" aria-label="Nach Spieler filtern">
-            <option value="alle">Alle Spieler</option>
-            <option value="moise">Moise Schmidt</option>
-            <option value="floris">Floris Kahlert</option>
-            <option value="heribert">Heribert Haider</option>
-            <option value="stefan">Stefan Knoll</option>
-          </select>
+      <div class="slider-header">
+        <div>
+          <h2 class="section-title">Stücke</h2>
+          <span class="slider-note">Nach links &amp; rechts schieben · Bild zum Vollbild antippen</span>
+        </div>
+        <div class="slider-controls">
+          <button type="button" class="slide-btn" id="slide-prev" aria-label="Nach links schieben">←</button>
+          <button type="button" class="slide-btn" id="slide-next" aria-label="Nach rechts schieben">→</button>
         </div>
       </div>
 
-      <div class="poster-grid">
-        <div class="flip-card" data-players="floris heribert stefan">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Masken-Singspiel</span><strong>Die Zauberflöte</strong></div>
-              <img src="Info-Za.webp" alt="Plakat Die Zauberflöte" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Nach Mozart &amp; Schikaneder</span>
-                <h3 class="back-title">Die Zauberflöte</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Stefan Knoll, Floris Kahlert, Heribert Haider</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · 6 × 8 m, Höhe 4,5 m</li>
-                </ul>
-                <p class="back-summary">Drei Herren, die als Kinder die drei Knaben sangen, schwelgen in Erinnerungen und erwecken Mozarts Werk mit Masken, Musik und Gesang zum Leben.</p>
-                <div class="back-extra">Idee: Stefan Knoll · Regie: Ulrike Möckel · Masken, Kostüme &amp; Bühne: Frieder Kahlert</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Anfragen</a>
-            </div>
+      <div class="slide-track" id="slide-track">
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
+            <img src="Info-Za.webp" alt="Plakat Die Zauberflöte">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
+            <img src="Info-Za.webp" alt="Die Zauberflöte">
+          </div>
+          <h3 class="slide-title">Die Zauberflöte</h3>
+          <div class="slide-meta">ca. 60 Min. · 6 × 8 m, Höhe 4,5 m</div>
+          <p class="slide-desc">Mozarts Werk mit Masken, Musik und Gesang – drei frühere Knabenchor-Sänger lassen die Geschichte lebendig werden.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="floris">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Glückskind</strong></div>
-              <img src="Info-G.webp" alt="Plakat Das Glückskind" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Nach „Der Teufel mit den 3 goldenen Haaren“</span>
-                <h3 class="back-title">Das Glückskind</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Floris Kahlert</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m, Höhe 3 m</li>
-                </ul>
-                <p class="back-summary">Dem Glückskind wird die Königstochter geweissagt. Trotz böser Pläne des Königs geht es furchtlos seinen Weg und trifft auf helfende Menschen.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken, Bühnenbild &amp; Produktion: Frieder Kahlert</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Glückskind">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+            <img src="Info-G.webp" alt="Plakat Das Glückskind">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+            <img src="Info-G.webp" alt="Das Glückskind">
+          </div>
+          <h3 class="slide-title">Das Glückskind</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m, Höhe 3 m</div>
+          <p class="slide-desc">Nach „Der Teufel mit den 3 goldenen Haaren“: Ein Glückskind geht trotz aller Hindernisse seinen Weg und findet Hilfe.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Glückskind">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="heribert">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Norwegisches Volksmärchen</span><strong>Zottelhaube</strong></div>
-              <img src="Info-HZ.webp" alt="Plakat Zottelhaube" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Norwegisches Volksmärchen</span>
-                <h3 class="back-title">Zottelhaube</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Heribert Haider</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
-                </ul>
-                <p class="back-summary">Als Goldhaar im Kampf mit Trollweibern ihren Kopf verliert, segelt die unzertrennliche Schwester Zottelhaube ins Land der Trollweiber, um sie zu erlösen.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Zottelhaube">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
+            <img src="Info-HZ.webp" alt="Plakat Zottelhaube">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
+            <img src="Info-HZ.webp" alt="Zottelhaube">
+          </div>
+          <h3 class="slide-title">Zottelhaube</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <p class="slide-desc">Norwegisches Volksmärchen: Zottelhaube segelt ins Land der Trollweiber, um ihre Schwester Goldhaar zu retten.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Zottelhaube">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="moise">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Der goldene Vogel</strong></div>
-              <img src="Info-V.webp" alt="Plakat Der goldene Vogel" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Märchen der Brüder Grimm</span>
-                <h3 class="back-title">Der goldene Vogel</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Moise Schmidt</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
-                </ul>
-                <p class="back-summary">Während die älteren Brüder ihren Auftrag vergessen, macht sich der jüngste Sohn auf die Suche nach dem goldenen Vogel – und bekommt Rat und Hilfe von einem Fuchs.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Der goldene Vogel">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
+            <img src="Info-V.webp" alt="Plakat Der goldene Vogel">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
+            <img src="Info-V.webp" alt="Der goldene Vogel">
+          </div>
+          <h3 class="slide-title">Der goldene Vogel</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <p class="slide-desc">Grimms Märchen: Der jüngste Sohn sucht den goldenen Vogel – und bekommt klugen Rat von einem Fuchs.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der goldene Vogel">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="moise">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Märchen aus Deutschland</span><strong>Die Prinzessin auf dem Baum</strong></div>
-              <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Märchen aus Deutschland</span>
-                <h3 class="back-title">Die Prinzessin auf dem Baum</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Moise Schmidt</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 4 m</li>
-                </ul>
-                <p class="back-summary">Ein junger Schweinehirt klettert auf einen himmelhohen Baum und findet eine verwünschte Prinzessin. Als sie verschwindet, helfen ihm drei wilde Tiere auf dem Weg zur Befreiung.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+            <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+            <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
+          </div>
+          <h3 class="slide-title">Die Prinzessin auf dem Baum</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 4 m</div>
+          <p class="slide-desc">Ein Schweinehirt steigt auf einen himmelhohen Baum und befreit mit Hilfe wilder Tiere eine verwünschte Prinzessin.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="stefan">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Grimms Märchen</span><strong>Das Eselein</strong></div>
-              <img src="Info-Es.webp" alt="Plakat Das Eselein" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Märchen der Brüder Grimm</span>
-                <h3 class="back-title">Das Eselein</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Stefan Knoll</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 6 × 4 m</li>
-                </ul>
-                <p class="back-summary">Trotz seiner Eseleinsgestalt ist der Königssohn ein meisterlicher Lautenspieler. Er zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
-                <div class="back-extra">Regie &amp; Bearbeitung: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Eselein">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
+            <img src="Info-Es.webp" alt="Plakat Das Eselein">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
+            <img src="Info-Es.webp" alt="Das Eselein">
+          </div>
+          <h3 class="slide-title">Das Eselein</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <p class="slide-desc">Ein lautespielender Königssohn zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Eselein">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="stefan">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Brüder Grimm</span><strong>Die Kristallkugel</strong></div>
-              <img src="Info-K.webp" alt="Plakat Die Kristallkugel" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Märchen der Brüder Grimm</span>
-                <h3 class="back-title">Die Kristallkugel</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Stefan Knoll</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</li>
-                </ul>
-                <p class="back-summary">Zwei Brüder werden von der Zauberin verzaubert. Der jüngste Sohn stellt sich den Aufgaben im Schloss von der goldenen Sonne und erlöst mit der Kristallkugel alle.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Die Kristallkugel">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
+            <img src="Info-K.webp" alt="Plakat Die Kristallkugel">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
+            <img src="Info-K.webp" alt="Die Kristallkugel">
+          </div>
+          <h3 class="slide-title">Die Kristallkugel</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
+          <p class="slide-desc">Im Schloss von der goldenen Sonne stellt sich der jüngste Sohn den Aufgaben und erlöst alle mit der Kristallkugel.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Kristallkugel">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="stefan">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Brüder Grimm</span><strong>Das Wasser des Lebens</strong></div>
-              <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Märchen der Brüder Grimm</span>
-                <h3 class="back-title">Das Wasser des Lebens</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Stefan Knoll</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</li>
-                </ul>
-                <p class="back-summary">Für seinen kranken Vater sucht der jüngste Königssohn das Wasser des Lebens. Dank seiner Freundlichkeit hilft ihm ein Zwerg – doch der Weg ins verwünschte Schloss hat seine Tücken.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühne: Uwe Neuhaus · Kostüm: Eva Behmer</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
+            <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
+            <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
+          </div>
+          <h3 class="slide-title">Das Wasser des Lebens</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
+          <p class="slide-desc">Für den kranken Vater sucht der jüngste Sohn das Wasser des Lebens – ein Zwerg hilft ihm auf dem Weg.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Stück übernehmen</a>
+        </article>
 
-        <div class="flip-card" data-players="stefan">
-          <div class="flip-inner">
-            <div class="flip-front">
-              <div class="poster-fallback"><span>Dänisches Volksmärchen</span><strong>Der faule Lars und die Prinzessin</strong></div>
-              <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin" onerror="this.style.display='none'">
-              <span class="flip-hint">↻ Infos</span>
-            </div>
-            <div class="flip-back">
-              <div class="back-body">
-                <span class="back-sub">Solo-Erzählstück mit viel Musik</span>
-                <h3 class="back-title">Der faule Lars &amp; die Prinzessin</h3>
-                <ul class="back-specs">
-                  <li><strong>Mit:</strong> Stefan Knoll</li>
-                  <li><strong>Dauer &amp; Fläche:</strong> ca. 60 Min. · ca. 7 × 4 m</li>
-                </ul>
-                <p class="back-summary">Der zufriedene Lars wird von der Prinzessin verspottet. Mit Hilfe eines Frosches und eigener Wunschkraft wächst er über sich hinaus und wird ihr ebenbürtig.</p>
-                <div class="back-extra">Regie: Ulrike Möckel · Masken &amp; Produktion: Frieder Kahlert · Bühnenbild: Uwe Neuhaus</div>
-              </div>
-              <a href="#rechner" class="btn-mini" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Anfragen</a>
-            </div>
+        <article class="slide-card">
+          <div class="poster-thumb-wrap" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
+            <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin">
+            <span class="zoom-badge">Vollbild</span>
           </div>
-        </div>
+          <div class="slide-circle" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
+            <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin">
+          </div>
+          <h3 class="slide-title">Der faule Lars &amp; die Prinzessin</h3>
+          <div class="slide-meta">ca. 60 Min. · ca. 7 × 4 m</div>
+          <p class="slide-desc">Musikalisches Märchen: Mit Hilfe eines Frosches und eigener Wunschkraft wächst Lars über sich hinaus.</p>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück übernehmen</a>
+        </article>
       </div>
     </section>
 
@@ -756,64 +679,36 @@
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
           <input type="hidden" id="stueck" name="stueck" value="solo">
-          <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="Das Glückskind">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <div class="form-group">
-            <label>1. Stück wählen</label>
-            <div class="round-picker">
-              <button type="button" class="round-item" title="Die Zauberflöte" data-type="zauberfloete" data-title="Die Zauberflöte">
-                <div class="round-avatar"><img src="Info-Za.webp" alt="Die Zauberflöte"></div>
-                <span>Die Zauberflöte</span>
-              </button>
-              <button type="button" class="round-item active" title="Das Glückskind" data-type="solo" data-title="Das Glückskind">
-                <div class="round-avatar"><img src="Info-G.webp" alt="Das Glückskind"></div>
-                <span>Das Glückskind</span>
-              </button>
-              <button type="button" class="round-item" title="Zottelhaube" data-type="solo" data-title="Zottelhaube">
-                <div class="round-avatar"><img src="Info-HZ.webp" alt="Zottelhaube"></div>
-                <span>Zottelhaube</span>
-              </button>
-              <button type="button" class="round-item" title="Der goldene Vogel" data-type="solo" data-title="Der goldene Vogel">
-                <div class="round-avatar"><img src="Info-V.webp" alt="Der goldene Vogel"></div>
-                <span>Der goldene Vogel</span>
-              </button>
-              <button type="button" class="round-item" title="Die Prinzessin auf dem Baum" data-type="solo" data-title="Die Prinzessin auf dem Baum">
-                <div class="round-avatar"><img src="Info-B.webp" alt="Die Prinzessin auf dem Baum"></div>
-                <span>Die Prinzessin auf dem Baum</span>
-              </button>
-              <button type="button" class="round-item" title="Das Eselein" data-type="solo" data-title="Das Eselein">
-                <div class="round-avatar"><img src="Info-Es.webp" alt="Das Eselein"></div>
-                <span>Das Eselein</span>
-              </button>
-              <button type="button" class="round-item" title="Die Kristallkugel" data-type="solo" data-title="Die Kristallkugel">
-                <div class="round-avatar"><img src="Info-K.webp" alt="Die Kristallkugel"></div>
-                <span>Die Kristallkugel</span>
-              </button>
-              <button type="button" class="round-item" title="Das Wasser des Lebens" data-type="solo" data-title="Das Wasser des Lebens">
-                <div class="round-avatar"><img src="Info-Wa.webp" alt="Das Wasser des Lebens"></div>
-                <span>Das Wasser des Lebens</span>
-              </button>
-              <button type="button" class="round-item" title="Der faule Lars und die Prinzessin" data-type="solo" data-title="Der faule Lars und die Prinzessin">
-                <div class="round-avatar"><img src="Info-L.webp" alt="Der faule Lars und die Prinzessin"></div>
-                <span>Der faule Lars und die Prinzessin</span>
-              </button>
-            </div>
-          </div>
-
           <div class="form-grid-2">
+            <div class="form-group">
+              <label for="stueck-titel-select">1. Stück wählen</label>
+              <select id="stueck-titel-select" name="stueck_titel">
+                <option value="Die Zauberflöte" data-type="zauberfloete">Die Zauberflöte</option>
+                <option value="Das Glückskind" data-type="solo" selected>Das Glückskind</option>
+                <option value="Zottelhaube" data-type="solo">Zottelhaube</option>
+                <option value="Der goldene Vogel" data-type="solo">Der goldene Vogel</option>
+                <option value="Die Prinzessin auf dem Baum" data-type="solo">Die Prinzessin auf dem Baum</option>
+                <option value="Das Eselein" data-type="solo">Das Eselein</option>
+                <option value="Die Kristallkugel" data-type="solo">Die Kristallkugel</option>
+                <option value="Das Wasser des Lebens" data-type="solo">Das Wasser des Lebens</option>
+                <option value="Der faule Lars und die Prinzessin" data-type="solo">Der faule Lars und die Prinzessin</option>
+              </select>
+            </div>
+
             <div class="form-group">
               <label for="kinder">2. Anzahl der Kinder *</label>
               <input type="number" id="kinder" name="kinderzahl" min="1" required>
             </div>
+          </div>
 
-            <div class="form-group">
-              <label for="vorstellungen">3. Anzahl Vorstellungen</label>
-              <select id="vorstellungen" name="vorstellungen">
-                <option value="1">1 Vorstellung</option>
-                <option value="2">2 Vorstellungen (am selben Tag)</option>
-              </select>
-            </div>
+          <div class="form-group">
+            <label for="vorstellungen">3. Anzahl Vorstellungen</label>
+            <select id="vorstellungen" name="vorstellungen">
+              <option value="1">1 Vorstellung</option>
+              <option value="2">2 Vorstellungen (am selben Tag)</option>
+            </select>
           </div>
 
           <p class="hinweis hidden" id="hinweis"></p>
@@ -921,6 +816,12 @@
     </section>
 
   </main>
+
+  <!-- VOLLBILD-OVERLAY -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption">Klicken zum Schließen</div>
+  </div>
 
   <footer>
     <p>
@@ -1032,21 +933,64 @@
         if (inStufe) inStufe.value = stufeTxt;
       }
 
-      function syncRoundSelection(type, title) {
+      function selectStueckByTitle(title, type) {
+        var selectEl = document.getElementById('stueck-titel-select');
         var stueckInput = document.getElementById('stueck');
-        var titleInput = document.getElementById('stueck-titel-input');
-        if (stueckInput) stueckInput.value = type;
-        if (titleInput) titleInput.value = title;
-        document.querySelectorAll('.round-item').forEach(function (btn) {
-          var pTitle = btn.getAttribute('data-title');
-          var pType = btn.getAttribute('data-type');
-          var match = title ? (pTitle === title) : (type === 'zauberfloete' && pType === 'zauberfloete');
-          btn.classList.toggle('active', match);
-        });
+        if (selectEl && title) {
+          for (var i = 0; i < selectEl.options.length; i++) {
+            if (selectEl.options[i].value === title) {
+              selectEl.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        var activeType = type || (selectEl && selectEl.options[selectEl.selectedIndex] ? selectEl.options[selectEl.selectedIndex].getAttribute('data-type') : 'solo');
+        if (stueckInput) stueckInput.value = activeType || 'solo';
         calculate();
       }
 
+      function openLightbox(src, title) {
+        var lb = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        var cap = document.getElementById('lightbox-caption');
+        if (!lb || !img || !src) return;
+        img.src = src;
+        img.alt = title || 'Plakat';
+        if (cap) cap.textContent = (title ? title + ' · ' : '') + 'Nochmal klicken zum Schließen';
+        lb.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        var lb = document.getElementById('lightbox');
+        var img = document.getElementById('lightbox-img');
+        if (lb) lb.classList.add('hidden');
+        if (img) img.src = '';
+      }
+
       document.addEventListener('click', function (e) {
+        if (e.target.closest('#lightbox')) {
+          closeLightbox();
+          return;
+        }
+
+        var zoomTarget = e.target.closest('[data-full-src]');
+        if (zoomTarget) {
+          openLightbox(zoomTarget.getAttribute('data-full-src'), zoomTarget.getAttribute('data-full-title'));
+          return;
+        }
+
+        if (e.target.closest('#slide-prev')) {
+          var track = document.getElementById('slide-track');
+          if (track) track.scrollBy({ left: -340, behavior: 'smooth' });
+          return;
+        }
+
+        if (e.target.closest('#slide-next')) {
+          var trackNext = document.getElementById('slide-track');
+          if (trackNext) trackNext.scrollBy({ left: 340, behavior: 'smooth' });
+          return;
+        }
+
         var whBtn = e.target.closest('#nav-wh-termin');
         if (whBtn) {
           switchTab('anfrage');
@@ -1057,22 +1001,10 @@
           return;
         }
 
-        var mini = e.target.closest('.btn-mini');
-        if (mini) {
+        var pick = e.target.closest('.btn-pick');
+        if (pick) {
           switchTab('anfrage');
-          syncRoundSelection(mini.getAttribute('data-pick-type') || 'solo', mini.getAttribute('data-pick-title') || '');
-          return;
-        }
-
-        var card = e.target.closest('.flip-card');
-        if (card && !e.target.closest('a')) {
-          card.classList.toggle('flipped');
-          return;
-        }
-
-        var round = e.target.closest('.round-item');
-        if (round) {
-          syncRoundSelection(round.getAttribute('data-type') || 'solo', round.getAttribute('data-title') || '');
+          selectStueckByTitle(pick.getAttribute('data-pick-title'), pick.getAttribute('data-pick-type'));
           return;
         }
 
@@ -1080,6 +1012,10 @@
         if (tab) {
           switchTab(tab.getAttribute('data-tab'));
         }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
       });
 
       document.addEventListener('input', function (e) {
@@ -1092,12 +1028,13 @@
         if (!e.target) return;
         if (e.target.id === 'vorstellungen') {
           calculate();
-        } else if (e.target.id === 'player-filter') {
-          var playerKey = e.target.value || 'alle';
-          document.querySelectorAll('.flip-card').forEach(function (card) {
-            var players = (card.getAttribute('data-players') || '').split(' ');
-            card.style.display = (playerKey === 'alle' || players.indexOf(playerKey) !== -1) ? 'block' : 'none';
-          });
+        } else if (e.target.id === 'stueck-titel-select') {
+          var opt = e.target.options[e.target.selectedIndex];
+          var stueckInput = document.getElementById('stueck');
+          if (stueckInput && opt) {
+            stueckInput.value = opt.getAttribute('data-type') || 'solo';
+          }
+          calculate();
         }
       });
 
