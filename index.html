@@ -35,17 +35,17 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* HEADER ALS OBEN ANGESCHNITTENE KARTE IM GLEICHEN CONTAINER-RASTER */
-    .header-wrap {
+    .card-frame-wrap {
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
       padding: 0 1rem;
     }
     @media (min-width: 640px) {
-      .header-wrap { padding: 0 1.25rem; }
+      .card-frame-wrap { padding: 0 1.25rem; }
     }
 
+    /* HEADER ALS OBEN ANGESCHNITTENE KARTE */
     header {
       background: var(--maskara-red);
       border-radius: 0 0 20px 20px;
@@ -380,7 +380,6 @@
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
 
-    /* 2-Spalten nur für Wunschtermine sowie Telefon + Wochentage */
     .two-col-row {
       display: grid;
       grid-template-columns: 1fr;
@@ -418,7 +417,6 @@
     .calc-shell textarea { resize: vertical; min-height: 68px; }
     .calc-shell input:focus, .calc-shell select:focus, .calc-shell textarea:focus { outline: none; border-color: var(--maskara-red); }
 
-    /* Kompakte Mo-Fr Häkchen in einer Zeile */
     .days-row {
       display: flex;
       align-items: center;
@@ -489,25 +487,82 @@
     .contact-footer-note { font-size: 0.8rem; color: var(--ink); background: var(--sand); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.8rem; }
     .contact-footer-note a { color: var(--maskara-red); font-weight: 700; }
     .privacy-note { font-size: 0.74rem; color: var(--muted); margin-bottom: 0.8rem; }
-    .privacy-note a { color: var(--maskara-red); }
+    .privacy-note button.inline-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--maskara-red);
+      text-decoration: underline;
+      font: inherit;
+      cursor: pointer;
+    }
     .hidden { display: none !important; }
 
+    /* FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
     footer {
       background: var(--maskara-red-dark);
-      padding: 1.4rem 1rem 1.8rem;
+      border-radius: 20px 20px 0 0;
+      padding: 1.35rem 1.25rem 1.45rem;
       text-align: center;
-      font-size: 0.84rem;
-      line-height: 1.65;
-      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.2);
       margin-top: 1.5rem;
     }
-    footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
+    @media (max-width: 640px) {
+      footer {
+        border-radius: 16px 16px 0 0;
+        padding: 1.15rem 0.9rem 1.25rem;
+      }
+    }
+    footer a, footer button.footer-link-btn {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      background: none;
+      border: none;
+      font: inherit;
+      cursor: pointer;
+      padding: 0;
+    }
+    footer a:hover, footer button.footer-link-btn:hover { text-decoration: underline; }
+
+    /* SEITENEIGENES IMPRESSUM & DATENSCHUTZ MODAL */
+    .legal-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .legal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      border-top: 5px solid var(--maskara-red);
+    }
+    .legal-card h2 { color: var(--maskara-red); font-size: 1.35rem; margin-bottom: 0.65rem; }
+    .legal-card h3 { color: var(--ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
+    .legal-card p { font-size: 0.88rem; line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
+    .legal-close {
+      margin-top: 1rem;
+      width: 100%;
+    }
   </style>
 </head>
 <body>
 
-  <div class="header-wrap">
+  <div class="card-frame-wrap">
     <header>
       <div class="header-inner">
         <a href="#top" class="brand-center" aria-label="Theater Maskara Start">
@@ -739,7 +794,9 @@
             Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
+          <p class="privacy-note">
+            <button type="button" class="inline-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+          </p>
           <button type="submit" class="btn-primary" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
@@ -789,7 +846,9 @@
             Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
+          <p class="privacy-note">
+            <button type="button" class="inline-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+          </p>
           <button type="submit" class="btn-primary" style="width:100%">Rückruf anfordern</button>
         </form>
       </div>
@@ -797,20 +856,49 @@
 
   </main>
 
+  <div class="card-frame-wrap">
+    <footer>
+      <p>
+        <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
+        <a href="#top">Start</a> ·
+        <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
+        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
+        <button type="button" class="footer-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+      </p>
+    </footer>
+  </div>
+
   <!-- VOLLBILD BEI KLICK AUF RUNDES ICON -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-caption" id="lightbox-caption">Nochmal klicken zum Schließen</div>
   </div>
 
-  <footer>
-    <p>
-      <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
-      <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
-      <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater (Abendprogramm)</a> ·
-      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum &amp; Datenschutz</a>
-    </p>
-  </footer>
+  <!-- SEITENEIGENES IMPRESSUM & DATENSCHUTZ -->
+  <div class="legal-modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="legal-card">
+      <h2 id="legal-title">Impressum &amp; Datenschutz</h2>
+
+      <h3>Verantwortlich für den Inhalt</h3>
+      <p>
+        <strong>Theater Maskara GbR</strong><br>
+        Hintermarkt 9 · 94496 Ortenburg<br>
+        Telefon: 08542 / 2415 · E-Mail: info@theater-maskara.de
+      </p>
+
+      <h3>Betreuung &amp; Pflege dieser Seite</h3>
+      <p>
+        Für Gestaltung, technische Umsetzung und laufende Pflege dieses Webangebots ist Norbert Galiger im Rahmen der Büro- und Buchungsarbeit für die Theater Maskara GbR zuständig.
+      </p>
+
+      <h3>Datenschutz</h3>
+      <p>
+        Wenn Sie über diese Seite eine Terminanfrage, einen Rückruf oder eine Anfrage zu freien Gruppenplätzen absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
+      </p>
+
+      <button type="button" class="btn-primary legal-close" id="legal-close">Schließen</button>
+    </div>
+  </div>
 
   <script>
     (function () {
@@ -943,7 +1031,28 @@
         if (img) img.src = '';
       }
 
+      function openLegal() {
+        var m = document.getElementById('legal-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeLegal() {
+        var m = document.getElementById('legal-modal');
+        if (m) m.classList.add('hidden');
+      }
+
       document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-legal]')) {
+          e.preventDefault();
+          openLegal();
+          return;
+        }
+
+        if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
+          closeLegal();
+          return;
+        }
+
         if (e.target.closest('#lightbox')) {
           closeLightbox();
           return;
@@ -981,7 +1090,10 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeLegal();
+        }
       });
 
       document.addEventListener('input', function (e) {
