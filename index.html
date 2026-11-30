@@ -35,14 +35,14 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* HEADER: Links Weiherhaus | Mitte sehr großes Logo | Rechts Schule */
+    /* SAUBERER HEADER */
     header {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--maskara-red);
-      border-bottom: 2px solid rgba(0, 0, 0, 0.2);
-      padding: 0.55rem 1rem;
+      border-bottom: 2px solid rgba(0, 0, 0, 0.22);
+      padding: 0.65rem 1.25rem;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
     }
 
@@ -50,15 +50,15 @@
       max-width: 980px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: center;
-      gap: 0.85rem;
+      column-gap: 2.25rem;
     }
 
     .nav-side {
       display: flex;
       flex-direction: column;
-      gap: 0.15rem;
+      gap: 0.22rem;
     }
 
     .nav-left { align-items: flex-start; }
@@ -66,7 +66,7 @@
 
     .nav-tag {
       font-size: 0.68rem;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
       color: rgba(255, 255, 255, 0.72);
       font-weight: 600;
@@ -75,8 +75,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 1.15rem;
+      flex-wrap: nowrap;
     }
 
     .nav-text-link {
@@ -84,8 +84,9 @@
       text-decoration: none;
       font-size: 0.92rem;
       font-weight: 600;
-      padding: 0.25rem 0;
+      padding: 0.2rem 0;
       border-bottom: 1.5px solid transparent;
+      white-space: nowrap;
     }
 
     .nav-text-link:hover {
@@ -103,37 +104,39 @@
       justify-content: center;
       align-items: center;
       text-decoration: none;
+      padding: 0 0.5rem;
     }
 
     .logo-img {
-      height: 112px;
+      height: 116px;
       width: auto;
-      max-width: 260px;
+      max-width: 240px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.26));
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 820px) {
       .nav-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
           "logo logo"
           "left right";
-        gap: 0.35rem 0.6rem;
+        row-gap: 0.45rem;
+        column-gap: 1rem;
       }
       .brand-center { grid-area: logo; }
       .nav-left { grid-area: left; }
       .nav-right { grid-area: right; }
-      .logo-img { height: 86px; }
+      .logo-img { height: 88px; }
       .nav-text-link { font-size: 0.86rem; }
-      .nav-links { gap: 0.7rem; }
+      .nav-links { gap: 0.75rem; flex-wrap: wrap; }
     }
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
     @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
 
-    section[id] { scroll-margin-top: 136px; }
+    section[id] { scroll-margin-top: 142px; }
     section { padding: 1.4rem 0; }
 
     /* KOMPAKTER EINSTIEG */
@@ -166,27 +169,27 @@
     }
     .btn-primary:hover { background: var(--maskara-red-dark); }
 
-    /* SCHIEBBARE STÜCKE-LEISTE (OHNE FLIP, MIT GROSSEM KREIS & BESCHREIBUNG) */
+    /* SLIDER NUR MIT RUNDEN ICONS */
     .slider-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      margin-bottom: 0.95rem;
+      margin-bottom: 1rem;
       flex-wrap: wrap;
     }
 
     .section-title { font-size: clamp(1.35rem, 3.8vw, 1.75rem); }
 
+    .slider-note {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
     .slider-controls {
       display: flex;
       align-items: center;
       gap: 0.6rem;
-    }
-
-    .slider-note {
-      font-size: 0.84rem;
-      color: rgba(255, 255, 255, 0.9);
     }
 
     .slide-btn {
@@ -211,7 +214,7 @@
 
     .slide-track {
       display: flex;
-      gap: 1.1rem;
+      gap: 1.15rem;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -221,68 +224,43 @@
     }
 
     .slide-card {
-      flex: 0 0 300px;
+      flex: 0 0 280px;
       scroll-snap-align: start;
       background: var(--cream);
       color: var(--ink);
       border-radius: var(--radius);
-      padding: 0.95rem;
+      padding: 1.35rem 1.1rem 1.1rem;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.7rem;
+      gap: 0.75rem;
     }
 
     @media (min-width: 640px) {
-      .slide-card { flex: 0 0 320px; }
+      .slide-card { flex: 0 0 300px; }
     }
 
-    .poster-thumb-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 2 / 3;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #231F20;
-      cursor: zoom-in;
-      border: 2px solid rgba(150, 26, 34, 0.18);
-    }
-
-    .poster-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .zoom-badge {
-      position: absolute;
-      bottom: 0.55rem;
-      right: 0.55rem;
-      background: rgba(0, 0, 0, 0.72);
-      color: var(--white);
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 0.22rem 0.6rem;
-      border-radius: 999px;
-    }
-
-    /* Großer Kreis im Slide */
-    .slide-circle {
-      width: 112px;
-      height: 112px;
+    /* RUNDES ICON -> KLICK ÖFFNET VOLLBILD */
+    .round-icon {
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       overflow: hidden;
       border: 4px solid var(--maskara-red);
       background: var(--sand);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
       flex-shrink: 0;
       cursor: zoom-in;
+      transition: transform 0.2s ease;
     }
 
-    .slide-circle img {
+    .round-icon:hover {
+      transform: scale(1.03);
+    }
+
+    .round-icon img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -304,7 +282,7 @@
     .slide-desc {
       font-size: 0.86rem;
       color: var(--ink);
-      line-height: 1.45;
+      line-height: 1.48;
     }
 
     .btn-pick {
@@ -325,7 +303,7 @@
 
     .btn-pick:hover { background: var(--maskara-red-dark); }
 
-    /* VOLLBILD-ANSICHT BEI KLICK */
+    /* VOLLBILD-ANSICHT BEI KLICK AUF RUNDES ICON */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -356,7 +334,7 @@
       border-radius: 999px;
     }
 
-    /* RECHNER IN VOLLER BREITE (980px) */
+    /* RECHNER IN VOLLER BREITE (980px), EINZEILIGE FELDER */
     .calc-shell {
       width: 100%;
       background: var(--cream);
@@ -367,20 +345,26 @@
       border-top: 5px solid var(--maskara-red);
     }
 
-    .calc-head { padding: 1.25rem 1rem 0.25rem; }
-    @media (min-width: 640px) { .calc-head { padding: 1.4rem 1.6rem 0.3rem; } }
-    .calc-head h2 { color: var(--maskara-red); font-size: clamp(1.35rem, 3.8vw, 1.75rem); }
+    .calc-head {
+      padding: 1.25rem 1rem 0.1rem;
+      min-height: 2.2rem;
+    }
+    @media (min-width: 640px) { .calc-head { padding: 1.35rem 1.6rem 0.15rem; } }
+    .calc-head h2 {
+      color: var(--maskara-red);
+      font-size: clamp(1.38rem, 3.8vw, 1.8rem);
+    }
 
     .tabs {
       display: flex;
-      margin: 0.85rem 1rem 0;
+      margin: 0.75rem 1rem 0;
       background: var(--sand);
       border: 1px solid #DDD3C5;
       border-radius: 10px;
       padding: 4px;
       gap: 6px;
     }
-    @media (min-width: 640px) { .tabs { margin: 0.95rem 1.6rem 0; } }
+    @media (min-width: 640px) { .tabs { margin: 0.85rem 1.6rem 0; } }
 
     .tab-btn {
       flex: 1;
@@ -400,16 +384,18 @@
     .calc-shell form { padding: 1.15rem 1rem 1.45rem; }
     @media (min-width: 640px) { .calc-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
 
-    .form-grid-2 {
+    .form-group { margin-bottom: 0.9rem; width: 100%; }
+
+    /* Nur die beiden Wunschtermine dürfen nebeneinander stehen */
+    .dates-row {
       display: grid;
       grid-template-columns: 1fr;
       gap: 0 1rem;
     }
-    @media (min-width: 640px) {
-      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 540px) {
+      .dates-row { grid-template-columns: 1fr 1fr; }
     }
 
-    .form-group { margin-bottom: 0.9rem; width: 100%; }
     .calc-shell label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
     .calc-shell input,
@@ -525,7 +511,7 @@
       <div class="slider-header">
         <div>
           <h2 class="section-title">Stücke</h2>
-          <span class="slider-note">Nach links &amp; rechts schieben · Bild zum Vollbild antippen</span>
+          <span class="slider-note">Nach links &amp; rechts schieben · Rundes Bild für Vollbild antippen</span>
         </div>
         <div class="slider-controls">
           <button type="button" class="slide-btn" id="slide-prev" aria-label="Nach links schieben">←</button>
@@ -535,129 +521,93 @@
 
       <div class="slide-track" id="slide-track">
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
-            <img src="Info-Za.webp" alt="Plakat Die Zauberflöte">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
+          <div class="round-icon" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
             <img src="Info-Za.webp" alt="Die Zauberflöte">
           </div>
           <h3 class="slide-title">Die Zauberflöte</h3>
           <div class="slide-meta">ca. 60 Min. · 6 × 8 m, Höhe 4,5 m</div>
           <p class="slide-desc">Mozarts Werk mit Masken, Musik und Gesang – drei frühere Knabenchor-Sänger lassen die Geschichte lebendig werden.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
-            <img src="Info-G.webp" alt="Plakat Das Glückskind">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
           <h3 class="slide-title">Das Glückskind</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m, Höhe 3 m</div>
           <p class="slide-desc">Nach „Der Teufel mit den 3 goldenen Haaren“: Ein Glückskind geht trotz aller Hindernisse seinen Weg und findet Hilfe.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Glückskind">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Glückskind">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
-            <img src="Info-HZ.webp" alt="Plakat Zottelhaube">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
+          <div class="round-icon" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
             <img src="Info-HZ.webp" alt="Zottelhaube">
           </div>
           <h3 class="slide-title">Zottelhaube</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
           <p class="slide-desc">Norwegisches Volksmärchen: Zottelhaube segelt ins Land der Trollweiber, um ihre Schwester Goldhaar zu retten.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Zottelhaube">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Zottelhaube">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
-            <img src="Info-V.webp" alt="Plakat Der goldene Vogel">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
+          <div class="round-icon" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
             <img src="Info-V.webp" alt="Der goldene Vogel">
           </div>
           <h3 class="slide-title">Der goldene Vogel</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
           <p class="slide-desc">Grimms Märchen: Der jüngste Sohn sucht den goldenen Vogel – und bekommt klugen Rat von einem Fuchs.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der goldene Vogel">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der goldene Vogel">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
-            <img src="Info-B.webp" alt="Plakat Die Prinzessin auf dem Baum">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+          <div class="round-icon" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
             <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
           </div>
           <h3 class="slide-title">Die Prinzessin auf dem Baum</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 4 m</div>
           <p class="slide-desc">Ein Schweinehirt steigt auf einen himmelhohen Baum und befreit mit Hilfe wilder Tiere eine verwünschte Prinzessin.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
-            <img src="Info-Es.webp" alt="Plakat Das Eselein">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
+          <div class="round-icon" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
             <img src="Info-Es.webp" alt="Das Eselein">
           </div>
           <h3 class="slide-title">Das Eselein</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
           <p class="slide-desc">Ein lautespielender Königssohn zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Eselein">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Eselein">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
-            <img src="Info-K.webp" alt="Plakat Die Kristallkugel">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
+          <div class="round-icon" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
             <img src="Info-K.webp" alt="Die Kristallkugel">
           </div>
           <h3 class="slide-title">Die Kristallkugel</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
           <p class="slide-desc">Im Schloss von der goldenen Sonne stellt sich der jüngste Sohn den Aufgaben und erlöst alle mit der Kristallkugel.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Kristallkugel">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Die Kristallkugel">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
-            <img src="Info-Wa.webp" alt="Plakat Das Wasser des Lebens">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
+          <div class="round-icon" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
             <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
           </div>
           <h3 class="slide-title">Das Wasser des Lebens</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
           <p class="slide-desc">Für den kranken Vater sucht der jüngste Sohn das Wasser des Lebens – ein Zwerg hilft ihm auf dem Weg.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Stück wählen</a>
         </article>
 
         <article class="slide-card">
-          <div class="poster-thumb-wrap" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
-            <img src="Info-L.webp" alt="Plakat Der faule Lars und die Prinzessin">
-            <span class="zoom-badge">Vollbild</span>
-          </div>
-          <div class="slide-circle" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
+          <div class="round-icon" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
             <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin">
           </div>
           <h3 class="slide-title">Der faule Lars &amp; die Prinzessin</h3>
           <div class="slide-meta">ca. 60 Min. · ca. 7 × 4 m</div>
           <p class="slide-desc">Musikalisches Märchen: Mit Hilfe eines Frosches und eigener Wunschkraft wächst Lars über sich hinaus.</p>
-          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück übernehmen</a>
+          <a href="#rechner" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück wählen</a>
         </article>
       </div>
     </section>
@@ -665,7 +615,7 @@
     <section id="rechner">
       <div class="calc-shell">
         <div class="calc-head">
-          <h2>Preisrechner &amp; Terminanfrage</h2>
+          <h2 id="stueck-heading"></h2>
         </div>
 
         <div class="tabs">
@@ -678,33 +628,32 @@
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
-          <input type="hidden" id="stueck" name="stueck" value="solo">
+          <input type="hidden" id="stueck" name="stueck" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="stueck-titel-select">1. Stück wählen</label>
-              <select id="stueck-titel-select" name="stueck_titel">
-                <option value="Die Zauberflöte" data-type="zauberfloete">Die Zauberflöte</option>
-                <option value="Das Glückskind" data-type="solo" selected>Das Glückskind</option>
-                <option value="Zottelhaube" data-type="solo">Zottelhaube</option>
-                <option value="Der goldene Vogel" data-type="solo">Der goldene Vogel</option>
-                <option value="Die Prinzessin auf dem Baum" data-type="solo">Die Prinzessin auf dem Baum</option>
-                <option value="Das Eselein" data-type="solo">Das Eselein</option>
-                <option value="Die Kristallkugel" data-type="solo">Die Kristallkugel</option>
-                <option value="Das Wasser des Lebens" data-type="solo">Das Wasser des Lebens</option>
-                <option value="Der faule Lars und die Prinzessin" data-type="solo">Der faule Lars und die Prinzessin</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="kinder">2. Anzahl der Kinder *</label>
-              <input type="number" id="kinder" name="kinderzahl" min="1" required>
-            </div>
+          <div class="form-group">
+            <label for="stueck-titel-select">Stück wählen</label>
+            <select id="stueck-titel-select" name="stueck_titel">
+              <option value="" data-type="" selected>Bitte wählen</option>
+              <option value="Die Zauberflöte" data-type="zauberfloete">Die Zauberflöte</option>
+              <option value="Das Glückskind" data-type="solo">Das Glückskind</option>
+              <option value="Zottelhaube" data-type="solo">Zottelhaube</option>
+              <option value="Der goldene Vogel" data-type="solo">Der goldene Vogel</option>
+              <option value="Die Prinzessin auf dem Baum" data-type="solo">Die Prinzessin auf dem Baum</option>
+              <option value="Das Eselein" data-type="solo">Das Eselein</option>
+              <option value="Die Kristallkugel" data-type="solo">Die Kristallkugel</option>
+              <option value="Das Wasser des Lebens" data-type="solo">Das Wasser des Lebens</option>
+              <option value="Der faule Lars und die Prinzessin" data-type="solo">Der faule Lars und die Prinzessin</option>
+            </select>
           </div>
 
           <div class="form-group">
-            <label for="vorstellungen">3. Anzahl Vorstellungen</label>
+            <label for="kinder">Anzahl der Kinder *</label>
+            <input type="number" id="kinder" name="kinderzahl" min="1" required>
+          </div>
+
+          <div class="form-group">
+            <label for="vorstellungen">Anzahl Vorstellungen</label>
             <select id="vorstellungen" name="vorstellungen">
               <option value="1">1 Vorstellung</option>
               <option value="2">2 Vorstellungen (am selben Tag)</option>
@@ -713,7 +662,7 @@
 
           <p class="hinweis hidden" id="hinweis"></p>
           <div class="price-card">
-            <div class="price-card-title">4. Honorarübersicht</div>
+            <div class="price-card-title">Honorarübersicht</div>
             <div class="price-display">
               <span class="price-amount" id="price-val">— €</span>
               <span class="price-per-child" id="price-per-child"></span>
@@ -724,27 +673,27 @@
             </div>
           </div>
 
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="schule">Schule / Einrichtung *</label>
-              <input type="text" id="schule" name="schule" required>
-            </div>
+          <div class="form-group">
+            <label for="schule">Schule / Einrichtung *</label>
+            <input type="text" id="schule" name="schule" required>
+          </div>
 
-            <div class="form-group">
-              <label for="ort-name">PLZ &amp; Ort *</label>
-              <input type="text" id="ort-name" name="ort" required>
-            </div>
+          <div class="form-group">
+            <label for="ort-name">PLZ &amp; Ort *</label>
+            <input type="text" id="ort-name" name="ort" required>
+          </div>
 
-            <div class="form-group">
-              <label for="email">E-Mail *</label>
-              <input type="email" id="email" name="email" required>
-            </div>
+          <div class="form-group">
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
 
-            <div class="form-group">
-              <label for="telefon">Telefon</label>
-              <input type="tel" id="telefon" name="telefon">
-            </div>
+          <div class="form-group">
+            <label for="telefon">Telefon</label>
+            <input type="tel" id="telefon" name="telefon">
+          </div>
 
+          <div class="dates-row">
             <div class="form-group">
               <label for="t1">Wunschtermin 1 *</label>
               <input type="date" id="t1" name="wunschtermin_1" required>
@@ -778,26 +727,24 @@
           <input type="hidden" name="form-name" value="rueckruf-anfrage">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
-          <div class="form-grid-2">
-            <div class="form-group">
-              <label for="rr-name">Name *</label>
-              <input type="text" id="rr-name" name="name" required>
-            </div>
+          <div class="form-group">
+            <label for="rr-name">Name *</label>
+            <input type="text" id="rr-name" name="name" required>
+          </div>
 
-            <div class="form-group">
-              <label for="rr-schule">Schule / Einrichtung *</label>
-              <input type="text" id="rr-schule" name="schule" required>
-            </div>
+          <div class="form-group">
+            <label for="rr-schule">Schule / Einrichtung *</label>
+            <input type="text" id="rr-schule" name="schule" required>
+          </div>
 
-            <div class="form-group">
-              <label for="rr-telefon">Telefon *</label>
-              <input type="tel" id="rr-telefon" name="telefon" required>
-            </div>
+          <div class="form-group">
+            <label for="rr-telefon">Telefon *</label>
+            <input type="tel" id="rr-telefon" name="telefon" required>
+          </div>
 
-            <div class="form-group">
-              <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-              <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
-            </div>
+          <div class="form-group">
+            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
+            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
           </div>
 
           <div class="form-group">
@@ -817,10 +764,10 @@
 
   </main>
 
-  <!-- VOLLBILD-OVERLAY -->
+  <!-- VOLLBILD BEI KLICK AUF RUNDES ICON -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
     <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption" id="lightbox-caption">Klicken zum Schließen</div>
+    <div class="lightbox-caption" id="lightbox-caption">Nochmal klicken zum Schließen</div>
   </div>
 
   <footer>
@@ -845,6 +792,11 @@
         },
         pauschaleZwei: { solo: 1810, zf: 3110 }
       };
+
+      function updateStueckHeading(title) {
+        var h2 = document.getElementById('stueck-heading');
+        if (h2) h2.textContent = title || '';
+      }
 
       function switchTab(tabName) {
         var fa = document.getElementById('form-anfrage');
@@ -936,16 +888,14 @@
       function selectStueckByTitle(title, type) {
         var selectEl = document.getElementById('stueck-titel-select');
         var stueckInput = document.getElementById('stueck');
-        if (selectEl && title) {
-          for (var i = 0; i < selectEl.options.length; i++) {
-            if (selectEl.options[i].value === title) {
-              selectEl.selectedIndex = i;
-              break;
-            }
+        if (selectEl) {
+          selectEl.value = title || '';
+          if (!type && selectEl.selectedIndex >= 0) {
+            type = selectEl.options[selectEl.selectedIndex].getAttribute('data-type') || '';
           }
         }
-        var activeType = type || (selectEl && selectEl.options[selectEl.selectedIndex] ? selectEl.options[selectEl.selectedIndex].getAttribute('data-type') : 'solo');
-        if (stueckInput) stueckInput.value = activeType || 'solo';
+        if (stueckInput) stueckInput.value = type || '';
+        updateStueckHeading(title);
         calculate();
       }
 
@@ -973,7 +923,7 @@
           return;
         }
 
-        var zoomTarget = e.target.closest('[data-full-src]');
+        var zoomTarget = e.target.closest('.round-icon[data-full-src]');
         if (zoomTarget) {
           openLightbox(zoomTarget.getAttribute('data-full-src'), zoomTarget.getAttribute('data-full-title'));
           return;
@@ -981,13 +931,13 @@
 
         if (e.target.closest('#slide-prev')) {
           var track = document.getElementById('slide-track');
-          if (track) track.scrollBy({ left: -340, behavior: 'smooth' });
+          if (track) track.scrollBy({ left: -320, behavior: 'smooth' });
           return;
         }
 
         if (e.target.closest('#slide-next')) {
           var trackNext = document.getElementById('slide-track');
-          if (trackNext) trackNext.scrollBy({ left: 340, behavior: 'smooth' });
+          if (trackNext) trackNext.scrollBy({ left: 320, behavior: 'smooth' });
           return;
         }
 
@@ -1031,9 +981,9 @@
         } else if (e.target.id === 'stueck-titel-select') {
           var opt = e.target.options[e.target.selectedIndex];
           var stueckInput = document.getElementById('stueck');
-          if (stueckInput && opt) {
-            stueckInput.value = opt.getAttribute('data-type') || 'solo';
-          }
+          var type = opt ? (opt.getAttribute('data-type') || '') : '';
+          if (stueckInput) stueckInput.value = type;
+          updateStueckHeading(e.target.value);
           calculate();
         }
       });
