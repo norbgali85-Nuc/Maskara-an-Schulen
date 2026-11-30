@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Freie Gruppenplätze · Spieltag-Börse | Theater Maskara</title>
+  <title>Freie Plätze für Gruppen im Weiherhaus Theater | Theater Maskara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,86 +35,78 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
 
-    /* HEADER: Links Hauptseite | Mitte großes Logo | Rechts Freie Gruppenplätze */
+    /* IDENTISCHER ZENTRIERTER HEADER */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
       background: var(--maskara-red);
       border-bottom: 2px solid rgba(0, 0, 0, 0.22);
-      padding: 0.65rem 1.25rem;
+      padding: 0.95rem 1rem 0.85rem;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      text-align: center;
     }
 
-    .nav-grid {
+    .header-inner {
       max-width: 980px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      column-gap: 2.25rem;
+      gap: 0.65rem;
     }
 
-    .nav-left { display: flex; justify-content: flex-start; }
-    .nav-right { display: flex; justify-content: flex-end; }
+    .brand-center {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+    }
 
-    .nav-text-link {
+    .logo-img {
+      height: 132px;
+      width: auto;
+      max-width: 280px;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.28));
+    }
+
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem 1.5rem;
+    }
+
+    .nav-link {
       color: var(--white);
       text-decoration: none;
       font-size: 0.94rem;
       font-weight: 600;
-      padding: 0.25rem 0;
+      padding: 0.25rem 0.1rem;
       border-bottom: 1.5px solid transparent;
-      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-text-link:hover {
+    .nav-link:hover {
       color: var(--gold);
       border-bottom-color: var(--gold);
     }
 
-    .nav-text-link.strong {
+    .nav-link.active {
       color: var(--gold);
+      border-bottom-color: var(--gold);
       font-weight: 700;
     }
 
-    .brand-center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-decoration: none;
-      padding: 0 0.5rem;
-    }
-
-    .logo-img {
-      height: 116px;
-      width: auto;
-      max-width: 240px;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.26));
-    }
-
-    @media (max-width: 760px) {
-      .nav-grid {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-          "logo logo"
-          "left right";
-        row-gap: 0.45rem;
-        column-gap: 1rem;
-      }
-      .brand-center { grid-area: logo; }
-      .nav-left { grid-area: left; }
-      .nav-right { grid-area: right; }
-      .logo-img { height: 88px; }
-      .nav-text-link { font-size: 0.86rem; }
+    @media (max-width: 640px) {
+      .logo-img { height: 98px; }
+      .main-nav { gap: 0.35rem 1rem; }
+      .nav-link { font-size: 0.86rem; }
     }
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
     @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
 
-    section[id] { scroll-margin-top: 142px; }
     section { padding: 1.4rem 0; }
 
     .intro {
@@ -127,7 +119,7 @@
     .intro h1 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); }
     .intro p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.94); max-width: 680px; }
 
-    /* SPIELTAGE-KARTEN MIT GROSSEM RUNDEM BILD */
+    /* ALLE 5 OFFENEN TERMINE EINHEITLICH */
     .spieltage-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -138,6 +130,7 @@
     }
 
     .spieltag-card {
+      position: relative;
       background: var(--cream);
       color: var(--ink);
       border-radius: var(--radius);
@@ -147,12 +140,31 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
+    }
+
+    .spieltag-card.card-zauberfloete {
+      background: linear-gradient(180deg, #FFF5CC 0%, #FFFDF4 52%, var(--cream) 100%);
+      border: 2px solid #E5B93B;
+    }
+
+    .card-badge-neu {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: var(--maskara-red);
+      color: var(--gold);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
     }
 
     .round-icon {
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       border-radius: 50%;
       overflow: hidden;
       border: 4px solid var(--maskara-red);
@@ -161,6 +173,11 @@
       flex-shrink: 0;
       cursor: zoom-in;
       transition: transform 0.2s ease;
+    }
+
+    .card-zauberfloete .round-icon {
+      border-color: #B47B00;
+      box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.28), 0 6px 16px rgba(0, 0, 0, 0.15);
     }
 
     .round-icon:hover { transform: scale(1.03); }
@@ -174,7 +191,7 @@
     }
 
     .spieltag-date {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -186,12 +203,21 @@
       color: var(--maskara-red);
     }
 
+    .trio-note {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #8A5800;
+      background: rgba(245, 197, 66, 0.34);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
     .spieltag-info {
       width: 100%;
       background: var(--sand);
       border-radius: 12px;
       padding: 0.75rem 0.9rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--ink);
       line-height: 1.5;
     }
@@ -202,12 +228,13 @@
       justify-content: center;
       width: 100%;
       min-height: 44px;
+      margin-top: auto;
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       padding: 0.65rem 1.15rem;
       border-radius: 10px;
       border: none;
@@ -246,7 +273,7 @@
       border-radius: 999px;
     }
 
-    /* ANFRAGE-BOX IN VOLLER BREITE (980px), EINZEILIG */
+    /* ANFRAGE-BOX */
     .form-shell {
       width: 100%;
       background: var(--cream);
@@ -258,26 +285,31 @@
     }
     @media (min-width: 640px) { .form-shell { padding: 1.5rem 1.6rem 1.7rem; } }
 
-    .form-shell h2 {
+    .form-head:empty { display: none; }
+    .form-head h2 {
       color: var(--maskara-red);
       font-size: clamp(1.35rem, 3.8vw, 1.75rem);
-      margin-bottom: 0.75rem;
-    }
-
-    .selected-slot {
-      background: var(--sand);
-      border-left: 4px solid var(--maskara-red);
-      padding: 0.7rem 0.9rem;
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
-      color: var(--ink);
+      margin-bottom: 0.85rem;
     }
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
+
+    .two-col-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 1rem;
+      align-items: start;
+    }
+    @media (min-width: 640px) {
+      .two-col-row { grid-template-columns: 1fr 1fr; }
+    }
+
     .form-shell label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
-    .form-shell input,
+    .form-shell input[type="text"],
+    .form-shell input[type="number"],
+    .form-shell input[type="email"],
+    .form-shell input[type="tel"],
     .form-shell select,
     .form-shell textarea {
       width: 100%;
@@ -291,8 +323,54 @@
       font-family: inherit;
     }
 
+    .form-shell input[type=number]::-webkit-inner-spin-button,
+    .form-shell input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .form-shell input[type=number] { -moz-appearance: textfield; }
     .form-shell textarea { resize: vertical; min-height: 68px; }
     .form-shell input:focus, .form-shell select:focus, .form-shell textarea:focus { outline: none; border-color: var(--maskara-red); }
+
+    .days-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      min-height: 44px;
+      padding: 0.4rem 0.65rem;
+      background: var(--white);
+      border: 1.5px solid #CBBFA8;
+      border-radius: 10px;
+    }
+
+    .day-check {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 0.28rem;
+      margin-bottom: 0 !important;
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .day-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      min-height: 16px;
+      accent-color: var(--maskara-red);
+      cursor: pointer;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      margin: 0.85rem 0 0.95rem;
+      background: var(--sand);
+      padding: 0.68rem 0.75rem;
+      border-radius: 10px;
+    }
+    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--maskara-red); flex-shrink: 0; }
+    .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
 
     .contact-footer-note { font-size: 0.8rem; color: var(--ink); background: var(--sand); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.8rem; }
     .contact-footer-note a { color: var(--maskara-red); font-weight: 700; }
@@ -316,90 +394,158 @@
 <body>
 
   <header>
-    <div class="nav-grid">
-      <div class="nav-left">
-        <a href="index.html" class="nav-text-link">← Hauptseite</a>
-      </div>
-
-      <a href="#top" class="brand-center" aria-label="Spieltag-Börse Start">
+    <div class="header-inner">
+      <a href="index.html" class="brand-center" aria-label="Theater Maskara Start">
         <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
       </a>
-
-      <div class="nav-right">
-        <a href="#freie-plaetze" class="nav-text-link strong">Freie Gruppenplätze</a>
-      </div>
+      <nav class="main-nav" aria-label="Hauptmenü">
+        <a href="boerse.html" class="nav-link active">Freie Plätze für Gruppen im Weiherhaus Theater</a>
+        <a href="index.html#stuecke" class="nav-link">Stücke</a>
+        <a href="index.html#anfrage" class="nav-link">Anfrage</a>
+      </nav>
     </div>
   </header>
 
   <main id="top" class="container">
 
     <section class="intro">
-      <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Steigen Sie mit Ihrer Gruppe oder Klasse unkompliziert in bestehende Spieltage in Ortenburg ein.</p>
+      <h1>Freie Plätze für Gruppen im Weiherhaus Theater</h1>
+      <p>Für kleine Schulen, Kindergärten und Gruppen: Schließen Sie sich bestehenden Vorstellungen in Ortenburg an oder fragen Sie eine freie Zusatzvorstellung am selben Spieltag an.</p>
     </section>
 
     <section id="freie-plaetze">
       <div class="spieltage-grid">
+        <!-- Termin 1: 05.07.2027 -->
         <article class="spieltag-card">
-          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind · Weiherhaus Theater">
+          <span class="card-badge-neu">Neu</span>
+          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
-          <div class="spieltag-date">Weiherhaus Theater Ortenburg</div>
+          <div class="spieltag-date">Mo, 05. Juli 2027</div>
           <h2 class="spieltag-title">Das Glückskind</h2>
           <div class="spieltag-info">
-            09:00 Uhr: Restplätze für Gruppen frei<br>
-            Weitere Plätze bzw. Zusatzgruppe je nach Auslastung möglich
+            Vorstellungen um 09:15 &amp; 10:45 Uhr<br>
+            Noch ca. 135 freie Plätze für Gruppen &amp; Klassen
           </div>
-          <a href="#anfrage-box" class="btn-primary" data-slot="Das Glückskind · 09:00 Uhr (Weiherhaus Theater Ortenburg)">Freie Gruppenplätze anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)">Diesen Termin anfragen</a>
+        </article>
+
+        <!-- Termin 2: 06.07.2027 -->
+        <article class="spieltag-card">
+          <span class="card-badge-neu">Neu</span>
+          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+            <img src="Info-G.webp" alt="Das Glückskind">
+          </div>
+          <div class="spieltag-date">Di, 06. Juli 2027</div>
+          <h2 class="spieltag-title">Das Glückskind</h2>
+          <div class="spieltag-info">
+            09:00 Uhr: noch ca. 25 Restplätze frei<br>
+            Zusatztermin ab 10:45 Uhr für bis zu 180 Kinder möglich
+          </div>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 06. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)">Diesen Termin anfragen</a>
+        </article>
+
+        <!-- Termin 3: 12.07.2027 -->
+        <article class="spieltag-card">
+          <div class="round-icon" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+            <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
+          </div>
+          <div class="spieltag-date">Mo, 12. Juli 2027</div>
+          <h2 class="spieltag-title">Die Prinzessin auf dem Baum</h2>
+          <div class="spieltag-info">
+            09:30 Uhr: noch ca. 60 Plätze frei<br>
+            Zusatztermin um 11:00 Uhr für bis zu 180 Kinder möglich
+          </div>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 / 11:00 Uhr)">Diesen Termin anfragen</a>
+        </article>
+
+        <!-- Termin 4: 19.07.2027 -->
+        <article class="spieltag-card card-zauberfloete">
+          <div class="round-icon" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
+            <img src="Info-Za.webp" alt="Die Zauberflöte">
+          </div>
+          <div class="spieltag-date">Mo, 19. Juli 2027</div>
+          <h2 class="spieltag-title">Die Zauberflöte</h2>
+          <span class="trio-note">Trio-Inszenierung · Live-Gesang &amp; Musik</span>
+          <div class="spieltag-info">
+            Vorstellungen um 09:15 &amp; 13:15 Uhr<br>
+            Noch ca. 100 freie Plätze für Gruppen &amp; Klassen
+          </div>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 19. Juli 2027 – Die Zauberflöte (09:15 / 13:15 Uhr)">Diesen Termin anfragen</a>
+        </article>
+
+        <!-- Termin 5: 22.07.2027 -->
+        <article class="spieltag-card">
+          <span class="card-badge-neu">Neu</span>
+          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+            <img src="Info-G.webp" alt="Das Glückskind">
+          </div>
+          <div class="spieltag-date">Do, 22. Juli 2027</div>
+          <h2 class="spieltag-title">Das Glückskind</h2>
+          <div class="spieltag-info">
+            09:00 Uhr: noch ca. 25 Restplätze frei<br>
+            Zusatztermin ab 10:45 Uhr für bis zu 180 Kinder möglich
+          </div>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)">Diesen Termin anfragen</a>
         </article>
       </div>
     </section>
 
     <section id="anfrage-box">
       <div class="form-shell">
-        <h2>Freie Gruppenplätze anfragen</h2>
-        <div class="selected-slot" id="selected-slot-box">
-          Bitte oben einen Spieltag wählen oder unten im Feld angeben.
-        </div>
+        <div class="form-head" id="boerse-head"></div>
 
         <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="boerse-anfrage">
-          <input type="hidden" id="spieltag-input" name="gewaehlter_spieltag" value="">
+          <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
-            <label for="boerse-spieltag">Spieltag / Vorstellung *</label>
-            <input type="text" id="boerse-spieltag" name="spieltag" required placeholder="z. B. Das Glückskind · 09:00 Uhr">
+            <label for="kinder">Anzahl der Kinder / Gruppengröße *</label>
+            <input type="number" id="kinder" name="kinderzahl" min="1" required>
           </div>
 
           <div class="form-group">
-            <label for="boerse-gruppe">Anzahl Kinder / Gruppengröße *</label>
-            <input type="number" id="boerse-gruppe" name="gruppengroesse" min="1" required>
+            <label for="einrichtung">Schule / Kindergarten / Einrichtung *</label>
+            <input type="text" id="einrichtung" name="einrichtung" required>
           </div>
 
           <div class="form-group">
-            <label for="boerse-einrichtung">Schule / Einrichtung *</label>
-            <input type="text" id="boerse-einrichtung" name="schule" required>
+            <label for="ort-name">PLZ &amp; Ort *</label>
+            <input type="text" id="ort-name" name="ort" required>
           </div>
 
           <div class="form-group">
-            <label for="boerse-ansprechpartner">Ansprechpartner *</label>
-            <input type="text" id="boerse-ansprechpartner" name="ansprechpartner" required>
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="two-col-row">
+            <div class="form-group">
+              <label for="telefon">Telefon *</label>
+              <input type="tel" id="telefon" name="telefon" required>
+            </div>
+
+            <div class="form-group">
+              <label>Erreichbar (optional)</label>
+              <div class="days-row">
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mo"> Mo</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Di"> Di</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mi"> Mi</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Do"> Do</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Fr"> Fr</label>
+              </div>
+            </div>
           </div>
 
           <div class="form-group">
-            <label for="boerse-email">E-Mail *</label>
-            <input type="email" id="boerse-email" name="email" required>
+            <label for="anmerkungen">Anmerkungen oder eigener Wunschtermin</label>
+            <textarea id="anmerkungen" name="anmerkungen"></textarea>
           </div>
 
-          <div class="form-group">
-            <label for="boerse-telefon">Telefon</label>
-            <input type="tel" id="boerse-telefon" name="telefon">
-          </div>
-
-          <div class="form-group">
-            <label for="boerse-anmerkungen">Anmerkungen</label>
-            <textarea id="boerse-anmerkungen" name="besondere_anmerkungen"></textarea>
+          <div class="checkbox-group">
+            <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+            <label for="erinnerung">Im nächsten Schuljahr per E-Mail erinnern (jederzeit widerrufbar).</label>
           </div>
 
           <div class="contact-footer-note">
@@ -407,7 +553,7 @@
           </div>
 
           <p class="privacy-note"><a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz &amp; Impressum</a></p>
-          <button type="submit" class="btn-primary">Gruppenplätze anfragen</button>
+          <button type="submit" class="btn-primary">Anfrage senden</button>
         </form>
       </div>
     </section>
@@ -431,16 +577,14 @@
 
   <script>
     (function () {
-      function selectSlot(slotText) {
-        var inp = document.getElementById('boerse-spieltag');
-        var hidden = document.getElementById('spieltag-input');
-        var box = document.getElementById('selected-slot-box');
-        if (inp) inp.value = slotText || '';
-        if (hidden) hidden.value = slotText || '';
-        if (box) {
-          box.textContent = slotText
-            ? 'Gewählter Spieltag: ' + slotText
-            : 'Bitte oben einen Spieltag wählen oder unten im Feld angeben.';
+      function selectTermin(terminText) {
+        var head = document.getElementById('boerse-head');
+        var hidden = document.getElementById('selected-termin');
+        if (head) {
+          head.innerHTML = terminText ? '<h2>' + terminText + '</h2>' : '';
+        }
+        if (hidden) {
+          hidden.value = terminText || 'Allgemeine Anfrage';
         }
       }
 
@@ -474,22 +618,9 @@
           return;
         }
 
-        var slotBtn = e.target.closest('[data-slot]');
-        if (slotBtn) {
-          selectSlot(slotBtn.getAttribute('data-slot'));
-        }
-      });
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.id === 'boerse-spieltag') {
-          var hidden = document.getElementById('spieltag-input');
-          var box = document.getElementById('selected-slot-box');
-          if (hidden) hidden.value = e.target.value;
-          if (box) {
-            box.textContent = e.target.value
-              ? 'Gewählter Spieltag: ' + e.target.value
-              : 'Bitte oben einen Spieltag wählen oder unten im Feld angeben.';
-          }
+        var btn = e.target.closest('[data-termin]');
+        if (btn) {
+          selectTermin(btn.getAttribute('data-termin'));
         }
       });
 
