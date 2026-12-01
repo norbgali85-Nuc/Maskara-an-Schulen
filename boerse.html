@@ -45,7 +45,7 @@
       .card-frame-wrap { padding: 0 1.25rem; }
     }
 
-    /* IDENTISCHER KARTEN-HEADER OBEN AM BILDSCHIRMRAND */
+    /* HEADER ALS OBEN ANGESCHNITTENE KARTE */
     header {
       background: var(--maskara-red);
       border-radius: 0 0 20px 20px;
@@ -132,14 +132,14 @@
     .intro h1 { font-size: clamp(1.6rem, 4.4vw, 2.2rem); }
     .intro p { font-size: 0.96rem; color: rgba(255, 255, 255, 0.94); max-width: 680px; }
 
-    /* ALLE 5 OFFENEN TERMINE EINHEITLICH */
+    /* OFFENE SPIELTAGE ZUM DAZUBUCHEN */
     .spieltage-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.15rem;
     }
-    @media (min-width: 640px) {
-      .spieltage-grid { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 720px) {
+      .spieltage-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .spieltag-card {
@@ -147,18 +147,13 @@
       background: var(--cream);
       color: var(--ink);
       border-radius: var(--radius);
-      padding: 1.35rem 1.2rem;
+      padding: 1.35rem 1.15rem 1.2rem;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.65rem;
-    }
-
-    .spieltag-card.card-zauberfloete {
-      background: linear-gradient(180deg, #FFF5CC 0%, #FFFDF4 52%, var(--cream) 100%);
-      border: 2px solid #E5B93B;
+      gap: 0.75rem;
     }
 
     .card-badge-neu {
@@ -176,8 +171,8 @@
     }
 
     .round-icon {
-      width: 128px;
-      height: 128px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       overflow: hidden;
       border: 4px solid var(--maskara-red);
@@ -186,11 +181,6 @@
       flex-shrink: 0;
       cursor: zoom-in;
       transition: transform 0.2s ease;
-    }
-
-    .card-zauberfloete .round-icon {
-      border-color: #B47B00;
-      box-shadow: 0 0 0 6px rgba(245, 197, 66, 0.28), 0 6px 16px rgba(0, 0, 0, 0.15);
     }
 
     .round-icon:hover { transform: scale(1.03); }
@@ -203,36 +193,74 @@
       display: block;
     }
 
-    .spieltag-date {
-      font-size: 0.86rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
     .spieltag-title {
-      font-size: 1.22rem;
+      font-size: 1.2rem;
       color: var(--maskara-red);
     }
 
-    .trio-note {
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #8A5800;
-      background: rgba(245, 197, 66, 0.34);
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-    }
-
-    .spieltag-info {
+    /* KLAR STRUKTURIERTE ECKDATEN: DATUM, UHRZEIT & FREIE PLÄTZE SOFORT ERKENNBAR */
+    .facts-box {
       width: 100%;
       background: var(--sand);
+      border: 1px solid #E2D7C5;
       border-radius: 12px;
-      padding: 0.75rem 0.9rem;
-      font-size: 0.86rem;
+      padding: 0.7rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .fact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .fact-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .fact-label {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fact-value {
       color: var(--ink);
-      line-height: 1.5;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .seats-pill {
+      width: 100%;
+      background: var(--maskara-red);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 0.55rem 0.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+    }
+
+    .seats-count {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.2;
+    }
+
+    .seats-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .btn-primary {
@@ -303,6 +331,16 @@
       color: var(--maskara-red);
       font-size: clamp(1.35rem, 3.8vw, 1.75rem);
       margin-bottom: 0.85rem;
+    }
+
+    .info-banner {
+      background: var(--sand);
+      border-left: 4px solid var(--maskara-red);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.84rem;
+      color: var(--ink);
     }
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
@@ -399,7 +437,7 @@
     }
     .hidden { display: none !important; }
 
-    /* IDENTISCHER FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
+    /* FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
     footer {
       background: var(--maskara-red-dark);
       border-radius: 20px 20px 0 0;
@@ -482,90 +520,101 @@
 
     <section class="intro">
       <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Für kleine Schulen, Kindergärten und Gruppen: Schließen Sie sich bestehenden Vorstellungen in Ortenburg an oder fragen Sie eine freie Zusatzvorstellung am selben Spieltag an.</p>
+      <p>Für kleinere Schulen, Kindergärten und Gruppen: Buchen Sie sich in bestehende Vorstellungen in Ortenburg mit ein, solange noch Plätze frei sind.</p>
     </section>
 
     <section id="freie-plaetze">
       <div class="spieltage-grid">
-        <!-- Termin 1: 05.07.2027 -->
-        <article class="spieltag-card">
-          <span class="card-badge-neu">Neu</span>
-          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
-            <img src="Info-G.webp" alt="Das Glückskind">
-          </div>
-          <div class="spieltag-date">Mo, 05. Juli 2027</div>
-          <h2 class="spieltag-title">Das Glückskind</h2>
-          <div class="spieltag-info">
-            Vorstellungen um 09:15 &amp; 10:45 Uhr<br>
-            Noch ca. 135 freie Plätze für Gruppen &amp; Klassen
-          </div>
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 05. Juli 2027 – Das Glückskind (09:15 / 10:45 Uhr)">Diesen Termin anfragen</a>
-        </article>
 
-        <!-- Termin 2: 06.07.2027 -->
-        <article class="spieltag-card">
-          <span class="card-badge-neu">Neu</span>
-          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
-            <img src="Info-G.webp" alt="Das Glückskind">
-          </div>
-          <div class="spieltag-date">Di, 06. Juli 2027</div>
-          <h2 class="spieltag-title">Das Glückskind</h2>
-          <div class="spieltag-info">
-            09:00 Uhr: noch ca. 25 Restplätze frei<br>
-            Zusatztermin ab 10:45 Uhr für bis zu 180 Kinder möglich
-          </div>
-          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 06. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)">Diesen Termin anfragen</a>
-        </article>
-
-        <!-- Termin 3: 12.07.2027 -->
+        <!-- Termin 1: 12.07.2027 -->
         <article class="spieltag-card">
           <div class="round-icon" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
             <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
           </div>
-          <div class="spieltag-date">Mo, 12. Juli 2027</div>
           <h2 class="spieltag-title">Die Prinzessin auf dem Baum</h2>
-          <div class="spieltag-info">
-            09:30 Uhr: noch ca. 60 Plätze frei<br>
-            Zusatztermin um 11:00 Uhr für bis zu 180 Kinder möglich
+
+          <div class="facts-box">
+            <div class="fact-row">
+              <span class="fact-label">Datum</span>
+              <span class="fact-value">Mo, 12. Juli 2027</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Uhrzeit</span>
+              <span class="fact-value">09:30 Uhr</span>
+            </div>
           </div>
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 – Die Prinzessin auf dem Baum (09:30 / 11:00 Uhr)">Diesen Termin anfragen</a>
+
+          <div class="seats-pill">
+            <span class="seats-count">ca. 60 freie Plätze</span>
+            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
+          </div>
+
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum (ca. 60 freie Plätze)">Plätze anfragen</a>
         </article>
 
-        <!-- Termin 4: 19.07.2027 -->
-        <article class="spieltag-card card-zauberfloete">
-          <div class="round-icon" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
-            <img src="Info-Za.webp" alt="Die Zauberflöte">
-          </div>
-          <div class="spieltag-date">Mo, 19. Juli 2027</div>
-          <h2 class="spieltag-title">Die Zauberflöte</h2>
-          <span class="trio-note">Trio-Inszenierung · Live-Gesang &amp; Musik</span>
-          <div class="spieltag-info">
-            Vorstellungen um 09:15 &amp; 13:15 Uhr<br>
-            Noch ca. 100 freie Plätze für Gruppen &amp; Klassen
-          </div>
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 19. Juli 2027 – Die Zauberflöte (09:15 / 13:15 Uhr)">Diesen Termin anfragen</a>
-        </article>
-
-        <!-- Termin 5: 22.07.2027 -->
+        <!-- Termin 2: 22.07.2027 -->
         <article class="spieltag-card">
           <span class="card-badge-neu">Neu</span>
           <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
-          <div class="spieltag-date">Do, 22. Juli 2027</div>
           <h2 class="spieltag-title">Das Glückskind</h2>
-          <div class="spieltag-info">
-            09:00 Uhr: noch ca. 25 Restplätze frei<br>
-            Zusatztermin ab 10:45 Uhr für bis zu 180 Kinder möglich
+
+          <div class="facts-box">
+            <div class="fact-row">
+              <span class="fact-label">Datum</span>
+              <span class="fact-value">Do, 22. Juli 2027</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Uhrzeit</span>
+              <span class="fact-value">09:00 Uhr</span>
+            </div>
           </div>
-          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 – Das Glückskind (Restplätze 09:00 / Zusatztermin 10:45 Uhr)">Diesen Termin anfragen</a>
+
+          <div class="seats-pill">
+            <span class="seats-count">ca. 25 freie Plätze</span>
+            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
+          </div>
+
+          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind (ca. 25 freie Plätze)">Plätze anfragen</a>
         </article>
+
+        <!-- Termin 3: 27.07.2027 -->
+        <article class="spieltag-card">
+          <div class="round-icon" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
+            <img src="Info-V.webp" alt="Der goldene Vogel">
+          </div>
+          <h2 class="spieltag-title">Der goldene Vogel</h2>
+
+          <div class="facts-box">
+            <div class="fact-row">
+              <span class="fact-label">Datum</span>
+              <span class="fact-value">Di, 27. Juli 2027</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">Uhrzeit</span>
+              <span class="fact-value">09:15 Uhr</span>
+            </div>
+          </div>
+
+          <div class="seats-pill">
+            <span class="seats-count">ca. 90 freie Plätze</span>
+            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
+          </div>
+
+          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel (ca. 90 freie Plätze)">Plätze anfragen</a>
+        </article>
+
       </div>
     </section>
 
     <section id="anfrage-box">
       <div class="form-shell">
         <div class="form-head" id="boerse-head"></div>
+
+        <div class="info-banner">
+          Preise und Plätze werden individuell abgestimmt · Weiherhaus Theater, Kamm 15C, 94496 Ortenburg · Steuerfrei nach § 4 Nr. 20a UStG
+        </div>
 
         <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="boerse-anfrage">
@@ -611,7 +660,7 @@
           </div>
 
           <div class="form-group">
-            <label for="anmerkungen">Anmerkungen oder eigener Wunschtermin</label>
+            <label for="anmerkungen">Anmerkungen</label>
             <textarea id="anmerkungen" name="anmerkungen"></textarea>
           </div>
 
