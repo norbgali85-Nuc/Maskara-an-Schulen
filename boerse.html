@@ -504,13 +504,13 @@
   <div class="card-frame-wrap">
     <header>
       <div class="header-inner">
-        <a href="index.html" class="brand-center" aria-label="Theater Maskara Start">
+        <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen Start">
           <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
         </a>
         <nav class="main-nav" aria-label="Hauptmenü">
-          <a href="boerse.html" class="nav-link active">Freie Gruppenplätze im Weiherhaus Theater</a>
-          <a href="index.html#stuecke" class="nav-link">Stücke</a>
-          <a href="index.html#anfrage" class="nav-link">Anfrage</a>
+          <a href="index.html" class="nav-link">Theater Maskara an Schulen</a>
+          <a href="#freie-plaetze" class="nav-link active">Freie Plätze</a>
+          <a href="#anfrage-box" class="nav-link">Anfrage Weiherhaus Theater</a>
         </nav>
       </div>
     </header>
@@ -520,7 +520,7 @@
 
     <section class="intro">
       <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Für kleinere Schulen, Kindergärten und Gruppen: Buchen Sie sich in bestehende Vorstellungen in Ortenburg mit ein, solange noch Plätze frei sind.</p>
+      <p>Für kleinere Schulen, Kindergärten und Gruppen: Unverbindlich anfragen, ob ein Dazubuchen in bestehende Vorstellungen in Ortenburg passt – wir stimmen alles persönlich ab.</p>
     </section>
 
     <section id="freie-plaetze">
@@ -549,7 +549,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum (ca. 60 freie Plätze)">Plätze anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum (ca. 60 freie Plätze)">Unverbindlich anfragen</a>
         </article>
 
         <!-- Termin 2: 22.07.2027 -->
@@ -576,7 +576,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind (ca. 25 freie Plätze)">Plätze anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind (ca. 25 freie Plätze)">Unverbindlich anfragen</a>
         </article>
 
         <!-- Termin 3: 27.07.2027 -->
@@ -602,7 +602,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel (ca. 90 freie Plätze)">Plätze anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel (ca. 90 freie Plätze)">Unverbindlich anfragen</a>
         </article>
 
       </div>
@@ -613,12 +613,12 @@
         <div class="form-head" id="boerse-head"></div>
 
         <div class="info-banner">
-          Preise und Plätze werden individuell abgestimmt · Weiherhaus Theater, Kamm 15C, 94496 Ortenburg · Steuerfrei nach § 4 Nr. 20a UStG
+          Unverbindliche Anfrage für freie Gruppenplätze im Weiherhaus Theater (Kamm 15C, 94496 Ortenburg) · Wir melden uns zur Abstimmung bei Ihnen.
         </div>
 
         <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="boerse-anfrage">
-          <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage">
+          <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage Weiherhaus Theater">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
@@ -720,7 +720,7 @@
 
       <h3>Datenschutz</h3>
       <p>
-        Wenn Sie über diese Seite eine Terminanfrage, einen Rückruf oder eine Anfrage zu freien Gruppenplätzen absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
+        Wenn Sie über diese Seite eine Anfrage für freie Gruppenplätze im Weiherhaus Theater absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
       </p>
 
       <button type="button" class="btn-primary legal-close" id="legal-close">Schließen</button>
@@ -736,7 +736,7 @@
           head.innerHTML = terminText ? '<h2>' + terminText + '</h2>' : '';
         }
         if (hidden) {
-          hidden.value = terminText || 'Allgemeine Anfrage';
+          hidden.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
         }
       }
 
