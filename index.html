@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      /* WENIGER WEISS-KONKURRENZ: RUHIGER LEINEN-/SANDGRUND + WARMES ELFENBEIN + MASKARA-ROT */
+      /* RUHIGER LEINEN-/SANDGRUND + WARMES ELFENBEIN + MASKARA-ROT + NACHTBLAU-AKZENT */
       --bg-linen: #E8DEC8;
       --maskara-red: #A82028;
       --maskara-red-dark: #84161D;
@@ -19,7 +19,9 @@
       --muted: #5C544E;
       --white: #FFFFFF;
       --gold-soft: #F3D478;
-      --gold-deep: #9A6B12;
+      --zf-blue: #24405E;
+      --zf-blue-soft: #E5ECF3;
+      --zf-border: #8DA5BE;
       --radius: 16px;
     }
 
@@ -133,7 +135,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.55rem, 4.2vw, 2.2rem);
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
       width: 100%;
       color: var(--maskara-red);
     }
@@ -233,9 +235,10 @@
       .slide-card { flex: 0 0 300px; }
     }
 
+    /* NEUER NACHTBLAU-AKZENT FÜR DIE ZAUBERFLÖTE */
     .slide-card.card-zauberfloete {
-      background: linear-gradient(180deg, #F7E9C4 0%, #FCF9F2 58%, var(--cream) 100%);
-      border: 1.5px solid #D2AE54;
+      background: linear-gradient(180deg, var(--zf-blue-soft) 0%, #F7FAFC 56%, var(--cream) 100%);
+      border: 1.5px solid var(--zf-border);
     }
 
     .card-badge-neu {
@@ -266,8 +269,8 @@
     }
 
     .card-zauberfloete .round-icon {
-      border-color: var(--gold-deep);
-      box-shadow: 0 0 0 5px rgba(201, 151, 44, 0.2), 0 6px 16px rgba(0, 0, 0, 0.12);
+      border-color: var(--zf-blue);
+      box-shadow: 0 0 0 5px rgba(36, 64, 94, 0.14), 0 6px 16px rgba(0, 0, 0, 0.12);
     }
 
     .round-icon:hover { transform: scale(1.03); }
@@ -281,12 +284,13 @@
     }
 
     .slide-title { font-size: 1.15rem; color: var(--maskara-red); }
+    .card-zauberfloete .slide-title { color: var(--zf-blue); }
 
     .trio-note {
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--gold-deep);
-      background: rgba(201, 151, 44, 0.2);
+      color: var(--zf-blue);
+      background: rgba(36, 64, 94, 0.12);
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
     }
@@ -574,7 +578,7 @@
   <main id="top" class="container">
 
     <section class="hero">
-      <h1>Theater Maskara an Schulen und im Weiherhaus Theater</h1>
+      <h1>Theater Maskara an Schulen und im Weiherhaus</h1>
       <p>Wir kommen an Schulen oder begrüßen Gruppen im Weiherhaus Theater – mit Masken, Musik und Geschichten.</p>
     </section>
 
