@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      /* INSPIRIERT VON PLAKAT-WELT: RUHIGER PAPIER-/ELFEBEINGRUND + MASKARA-ROT + GEDÄMPFTES GOLD */
-      --bg-paper: #F6F1E7;
+      /* WENIGER WEISS-KONKURRENZ: RUHIGER LEINEN-/SANDGRUND + WARMES ELFENBEIN + MASKARA-ROT */
+      --bg-linen: #E8DEC8;
       --maskara-red: #A82028;
       --maskara-red-dark: #84161D;
-      --cream: #FFFDF9;
-      --sand: #EFE8DA;
+      --cream: #FCF9F2;
+      --sand: #EFE6D3;
       --ink: #221E1C;
       --muted: #5C544E;
       --white: #FFFFFF;
@@ -28,7 +28,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-paper);
+      background-color: var(--bg-linen);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -52,7 +52,7 @@
       background: var(--maskara-red);
       border-radius: 0 0 20px 20px;
       padding: 1.15rem 1.25rem 1.2rem;
-      box-shadow: 0 8px 22px rgba(34, 30, 28, 0.12);
+      box-shadow: 0 8px 22px rgba(34, 30, 28, 0.14);
       text-align: center;
     }
 
@@ -133,7 +133,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 4.4vw, 2.25rem);
+      font-size: clamp(1.55rem, 4.2vw, 2.2rem);
       width: 100%;
       color: var(--maskara-red);
     }
@@ -186,20 +186,19 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1.5px solid #CBBFA8;
-      background: var(--cream);
-      color: var(--maskara-red);
+      border: none;
+      background: var(--maskara-red);
+      color: var(--white);
       font-size: 1.1rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(34, 30, 28, 0.14);
     }
     .slide-btn:hover {
-      background: var(--maskara-red);
-      border-color: var(--maskara-red);
-      color: var(--white);
+      background: var(--maskara-red-dark);
     }
 
     .slide-track {
@@ -210,7 +209,7 @@
       scroll-behavior: smooth;
       padding-bottom: 0.75rem;
       scrollbar-width: thin;
-      scrollbar-color: rgba(168, 32, 40, 0.35) transparent;
+      scrollbar-color: rgba(168, 32, 40, 0.4) transparent;
     }
 
     .slide-card {
@@ -219,10 +218,10 @@
       scroll-snap-align: start;
       background: var(--cream);
       color: var(--ink);
-      border: 1px solid #E5DEC9;
+      border: 1px solid #D8CCB4;
       border-radius: var(--radius);
       padding: 1.35rem 1.1rem 1.1rem;
-      box-shadow: 0 8px 20px rgba(34, 30, 28, 0.08);
+      box-shadow: 0 8px 20px rgba(34, 30, 28, 0.09);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -235,8 +234,8 @@
     }
 
     .slide-card.card-zauberfloete {
-      background: linear-gradient(180deg, #FBF2D5 0%, #FFFDF8 55%, var(--cream) 100%);
-      border: 1.5px solid #D9B45A;
+      background: linear-gradient(180deg, #F7E9C4 0%, #FCF9F2 58%, var(--cream) 100%);
+      border: 1.5px solid #D2AE54;
     }
 
     .card-badge-neu {
@@ -287,7 +286,7 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: var(--gold-deep);
-      background: rgba(201, 151, 44, 0.18);
+      background: rgba(201, 151, 44, 0.2);
       padding: 0.22rem 0.65rem;
       border-radius: 999px;
     }
@@ -348,9 +347,9 @@
       width: 100%;
       background: var(--cream);
       color: var(--ink);
-      border: 1px solid #E5DEC9;
+      border: 1px solid #D8CCB4;
       border-radius: 18px;
-      box-shadow: 0 8px 22px rgba(34, 30, 28, 0.08);
+      box-shadow: 0 8px 22px rgba(34, 30, 28, 0.09);
       overflow: hidden;
       border-top: 5px solid var(--maskara-red);
     }
@@ -369,7 +368,7 @@
       display: flex;
       margin: 1.1rem 1rem 0;
       background: var(--sand);
-      border: 1px solid #DDD3C5;
+      border: 1px solid #D3C6AE;
       border-radius: 10px;
       padding: 4px;
       gap: 6px;
@@ -380,8 +379,8 @@
       flex: 1;
       padding: 0.62rem 0.5rem;
       min-height: 42px;
-      border: 1px solid transparent;
-      background: var(--white);
+      border: 1px solid #D3C6AE;
+      background: var(--cream);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.88rem;
@@ -389,7 +388,7 @@
       cursor: pointer;
       border-radius: 8px;
     }
-    .tab-btn.active { background: var(--maskara-red); color: var(--white); }
+    .tab-btn.active { background: var(--maskara-red); color: var(--white); border-color: var(--maskara-red); }
 
     .calc-shell form { padding: 1.15rem 1rem 1.45rem; }
     @media (min-width: 640px) { .calc-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
@@ -420,7 +419,7 @@
       min-height: 44px;
       padding: 0.68rem 0.8rem;
       background: var(--white);
-      border: 1.5px solid #CBBFA8;
+      border: 1.5px solid #C6B9A0;
       border-radius: 10px;
       color: var(--ink);
       font-size: 16px;
@@ -441,7 +440,7 @@
       min-height: 44px;
       padding: 0.4rem 0.65rem;
       background: var(--white);
-      border: 1.5px solid #CBBFA8;
+      border: 1.5px solid #C6B9A0;
       border-radius: 10px;
     }
 
@@ -502,7 +501,7 @@
       font-size: 0.86rem;
       line-height: 1.7;
       color: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 -8px 22px rgba(34, 30, 28, 0.12);
+      box-shadow: 0 -8px 22px rgba(34, 30, 28, 0.14);
       margin-top: 1.5rem;
     }
     @media (max-width: 640px) {
@@ -575,8 +574,8 @@
   <main id="top" class="container">
 
     <section class="hero">
-      <h1>Maskentheater für Schulen &amp; Weiherhaus</h1>
-      <p>Wir kommen zu Ihnen an die Schule oder Sie besuchen uns im Weiherhaus Theater – ca. 60 Min. Spieldauer, Aufbau in 60 Min., alles inklusive.</p>
+      <h1>Theater Maskara an Schulen und im Weiherhaus Theater</h1>
+      <p>Wir kommen an Schulen oder begrüßen Gruppen im Weiherhaus Theater – mit Masken, Musik und Geschichten.</p>
     </section>
 
     <section id="stuecke">
@@ -595,7 +594,7 @@
           </div>
           <h3 class="slide-title">Die Zauberflöte</h3>
           <span class="trio-note">Trio-Inszenierung</span>
-          <div class="slide-meta">ca. 60 Min. · 6 × 8 m, Höhe 4,5 m</div>
+          <div class="slide-meta">6 × 8 m, Höhe 4,5 m</div>
           <p class="slide-desc">Mozarts Werk mit Masken, Musik und Gesang – drei frühere Knabenchor-Sänger lassen die Geschichte lebendig werden.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Stück übernehmen</a>
         </article>
@@ -606,7 +605,7 @@
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
           <h3 class="slide-title">Das Glückskind</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m</div>
           <p class="slide-desc">Nach „Der Teufel mit den 3 goldenen Haaren“: Ein Glückskind geht trotz aller Hindernisse seinen Weg und findet Hilfe.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Glückskind">Stück übernehmen</a>
         </article>
@@ -616,7 +615,7 @@
             <img src="Info-HZ.webp" alt="Zottelhaube">
           </div>
           <h3 class="slide-title">Zottelhaube</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m</div>
           <p class="slide-desc">Norwegisches Volksmärchen: Zottelhaube segelt ins Land der Trollweiber, um ihre Schwester Goldhaar zu retten.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Zottelhaube">Stück übernehmen</a>
         </article>
@@ -626,7 +625,7 @@
             <img src="Info-V.webp" alt="Der goldene Vogel">
           </div>
           <h3 class="slide-title">Der goldene Vogel</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m</div>
           <p class="slide-desc">Grimms Märchen: Der jüngste Sohn sucht den goldenen Vogel – und bekommt klugen Rat von einem Fuchs.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Der goldene Vogel">Stück übernehmen</a>
         </article>
@@ -636,7 +635,7 @@
             <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
           </div>
           <h3 class="slide-title">Die Prinzessin auf dem Baum</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 4 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 4 m</div>
           <p class="slide-desc">Ein Schweinehirt steigt auf einen himmelhohen Baum und befreit mit Hilfe wilder Tiere eine verwünschte Prinzessin.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Stück übernehmen</a>
         </article>
@@ -646,7 +645,7 @@
             <img src="Info-Es.webp" alt="Das Eselein">
           </div>
           <h3 class="slide-title">Das Eselein</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m</div>
           <p class="slide-desc">Ein lautespielender Königssohn zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Eselein">Stück übernehmen</a>
         </article>
@@ -656,7 +655,7 @@
             <img src="Info-K.webp" alt="Die Kristallkugel">
           </div>
           <h3 class="slide-title">Die Kristallkugel</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
           <p class="slide-desc">Im Schloss von der goldenen Sonne stellt sich der jüngste Sohn den Aufgaben und erlöst alle mit der Kristallkugel.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Die Kristallkugel">Stück übernehmen</a>
         </article>
@@ -666,7 +665,7 @@
             <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
           </div>
           <h3 class="slide-title">Das Wasser des Lebens</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 7 × 5 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
           <p class="slide-desc">Für den kranken Vater sucht der jüngste Sohn das Wasser des Lebens – ein Zwerg hilft ihm auf dem Weg.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Stück übernehmen</a>
         </article>
@@ -676,7 +675,7 @@
             <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin">
           </div>
           <h3 class="slide-title">Der faule Lars &amp; die Prinzessin</h3>
-          <div class="slide-meta">ca. 60 Min. · ca. 7 × 4 m</div>
+          <div class="slide-meta">ca. 7 × 4 m</div>
           <p class="slide-desc">Musikalisches Märchen: Mit Hilfe eines Frosches und eigener Wunschkraft wächst Lars über sich hinaus.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück übernehmen</a>
         </article>
