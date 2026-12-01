@@ -9,16 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      /* DEZENTER WEIHERHAUS-FARBSTIL: WARMES SAND-/NATUR-GRÜN MIT MASKARA-AKZENT */
-      --wh-bg: #E7DFD1;
-      --wh-pine: #284239;
-      --wh-pine-dark: #1B2E27;
+      /* PLAKAT-INSPIRIERTE FARBWELT: SONNENGOLD + MÄRCHEN-TÜRKIS + MASKARA-ROT */
+      --bg-sun: #D99B16;
+      --teal: #155E63;
+      --teal-dark: #0E4246;
       --maskara-red: #961A22;
       --maskara-red-dark: #751218;
       --cream: #FFFDF9;
-      --sand: #F3EEE4;
-      --ink: #22201E;
-      --muted: #5C564E;
+      --paper: #FBF6EA;
+      --ink: #221E1C;
+      --muted: #59514B;
       --white: #FFFFFF;
       --gold: #FDE68A;
       --radius: 16px;
@@ -29,7 +29,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--wh-bg);
+      background-color: var(--bg-sun);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -50,20 +50,20 @@
 
     /* HEADER ALS OBEN ANGESCHNITTENE KARTE */
     header {
-      background: var(--wh-pine);
+      background: var(--teal);
       color: var(--white);
       border-radius: 0 0 20px 20px;
-      padding: 1.15rem 1.25rem 1.15rem;
-      box-shadow: 0 10px 24px rgba(27, 46, 39, 0.18);
+      padding: 1.1rem 1.25rem 1.2rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
       text-align: center;
-      border-bottom: 2px solid rgba(0, 0, 0, 0.14);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.16);
     }
 
     .header-inner {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
 
     .brand-center {
@@ -74,19 +74,19 @@
     }
 
     .logo-img {
-      height: 124px;
+      height: 122px;
       width: auto;
       max-width: 260px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
+      filter: hue-rotate(155deg) saturate(1.15) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
     }
 
     .main-nav {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.34rem;
+      gap: 0.35rem;
     }
 
     .nav-link {
@@ -94,7 +94,7 @@
       text-decoration: none;
       font-size: 0.96rem;
       font-weight: 600;
-      padding: 0.18rem 0.35rem;
+      padding: 0.16rem 0.35rem;
       border-bottom: 1.5px solid transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
@@ -112,10 +112,10 @@
     @media (max-width: 640px) {
       header {
         border-radius: 0 0 16px 16px;
-        padding: 0.95rem 0.85rem 0.95rem;
+        padding: 0.95rem 0.85rem 1rem;
       }
-      .header-inner { gap: 0.65rem; }
-      .logo-img { height: 98px; }
+      .header-inner { gap: 0.6rem; }
+      .logo-img { height: 96px; }
       .main-nav { gap: 0.28rem; }
       .nav-link { font-size: 0.9rem; }
     }
@@ -129,17 +129,19 @@
       padding: 1.45rem 0 0.65rem;
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .intro h1 {
       font-size: clamp(1.6rem, 4.4vw, 2.15rem);
-      color: var(--wh-pine-dark);
+      color: var(--white);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
     }
     .intro p {
       font-size: 0.96rem;
-      color: var(--ink);
+      color: var(--white);
       max-width: 680px;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.16);
     }
 
     /* OFFENE SPIELTAGE ZUM DAZUBUCHEN */
@@ -158,8 +160,7 @@
       color: var(--ink);
       border-radius: var(--radius);
       padding: 1.35rem 1.15rem 1.2rem;
-      box-shadow: 0 10px 24px rgba(27, 46, 39, 0.12);
-      border: 1px solid rgba(40, 66, 57, 0.14);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -171,7 +172,7 @@
       position: absolute;
       top: 0.85rem;
       right: 0.85rem;
-      background: var(--wh-pine);
+      background: var(--maskara-red);
       color: var(--gold);
       font-size: 0.68rem;
       font-weight: 700;
@@ -186,9 +187,9 @@
       height: 124px;
       border-radius: 50%;
       overflow: hidden;
-      border: 4px solid var(--wh-pine);
-      background: var(--sand);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+      border: 4px solid var(--teal);
+      background: var(--paper);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
       cursor: zoom-in;
       transition: transform 0.2s ease;
@@ -207,7 +208,7 @@
     /* IMMER 2 ZEILEN FÜR DEN TITEL FREIHALTEN */
     .spieltag-title {
       font-size: 1.18rem;
-      color: var(--wh-pine-dark);
+      color: var(--maskara-red);
       min-height: 2.84em;
       display: flex;
       align-items: center;
@@ -216,8 +217,8 @@
 
     .facts-box {
       width: 100%;
-      background: var(--sand);
-      border: 1px solid #DDD4C5;
+      background: var(--paper);
+      border: 1px solid #E7DEC8;
       border-radius: 12px;
       padding: 0.7rem 0.85rem;
       display: flex;
@@ -256,7 +257,7 @@
 
     .seats-pill {
       width: 100%;
-      background: var(--wh-pine);
+      background: var(--teal);
       color: var(--white);
       border-radius: 10px;
       padding: 0.55rem 0.75rem;
@@ -290,7 +291,7 @@
       text-decoration: none;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       padding: 0.65rem 1.15rem;
       border-radius: 10px;
       border: none;
@@ -329,37 +330,55 @@
       border-radius: 999px;
     }
 
-    /* ANFRAGE-BOX */
+    /* ANFRAGE-BOX IDENTISCH IN DER STRUKTUR ZUR INDEX-SEITE */
     .form-shell {
       width: 100%;
       background: var(--cream);
       color: var(--ink);
       border-radius: 18px;
-      padding: 1.35rem 1rem 1.5rem;
-      box-shadow: 0 12px 28px rgba(27, 46, 39, 0.14);
-      border-top: 5px solid var(--wh-pine);
-      border-left: 1px solid rgba(40, 66, 57, 0.12);
-      border-right: 1px solid rgba(40, 66, 57, 0.12);
-      border-bottom: 1px solid rgba(40, 66, 57, 0.12);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      border-top: 5px solid var(--teal);
     }
-    @media (min-width: 640px) { .form-shell { padding: 1.5rem 1.6rem 1.7rem; } }
 
+    .form-head {
+      padding: 1.25rem 1rem 0.1rem;
+    }
+    @media (min-width: 640px) { .form-head { padding: 1.35rem 1.6rem 0.15rem; } }
     .form-head:empty { display: none; }
     .form-head h2 {
-      color: var(--wh-pine-dark);
+      color: var(--maskara-red);
       font-size: clamp(1.35rem, 3.8vw, 1.75rem);
-      margin-bottom: 0.85rem;
     }
 
-    .info-banner {
-      background: var(--sand);
-      border-left: 4px solid var(--wh-pine);
+    .tabs {
+      display: flex;
+      margin: 1.1rem 1rem 0;
+      background: var(--paper);
+      border: 1px solid #E3D8C2;
       border-radius: 10px;
-      padding: 0.8rem 1rem;
-      margin-bottom: 1rem;
-      font-size: 0.84rem;
-      color: var(--ink);
+      padding: 4px;
+      gap: 6px;
     }
+    @media (min-width: 640px) { .tabs { margin: 1.2rem 1.6rem 0; } }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.62rem 0.5rem;
+      min-height: 42px;
+      border: 1px solid transparent;
+      background: var(--white);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+    .tab-btn.active { background: var(--teal); color: var(--white); }
+
+    .form-shell form { padding: 1.15rem 1rem 1.45rem; }
+    @media (min-width: 640px) { .form-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
 
@@ -379,7 +398,7 @@
     .form-shell input[type="number"],
     .form-shell input[type="email"],
     .form-shell input[type="tel"],
-    .form-shell select,
+    .form-shell input[type="time"],
     .form-shell textarea {
       width: 100%;
       min-height: 44px;
@@ -396,7 +415,7 @@
     .form-shell input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     .form-shell input[type=number] { -moz-appearance: textfield; }
     .form-shell textarea { resize: vertical; min-height: 68px; }
-    .form-shell input:focus, .form-shell select:focus, .form-shell textarea:focus { outline: none; border-color: var(--wh-pine); }
+    .form-shell input:focus, .form-shell textarea:focus { outline: none; border-color: var(--teal); }
 
     .days-row {
       display: flex;
@@ -425,7 +444,7 @@
       width: 16px;
       height: 16px;
       min-height: 16px;
-      accent-color: var(--wh-pine);
+      accent-color: var(--teal);
       cursor: pointer;
     }
 
@@ -434,34 +453,34 @@
       align-items: flex-start;
       gap: 0.6rem;
       margin: 0.85rem 0 0.95rem;
-      background: var(--sand);
+      background: var(--paper);
       padding: 0.68rem 0.75rem;
       border-radius: 10px;
     }
-    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--wh-pine); flex-shrink: 0; }
+    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--teal); flex-shrink: 0; }
     .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
 
     .contact-footer-note {
       font-size: 0.8rem;
       color: var(--ink);
-      background: var(--sand);
+      background: var(--paper);
       padding: 0.65rem 0.8rem;
       border-radius: 10px;
       margin-bottom: 0.9rem;
     }
-    .contact-footer-note a { color: var(--wh-pine-dark); font-weight: 700; }
+    .contact-footer-note a { color: var(--teal-dark); font-weight: 700; }
     .hidden { display: none !important; }
 
-    /* FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
+    /* EINHEITLICHER FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
     footer {
-      background: var(--wh-pine-dark);
+      background: var(--teal-dark);
       border-radius: 20px 20px 0 0;
       padding: 1.35rem 1.25rem 1.45rem;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       line-height: 1.7;
-      color: rgba(255, 255, 255, 0.92);
-      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.16);
+      color: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
       margin-top: 1.5rem;
     }
     @media (max-width: 640px) {
@@ -503,9 +522,9 @@
       border-radius: 18px;
       padding: 1.5rem;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
-      border-top: 5px solid var(--wh-pine);
+      border-top: 5px solid var(--teal);
     }
-    .legal-card h2 { color: var(--wh-pine-dark); font-size: 1.35rem; margin-bottom: 0.65rem; }
+    .legal-card h2 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.65rem; }
     .legal-card h3 { color: var(--ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
     .legal-card p { font-size: 0.88rem; line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
     .legal-close {
@@ -519,11 +538,11 @@
   <div class="card-frame-wrap">
     <header>
       <div class="header-inner">
-        <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen Start">
+        <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
           <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
         </a>
         <nav class="main-nav" aria-label="Hauptmenü">
-          <a href="index.html" class="nav-link nav-back">← Zurück</a>
+          <a href="index.html" class="nav-link nav-back">← Theater Maskara an Schulen</a>
           <a href="#freie-plaetze" class="nav-link">Freie Plätze</a>
           <a href="#anfrage-box" class="nav-link">Anfrage Weiherhaus Theater</a>
         </nav>
@@ -535,7 +554,7 @@
 
     <section class="intro">
       <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Für kleinere Schulen, Kindergärten und Gruppen: Unverbindlich anfragen, ob ein Dazubuchen in bestehende Vorstellungen in Ortenburg passt – wir stimmen alles persönlich ab.</p>
+      <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich anfragen und abstimmen.</p>
     </section>
 
     <section id="freie-plaetze">
@@ -564,7 +583,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum (ca. 60 freie Plätze)">Unverbindlich anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum">Plätze anfragen</a>
         </article>
 
         <!-- Termin 2: 22.07.2027 -->
@@ -591,7 +610,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind (ca. 25 freie Plätze)">Unverbindlich anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind">Plätze anfragen</a>
         </article>
 
         <!-- Termin 3: 27.07.2027 -->
@@ -617,7 +636,7 @@
             <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
           </div>
 
-          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel (ca. 90 freie Plätze)">Unverbindlich anfragen</a>
+          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel">Plätze anfragen</a>
         </article>
 
       </div>
@@ -627,22 +646,23 @@
       <div class="form-shell">
         <div class="form-head" id="boerse-head"></div>
 
-        <div class="info-banner">
-          Unverbindliche Anfrage für freie Gruppenplätze im Weiherhaus Theater (Kamm 15C, 94496 Ortenburg) · Wir melden uns zur Abstimmung bei Ihnen.
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab="plaetze">Plätze anfragen</button>
+          <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
-        <form id="form-boerse" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
+        <form id="form-plaetze" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="boerse-anfrage">
           <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage Weiherhaus Theater">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
-            <label for="kinder">Anzahl der Kinder / Gruppengröße *</label>
+            <label for="kinder">Anzahl der Kinder *</label>
             <input type="number" id="kinder" name="kinderzahl" min="1" required>
           </div>
 
           <div class="form-group">
-            <label for="einrichtung">Schule / Kindergarten / Einrichtung *</label>
+            <label for="einrichtung">Schule / Einrichtung *</label>
             <input type="text" id="einrichtung" name="einrichtung" required>
           </div>
 
@@ -688,7 +708,57 @@
             Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <button type="submit" class="btn-primary">Anfrage senden</button>
+          <button type="submit" class="btn-primary">Unverbindliche Anfrage senden</button>
+        </form>
+
+        <form id="form-rueckruf" name="boerse-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="boerse-rueckruf">
+          <input type="hidden" id="selected-termin-rr" name="gewaehlter_termin" value="Allgemeine Anfrage Weiherhaus Theater">
+          <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
+
+          <div class="form-group">
+            <label for="rr-name">Name *</label>
+            <input type="text" id="rr-name" name="name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="rr-schule">Schule / Einrichtung *</label>
+            <input type="text" id="rr-schule" name="schule" required>
+          </div>
+
+          <div class="two-col-row">
+            <div class="form-group">
+              <label for="rr-telefon">Telefon *</label>
+              <input type="tel" id="rr-telefon" name="telefon" required>
+            </div>
+
+            <div class="form-group">
+              <label>Erreichbar (optional)</label>
+              <div class="days-row">
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mo"> Mo</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Di"> Di</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mi"> Mi</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Do"> Do</label>
+                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Fr"> Fr</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
+            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+          </div>
+
+          <div class="form-group">
+            <label for="rr-anmerkungen">Anmerkungen</label>
+            <textarea id="rr-anmerkungen" name="besondere_anmerkungen"></textarea>
+          </div>
+
+          <div class="contact-footer-note">
+            Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+          </div>
+
+          <button type="submit" class="btn-primary">Rückruf anfordern</button>
         </form>
       </div>
     </section>
@@ -698,7 +768,6 @@
   <div class="card-frame-wrap">
     <footer>
       <p>
-        <strong>Theater Maskara GbR</strong> · Hintermarkt 9 · 94496 Ortenburg<br>
         <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
         <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
         <button type="button" class="footer-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
@@ -731,7 +800,7 @@
 
       <h3>Datenschutz</h3>
       <p>
-        Wenn Sie über diese Seite eine Anfrage für freie Gruppenplätze im Weiherhaus Theater absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
+        Wenn Sie über diese Seite eine Anfrage für freie Gruppenplätze im Weiherhaus Theater oder einen Rückruf absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
       </p>
 
       <button type="button" class="btn-primary legal-close" id="legal-close">Schließen</button>
@@ -743,12 +812,23 @@
       function selectTermin(terminText) {
         var head = document.getElementById('boerse-head');
         var hidden = document.getElementById('selected-termin');
+        var hiddenRr = document.getElementById('selected-termin-rr');
         if (head) {
           head.innerHTML = terminText ? '<h2>' + terminText + '</h2>' : '';
         }
-        if (hidden) {
-          hidden.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
-        }
+        if (hidden) hidden.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
+        if (hiddenRr) hiddenRr.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
+      }
+
+      function switchTab(tabName) {
+        var fp = document.getElementById('form-plaetze');
+        var fr = document.getElementById('form-rueckruf');
+        var isPlaetze = tabName === 'plaetze';
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+        });
+        if (fp) fp.classList.toggle('hidden', !isPlaetze);
+        if (fr) fr.classList.toggle('hidden', isPlaetze);
       }
 
       function openLightbox(src, title) {
@@ -802,8 +882,15 @@
           return;
         }
 
+        var tab = e.target.closest('.tab-btn');
+        if (tab) {
+          switchTab(tab.getAttribute('data-tab'));
+          return;
+        }
+
         var btn = e.target.closest('[data-termin]');
         if (btn) {
+          switchTab('plaetze');
           selectTermin(btn.getAttribute('data-termin'));
         }
       });
@@ -814,6 +901,18 @@
           closeLegal();
         }
       });
+
+      document.addEventListener('blur', function (e) {
+        if (e.target && e.target.id === 'rr-zeit' && e.target.value) {
+          var parts = e.target.value.split(':');
+          var h = parseInt(parts[0], 10);
+          var m = parseInt(parts[1], 10);
+          if (!isNaN(h) && !isNaN(m)) {
+            var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
+            e.target.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
+          }
+        }
+      }, true);
     })();
   </script>
 
