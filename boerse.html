@@ -48,11 +48,22 @@
     }
 
     header {
+      position: relative;
       background: var(--teal-dark);
       border-radius: 0 0 20px 20px;
       padding: 1.15rem 1.25rem 1.15rem;
       box-shadow: 0 8px 22px rgba(14, 67, 71, 0.18);
       text-align: center;
+    }
+
+    .header-wh-logo {
+      position: absolute;
+      top: 1rem;
+      right: 1.15rem;
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      display: block;
     }
 
     .header-top {
@@ -89,41 +100,10 @@
       width: 100%;
       background: var(--teal-dark);
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 0.55rem 1.25rem;
-      padding: 0.3rem 0.5rem;
-    }
-
-    .nav-links-col {
-      display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.28rem;
-    }
-
-    .nav-wh-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .nav-wh-logo {
-      height: 68px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      border-radius: 50% / 44%;
-      border: 2px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .nav-wh-badge:hover .nav-wh-logo {
-      transform: scale(1.04);
-      border-color: var(--gold-soft);
+      gap: 0.35rem;
+      padding: 0.2rem 0;
     }
 
     .main-nav.is-docked {
@@ -135,13 +115,9 @@
       max-width: calc(980px - 2rem);
       z-index: 100;
       background: var(--teal-dark);
-      padding: 0.65rem 1.25rem;
+      padding: 0.75rem 1.25rem;
       border-radius: 0 0 20px 20px;
       box-shadow: 0 8px 22px rgba(14, 67, 71, 0.22);
-    }
-
-    .main-nav.is-docked .nav-wh-logo {
-      height: 54px;
     }
 
     @media (min-width: 640px) {
@@ -174,16 +150,18 @@
         border-radius: 0 0 16px 16px;
         padding: 0.95rem 0.85rem 1rem;
       }
+      .header-wh-logo {
+        top: 0.75rem;
+        right: 0.75rem;
+        height: 46px;
+      }
       .brand-center { height: 124px; }
       .logo-img { height: 124px; max-width: 280px; transform: scale(1.22); }
-      .main-nav { gap: 0.45rem 0.8rem; padding: 0.25rem 0.25rem; }
-      .nav-links-col { gap: 0.22rem; }
-      .nav-wh-logo,
-      .main-nav.is-docked .nav-wh-logo { height: 54px; }
+      .main-nav { gap: 0.28rem; }
       .main-nav.is-docked {
         width: calc(100% - 2rem);
         max-width: calc(100% - 2rem);
-        padding: 0.6rem 0.8rem;
+        padding: 0.65rem 0.85rem;
         border-radius: 0 0 16px 16px;
       }
       .nav-link { font-size: 0.88rem; }
@@ -563,6 +541,7 @@
 
   <div class="card-frame-wrap">
     <header>
+      <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="header-wh-logo" onerror="this.style.display='none'">
       <div class="header-top">
         <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
           <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
@@ -570,14 +549,9 @@
       </div>
       <div class="nav-slot" id="nav-slot">
         <nav class="main-nav" id="main-nav" aria-label="Hauptmenü">
-          <div class="nav-links-col">
-            <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
-            <a href="#plaetze" class="nav-link">Freie Plätze</a>
-            <a href="#anfrage-wh" class="nav-link">Anfrage Weiherhaus Theater</a>
-          </div>
-          <a href="#top" class="nav-wh-badge" aria-label="Weiherhaus Theater">
-            <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="nav-wh-logo" onerror="this.style.display='none'">
-          </a>
+          <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
+          <a href="#plaetze" class="nav-link">Freie Plätze</a>
+          <a href="#anfrage-wh" class="nav-link">Anfrage Weiherhaus Theater</a>
         </nav>
       </div>
     </header>
