@@ -12,8 +12,8 @@
       --bg-chalk: #F6F2EA;
       --orange-main: #D46A1E;
       --orange-deep: #A94D0E;
-      --btn-slate: #2B3338;
-      --btn-slate-hover: #1C2226;
+      --btn-main: #B22826;
+      --btn-hover: #8F1E1C;
       --maskara-red: #B22826;
       --cream: #FFFFFF;
       --sand: #EFECE4;
@@ -184,7 +184,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--btn-slate);
+      background: var(--btn-main);
       color: var(--white);
       text-decoration: none;
       font-family: inherit;
@@ -196,7 +196,7 @@
       border: none;
       cursor: pointer;
     }
-    .btn-primary:hover { background: var(--btn-slate-hover); }
+    .btn-primary:hover { background: var(--btn-hover); }
 
     /* STÜCKE-SLIDER */
     .slider-header {
@@ -224,7 +224,7 @@
       height: 40px;
       border-radius: 50%;
       border: none;
-      background: var(--btn-slate);
+      background: var(--btn-main);
       color: var(--white);
       font-size: 1.1rem;
       font-weight: 700;
@@ -232,10 +232,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 4px 12px rgba(178, 40, 38, 0.22);
     }
     .slide-btn:hover {
-      background: var(--btn-slate-hover);
+      background: var(--btn-hover);
     }
 
     .slide-track {
@@ -354,7 +354,7 @@
       width: 100%;
       min-height: 40px;
       margin-top: auto;
-      background: var(--btn-slate);
+      background: var(--btn-main);
       color: var(--white);
       text-decoration: none;
       font-size: 0.86rem;
@@ -365,7 +365,7 @@
       justify-content: center;
       padding: 0.5rem 0.85rem;
     }
-    .btn-pick:hover { background: var(--btn-slate-hover); }
+    .btn-pick:hover { background: var(--btn-hover); }
 
     .lightbox {
       position: fixed;
@@ -806,7 +806,7 @@
             </div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Erst ein Stück auswählen und Kinderzahl eingeben</span>
-              All-in inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
+              Festpreis inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
             </div>
           </div>
 
@@ -979,7 +979,6 @@
         pauschaleZwei: { solo: 1810, zf: 3110 }
       };
 
-      /* MENÜBEREICH BEIM WEGSCROLLEN DES LOGOS OBEN EINHAKEN LASSEN */
       var navSlot = document.getElementById('nav-slot');
       var navEl = document.getElementById('main-nav');
       var dockTop = 0;
