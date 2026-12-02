@@ -67,13 +67,13 @@
       justify-content: center;
       align-items: center;
       text-decoration: none;
-      height: 152px;
+      width: 240px;
+      height: 140px;
     }
 
     .logo-img {
-      height: 152px;
-      width: auto;
-      max-width: 320px;
+      width: 240px;
+      height: 140px;
       object-fit: contain;
       display: block;
     }
@@ -109,8 +109,8 @@
         padding: 1rem 0.85rem 1.05rem;
       }
       .header-inner { gap: 0.65rem; }
-      .brand-center { height: 118px; }
-      .logo-img { height: 118px; max-width: 260px; }
+      .brand-center { width: 190px; height: 110px; }
+      .logo-img { width: 190px; height: 110px; }
       .main-nav { gap: 0.28rem; }
       .nav-link { font-size: 0.9rem; }
     }
@@ -122,6 +122,15 @@
 
     .hero {
       padding: 1.5rem 0 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 420px;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
@@ -135,6 +144,15 @@
     .hero p {
       font-size: 0.98rem;
       color: var(--ink);
+    }
+
+    .wh-logo-badge {
+      width: 170px;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(14, 67, 71, 0.14);
     }
 
     .boerse-grid {
@@ -423,7 +441,7 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
-          <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+          <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
         </a>
         <nav class="main-nav" aria-label="Hauptmenü">
           <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
@@ -436,8 +454,11 @@
 
   <main class="container">
     <section class="hero">
-      <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich anfragen und abstimmen.</p>
+      <div class="hero-text">
+        <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
+        <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich anfragen und abstimmen.</p>
+      </div>
+      <img src="wh-logo.jpg" alt="Theater Maskara – Weiherhaus Theater Logo" class="wh-logo-badge" onerror="this.style.display='none'">
     </section>
 
     <section id="plaetze">
