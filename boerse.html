@@ -6,21 +6,20 @@
   <title>Freie Gruppenplätze im Weiherhaus Theater | Theater Maskara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      /* INSPIRIERT VON DIE PRINZESSIN AUF DEM BAUM & DAS WASSER DES LEBENS: WASSER-/HIMMELBLAU + PETROL */
-      --bg-water: #E5F0F3;
-      --teal: #1C6373;
-      --teal-dark: #144A56;
+      --bg-ice: #E9EFF2;
+      --teal-dark: #155E63;
+      --teal-deep: #0E4347;
       --maskara-red: #A82028;
       --maskara-red-dark: #84161D;
-      --cream: #FFFDF9;
-      --paper: #F2F7F8;
-      --ink: #221E1C;
-      --muted: #556166;
+      --cream: #FFFFFF;
+      --sand: #EEF3F5;
+      --ink: #1F2629;
+      --muted: #58646A;
       --white: #FFFFFF;
-      --gold-soft: #F3D478;
+      --gold-soft: #F5D87E;
       --radius: 16px;
     }
 
@@ -29,7 +28,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-water);
+      background-color: var(--bg-ice);
       color: var(--ink);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -48,13 +47,11 @@
       .card-frame-wrap { padding: 0 1.25rem; }
     }
 
-    /* HEADER ALS OBEN ANGESCHNITTENE KARTE */
     header {
-      background: var(--teal);
-      color: var(--white);
+      background: var(--teal-dark);
       border-radius: 0 0 20px 20px;
-      padding: 1.15rem 1.25rem 1.2rem;
-      box-shadow: 0 8px 22px rgba(20, 74, 86, 0.14);
+      padding: 1.25rem 1.25rem 1.3rem;
+      box-shadow: 0 8px 22px rgba(14, 67, 71, 0.18);
       text-align: center;
     }
 
@@ -62,7 +59,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.8rem;
     }
 
     .brand-center {
@@ -73,12 +70,11 @@
     }
 
     .logo-img {
-      height: 120px;
+      height: 152px;
       width: auto;
-      max-width: 260px;
+      max-width: 320px;
       object-fit: contain;
       display: block;
-      filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.22));
     }
 
     .main-nav {
@@ -98,23 +94,21 @@
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-link:hover {
+    .nav-link:hover, .nav-wh {
       color: var(--gold-soft);
-      border-bottom-color: var(--gold-soft);
     }
 
-    .nav-back {
-      color: var(--gold-soft);
-      font-weight: 700;
+    .nav-link:hover {
+      border-bottom-color: var(--gold-soft);
     }
 
     @media (max-width: 640px) {
       header {
         border-radius: 0 0 16px 16px;
-        padding: 0.95rem 0.85rem 1rem;
+        padding: 1rem 0.85rem 1.05rem;
       }
-      .header-inner { gap: 0.6rem; }
-      .logo-img { height: 96px; }
+      .header-inner { gap: 0.65rem; }
+      .logo-img { height: 118px; max-width: 260px; }
       .main-nav { gap: 0.28rem; }
       .nav-link { font-size: 0.9rem; }
     }
@@ -124,48 +118,47 @@
 
     section { padding: 1.35rem 0; }
 
-    .intro {
-      padding: 1.5rem 0 0.65rem;
+    .hero {
+      padding: 1.5rem 0 0.5rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-      width: 100%;
     }
 
-    .intro h1 {
-      font-size: clamp(1.6rem, 4.4vw, 2.15rem);
+    .hero h1 {
+      font-size: clamp(1.48rem, 4vw, 2.15rem);
       color: var(--teal-dark);
-      width: 100%;
     }
-    .intro p {
+
+    .hero p {
       font-size: 0.98rem;
       color: var(--ink);
-      width: 100%;
     }
 
-    /* OFFENE SPIELTAGE ZUM DAZUBUCHEN */
-    .spieltage-grid {
+    .boerse-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.15rem;
     }
-    @media (min-width: 720px) {
-      .spieltage-grid { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 640px) {
+      .boerse-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 880px) {
+      .boerse-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
-    .spieltag-card {
+    .slot-card {
       position: relative;
       background: var(--cream);
-      color: var(--ink);
-      border: 1px solid #CFE1E6;
+      border: 1px solid #D3DFE4;
       border-radius: var(--radius);
-      padding: 1.35rem 1.15rem 1.2rem;
-      box-shadow: 0 8px 20px rgba(20, 74, 86, 0.08);
+      padding: 1.35rem 1.1rem 1.15rem;
+      box-shadow: 0 8px 20px rgba(14, 67, 71, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     .card-badge-neu {
@@ -183,19 +176,15 @@
     }
 
     .round-icon {
-      width: 124px;
-      height: 124px;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
       overflow: hidden;
-      border: 4px solid var(--teal);
-      background: var(--paper);
+      border: 4px solid var(--teal-dark);
+      background: var(--sand);
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
       flex-shrink: 0;
-      cursor: zoom-in;
-      transition: transform 0.2s ease;
     }
-
-    .round-icon:hover { transform: scale(1.03); }
 
     .round-icon img {
       width: 100%;
@@ -205,170 +194,97 @@
       display: block;
     }
 
-    /* IMMER 2 ZEILEN FÜR DEN TITEL FREIHALTEN */
-    .spieltag-title {
-      font-size: 1.18rem;
+    .slot-title {
+      font-size: 1.15rem;
       color: var(--teal-dark);
-      min-height: 2.84em;
+      min-height: 2.7em;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .facts-box {
+    .slot-rows {
       width: 100%;
-      background: var(--paper);
-      border: 1px solid #DCE9EC;
-      border-radius: 12px;
-      padding: 0.7rem 0.85rem;
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
+      font-size: 0.86rem;
     }
 
-    .fact-row {
+    .slot-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 0.5rem;
-      font-size: 0.88rem;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+      gap: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--sand);
+      border-radius: 8px;
     }
 
-    .fact-row:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .fact-label {
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .fact-value {
-      color: var(--ink);
+    .slot-label {
+      font-size: 0.72rem;
       font-weight: 700;
-      font-size: 0.94rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      text-transform: uppercase;
     }
 
-    .seats-pill {
+    .slot-val { font-weight: 700; color: var(--ink); }
+
+    .seats-box {
       width: 100%;
-      background: var(--teal);
+      background: var(--teal-dark);
       color: var(--white);
       border-radius: 10px;
       padding: 0.55rem 0.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.1rem;
     }
 
-    .seats-count {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--gold-soft);
-      line-height: 1.2;
-    }
+    .seats-main { font-weight: 700; font-size: 0.92rem; }
+    .seats-sub { font-size: 0.76rem; color: rgba(255, 255, 255, 0.88); }
 
-    .seats-sub {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .btn-pick {
       width: 100%;
-      min-height: 44px;
+      min-height: 40px;
       margin-top: auto;
       background: var(--maskara-red);
       color: var(--white);
       text-decoration: none;
-      font-family: inherit;
+      font-size: 0.86rem;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.65rem 1.15rem;
       border-radius: 10px;
-      border: none;
-      cursor: pointer;
-    }
-    .btn-primary:hover { background: var(--maskara-red-dark); }
-
-    /* VOLLBILD BEI KLICK AUF RUNDES ICON */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(0, 0, 0, 0.88);
-      display: flex;
-      flex-direction: column;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 1.25rem;
-      gap: 0.75rem;
-      cursor: zoom-out;
+      padding: 0.5rem 0.85rem;
     }
+    .btn-pick:hover { background: var(--maskara-red-dark); }
 
-    .lightbox img {
-      max-width: 100%;
-      max-height: 82vh;
-      object-fit: contain;
-      border-radius: 12px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
-    }
-
-    .lightbox-caption {
-      color: var(--white);
-      font-size: 0.88rem;
-      background: rgba(255, 255, 255, 0.14);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-    }
-
-    /* ANFRAGE-BOX */
     .form-shell {
       width: 100%;
       background: var(--cream);
-      color: var(--ink);
-      border: 1px solid #CFE1E6;
+      border: 1px solid #D3DFE4;
+      border-top: 5px solid var(--teal-dark);
       border-radius: 18px;
-      box-shadow: 0 8px 22px rgba(20, 74, 86, 0.08);
+      box-shadow: 0 8px 22px rgba(14, 67, 71, 0.08);
       overflow: hidden;
-      border-top: 5px solid var(--teal);
-    }
-
-    .form-head {
-      padding: 1.25rem 1rem 0.1rem;
-    }
-    @media (min-width: 640px) { .form-head { padding: 1.35rem 1.6rem 0.15rem; } }
-    .form-head:empty { display: none; }
-    .form-head h2 {
-      color: var(--teal-dark);
-      font-size: clamp(1.35rem, 3.8vw, 1.75rem);
     }
 
     .tabs {
       display: flex;
-      margin: 1.1rem 1rem 0;
-      background: var(--paper);
-      border: 1px solid #D5E4E8;
+      margin: 1.2rem 1rem 0;
+      background: var(--sand);
+      border: 1px solid #CFDCE2;
       border-radius: 10px;
       padding: 4px;
       gap: 6px;
     }
-    @media (min-width: 640px) { .tabs { margin: 1.2rem 1.6rem 0; } }
+    @media (min-width: 640px) { .tabs { margin: 1.25rem 1.6rem 0; } }
 
     .tab-btn {
       flex: 1;
       padding: 0.62rem 0.5rem;
       min-height: 42px;
-      border: 1px solid transparent;
-      background: var(--white);
+      border: 1px solid #CFDCE2;
+      background: var(--cream);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.88rem;
@@ -376,7 +292,7 @@
       cursor: pointer;
       border-radius: 8px;
     }
-    .tab-btn.active { background: var(--teal); color: var(--white); }
+    .tab-btn.active { background: var(--teal-dark); color: var(--white); border-color: var(--teal-dark); }
 
     .form-shell form { padding: 1.15rem 1rem 1.45rem; }
     @media (min-width: 640px) { .form-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
@@ -405,18 +321,15 @@
       min-height: 44px;
       padding: 0.68rem 0.8rem;
       background: var(--white);
-      border: 1.5px solid #C3D5DA;
+      border: 1.5px solid #C0CFD6;
       border-radius: 10px;
       color: var(--ink);
       font-size: 16px;
       font-family: inherit;
     }
 
-    .form-shell input[type=number]::-webkit-inner-spin-button,
-    .form-shell input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-    .form-shell input[type=number] { -moz-appearance: textfield; }
     .form-shell textarea { resize: vertical; min-height: 68px; }
-    .form-shell input:focus, .form-shell textarea:focus { outline: none; border-color: var(--teal); }
+    .form-shell input:focus, .form-shell textarea:focus { outline: none; border-color: var(--teal-dark); }
 
     .days-row {
       display: flex;
@@ -426,7 +339,7 @@
       min-height: 44px;
       padding: 0.4rem 0.65rem;
       background: var(--white);
-      border: 1.5px solid #C3D5DA;
+      border: 1.5px solid #C0CFD6;
       border-radius: 10px;
     }
 
@@ -445,7 +358,7 @@
       width: 16px;
       height: 16px;
       min-height: 16px;
-      accent-color: var(--teal);
+      accent-color: var(--teal-dark);
       cursor: pointer;
     }
 
@@ -454,84 +367,52 @@
       align-items: flex-start;
       gap: 0.6rem;
       margin: 0.85rem 0 0.95rem;
-      background: var(--paper);
+      background: var(--sand);
       padding: 0.68rem 0.75rem;
       border-radius: 10px;
     }
-    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--teal); flex-shrink: 0; }
+    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--teal-dark); flex-shrink: 0; }
     .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
 
-    .contact-footer-note {
-      font-size: 0.8rem;
-      color: var(--ink);
-      background: var(--paper);
-      padding: 0.65rem 0.8rem;
-      border-radius: 10px;
-      margin-bottom: 0.9rem;
-    }
+    .contact-footer-note { font-size: 0.8rem; color: var(--ink); background: var(--sand); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.9rem; }
     .contact-footer-note a { color: var(--teal-dark); font-weight: 700; }
+
+    .btn-submit {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--maskara-red);
+      color: var(--white);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      min-height: 44px;
+      padding: 0.68rem 1.25rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-submit:hover { background: var(--maskara-red-dark); }
     .hidden { display: none !important; }
 
-    /* EINHEITLICHER FOOTER ALS UNTEN ANGESCHNITTENE KARTE */
     footer {
-      background: var(--teal);
+      background: var(--teal-dark);
       border-radius: 20px 20px 0 0;
       padding: 1.35rem 1.25rem 1.45rem;
       text-align: center;
       font-size: 0.86rem;
       line-height: 1.7;
       color: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 -8px 22px rgba(20, 74, 86, 0.14);
+      box-shadow: 0 -8px 22px rgba(14, 67, 71, 0.18);
       margin-top: 1.5rem;
     }
-    @media (max-width: 640px) {
-      footer {
-        border-radius: 16px 16px 0 0;
-        padding: 1.15rem 0.9rem 1.25rem;
-      }
-    }
-    footer a, footer button.footer-link-btn {
+    footer a {
       color: var(--gold-soft);
       text-decoration: none;
       font-weight: 600;
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
     }
-    footer a:hover, footer button.footer-link-btn:hover { text-decoration: underline; }
-
-    /* SEITENEIGENES IMPRESSUM & DATENSCHUTZ MODAL */
-    .legal-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .legal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 1.5rem;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
-      border-top: 5px solid var(--teal);
-    }
-    .legal-card h2 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.65rem; }
-    .legal-card h3 { color: var(--ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
-    .legal-card p { font-size: 0.88rem; line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
-    .legal-close {
-      margin-top: 1rem;
-      width: 100%;
-    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -540,149 +421,92 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
-          <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+          <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
         </a>
         <nav class="main-nav" aria-label="Hauptmenü">
-          <a href="index.html" class="nav-link nav-back">← Theater Maskara an Schulen</a>
-          <a href="#freie-plaetze" class="nav-link">Freie Plätze</a>
-          <a href="#anfrage-box" class="nav-link">Anfrage Weiherhaus Theater</a>
+          <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
+          <a href="#plaetze" class="nav-link">Freie Plätze</a>
+          <a href="#anfrage-wh" class="nav-link">Anfrage Weiherhaus Theater</a>
         </nav>
       </div>
     </header>
   </div>
 
-  <main id="top" class="container">
-
-    <section class="intro">
+  <main class="container">
+    <section class="hero">
       <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
       <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich anfragen und abstimmen.</p>
     </section>
 
-    <section id="freie-plaetze">
-      <div class="spieltage-grid">
-
-        <!-- Termin 1: 12.07.2027 -->
-        <article class="spieltag-card">
-          <div class="round-icon" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+    <section id="plaetze">
+      <div class="boerse-grid">
+        <article class="slot-card">
+          <div class="round-icon">
             <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
           </div>
-          <h2 class="spieltag-title">Die Prinzessin auf dem Baum</h2>
-
-          <div class="facts-box">
-            <div class="fact-row">
-              <span class="fact-label">Datum</span>
-              <span class="fact-value">Mo, 12. Juli 2027</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-label">Uhrzeit</span>
-              <span class="fact-value">09:30 Uhr</span>
-            </div>
+          <h2 class="slot-title">Die Prinzessin auf dem Baum</h2>
+          <div class="slot-rows">
+            <div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">Mo, 12. Juli 2027</span></div>
+            <div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">09:30 Uhr</span></div>
           </div>
-
-          <div class="seats-pill">
-            <span class="seats-count">ca. 60 freie Plätze</span>
-            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
+          <div class="seats-box">
+            <div class="seats-main">ca. 60 freie Plätze</div>
+            <div class="seats-sub">Weiherhaus Theater · Ortenburg</div>
           </div>
-
-          <a href="#anfrage-box" class="btn-primary" data-termin="Mo, 12. Juli 2027 · 09:30 Uhr – Die Prinzessin auf dem Baum">Plätze anfragen</a>
+          <a href="#anfrage-wh" class="btn-pick" data-slot="Die Prinzessin auf dem Baum – Mo, 12. Juli 2027, 09:30 Uhr">Plätze anfragen</a>
         </article>
 
-        <!-- Termin 2: 22.07.2027 -->
-        <article class="spieltag-card">
+        <article class="slot-card">
           <span class="card-badge-neu">Neu</span>
-          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+          <div class="round-icon">
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
-          <h2 class="spieltag-title">Das Glückskind</h2>
-
-          <div class="facts-box">
-            <div class="fact-row">
-              <span class="fact-label">Datum</span>
-              <span class="fact-value">Do, 22. Juli 2027</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-label">Uhrzeit</span>
-              <span class="fact-value">09:00 Uhr</span>
-            </div>
+          <h2 class="slot-title">Das Glückskind</h2>
+          <div class="slot-rows">
+            <div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">Do, 22. Juli 2027</span></div>
+            <div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">09:00 Uhr</span></div>
           </div>
-
-          <div class="seats-pill">
-            <span class="seats-count">ca. 25 freie Plätze</span>
-            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
+          <div class="seats-box">
+            <div class="seats-main">ca. 25 freie Plätze</div>
+            <div class="seats-sub">Weiherhaus Theater · Ortenburg</div>
           </div>
-
-          <a href="#anfrage-box" class="btn-primary" data-termin="Do, 22. Juli 2027 · 09:00 Uhr – Das Glückskind">Plätze anfragen</a>
+          <a href="#anfrage-wh" class="btn-pick" data-slot="Das Glückskind – Do, 22. Juli 2027, 09:00 Uhr">Plätze anfragen</a>
         </article>
-
-        <!-- Termin 3: 27.07.2027 -->
-        <article class="spieltag-card">
-          <div class="round-icon" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
-            <img src="Info-V.webp" alt="Der goldene Vogel">
-          </div>
-          <h2 class="spieltag-title">Der goldene Vogel</h2>
-
-          <div class="facts-box">
-            <div class="fact-row">
-              <span class="fact-label">Datum</span>
-              <span class="fact-value">Di, 27. Juli 2027</span>
-            </div>
-            <div class="fact-row">
-              <span class="fact-label">Uhrzeit</span>
-              <span class="fact-value">09:15 Uhr</span>
-            </div>
-          </div>
-
-          <div class="seats-pill">
-            <span class="seats-count">ca. 90 freie Plätze</span>
-            <span class="seats-sub">Weiherhaus Theater · Ortenburg</span>
-          </div>
-
-          <a href="#anfrage-box" class="btn-primary" data-termin="Di, 27. Juli 2027 · 09:15 Uhr – Der goldene Vogel">Plätze anfragen</a>
-        </article>
-
       </div>
     </section>
 
-    <section id="anfrage-box">
+    <section id="anfrage-wh">
       <div class="form-shell">
-        <div class="form-head" id="boerse-head"></div>
-
         <div class="tabs">
           <button type="button" class="tab-btn active" data-tab="plaetze">Plätze anfragen</button>
           <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
-        <form id="form-plaetze" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="boerse-anfrage">
-          <input type="hidden" id="selected-termin" name="gewaehlter_termin" value="Allgemeine Anfrage Weiherhaus Theater">
+        <form id="form-plaetze" name="weiherhaus-plaetze" method="POST" action="/danke.html?typ=weiherhaus" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="weiherhaus-plaetze">
+          <input type="hidden" id="ausgewaehlter-termin" name="ausgewaehlter_termin" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
-            <label for="kinder">Anzahl der Kinder *</label>
-            <input type="number" id="kinder" name="kinderzahl" min="1" required>
+            <label for="wh-kinder">Anzahl der Kinder *</label>
+            <input type="number" id="wh-kinder" name="kinderzahl" min="1" required>
           </div>
 
           <div class="form-group">
-            <label for="einrichtung">Schule / Einrichtung *</label>
-            <input type="text" id="einrichtung" name="einrichtung" required>
+            <label for="wh-gruppe">Schule / Einrichtung / Gruppe *</label>
+            <input type="text" id="wh-gruppe" name="gruppe" required>
           </div>
 
           <div class="form-group">
-            <label for="ort-name">PLZ &amp; Ort *</label>
-            <input type="text" id="ort-name" name="ort" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-Mail *</label>
-            <input type="email" id="email" name="email" required>
+            <label for="wh-email">E-Mail *</label>
+            <input type="email" id="wh-email" name="email" required>
           </div>
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="telefon">Telefon *</label>
-              <input type="tel" id="telefon" name="telefon" required>
+              <label for="wh-telefon">Telefon *</label>
+              <input type="tel" id="wh-telefon" name="telefon" required>
             </div>
-
             <div class="form-group">
               <label>Erreichbar (optional)</label>
               <div class="days-row">
@@ -696,43 +520,41 @@
           </div>
 
           <div class="form-group">
-            <label for="anmerkungen">Anmerkungen</label>
-            <textarea id="anmerkungen" name="anmerkungen"></textarea>
+            <label for="wh-anmerkungen">Anmerkungen / gewünschter Termin</label>
+            <textarea id="wh-anmerkungen" name="anmerkungen"></textarea>
           </div>
 
           <div class="checkbox-group">
-            <input type="checkbox" id="erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="erinnerung">Im nächsten Schuljahr per E-Mail erinnern (jederzeit widerrufbar).</label>
+            <input type="checkbox" id="wh-erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
+            <label for="wh-erinnerung">Im nächsten Schuljahr per E-Mail erinnern (jederzeit widerrufbar).</label>
           </div>
 
           <div class="contact-footer-note">
             Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <button type="submit" class="btn-primary">Unverbindliche Anfrage senden</button>
+          <button type="submit" class="btn-submit">Unverbindliche Anfrage senden</button>
         </form>
 
-        <form id="form-rueckruf" name="boerse-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
-          <input type="hidden" name="form-name" value="boerse-rueckruf">
-          <input type="hidden" id="selected-termin-rr" name="gewaehlter_termin" value="Allgemeine Anfrage Weiherhaus Theater">
+        <form id="form-rueckruf" name="weiherhaus-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="weiherhaus-rueckruf">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="form-group">
-            <label for="rr-name">Name *</label>
-            <input type="text" id="rr-name" name="name" required>
+            <label for="wh-rr-name">Name *</label>
+            <input type="text" id="wh-rr-name" name="name" required>
           </div>
 
           <div class="form-group">
-            <label for="rr-schule">Schule / Einrichtung *</label>
-            <input type="text" id="rr-schule" name="schule" required>
+            <label for="wh-rr-gruppe">Schule / Einrichtung / Gruppe *</label>
+            <input type="text" id="wh-rr-gruppe" name="gruppe" required>
           </div>
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="rr-telefon">Telefon *</label>
-              <input type="tel" id="rr-telefon" name="telefon" required>
+              <label for="wh-rr-telefon">Telefon *</label>
+              <input type="tel" id="wh-rr-telefon" name="telefon" required>
             </div>
-
             <div class="form-group">
               <label>Erreichbar (optional)</label>
               <div class="days-row">
@@ -746,81 +568,36 @@
           </div>
 
           <div class="form-group">
-            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+            <label for="wh-rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
+            <input type="time" id="wh-rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
           </div>
 
           <div class="form-group">
-            <label for="rr-anmerkungen">Anmerkungen</label>
-            <textarea id="rr-anmerkungen" name="besondere_anmerkungen"></textarea>
+            <label for="wh-rr-anmerkungen">Anmerkungen</label>
+            <textarea id="wh-rr-anmerkungen" name="anmerkungen"></textarea>
           </div>
 
           <div class="contact-footer-note">
             Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
           </div>
 
-          <button type="submit" class="btn-primary">Rückruf anfordern</button>
+          <button type="submit" class="btn-submit">Rückruf anfordern</button>
         </form>
       </div>
     </section>
-
   </main>
 
   <div class="card-frame-wrap">
     <footer>
       <p>
         <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
-        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
-        <button type="button" class="footer-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a>
       </p>
     </footer>
   </div>
 
-  <!-- VOLLBILD BEI KLICK AUF RUNDES ICON -->
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
-    <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption" id="lightbox-caption">Nochmal klicken zum Schließen</div>
-  </div>
-
-  <!-- SEITENEIGENES IMPRESSUM & DATENSCHUTZ -->
-  <div class="legal-modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
-    <div class="legal-card">
-      <h2 id="legal-title">Impressum &amp; Datenschutz</h2>
-
-      <h3>Verantwortlich für den Inhalt</h3>
-      <p>
-        <strong>Theater Maskara GbR</strong><br>
-        Hintermarkt 9 · 94496 Ortenburg<br>
-        Telefon: 08542 / 2415 · E-Mail: info@theater-maskara.de
-      </p>
-
-      <h3>Betreuung &amp; Pflege dieser Seite</h3>
-      <p>
-        Für Gestaltung, technische Umsetzung und laufende Pflege dieses Webangebots ist Norbert Galiger im Rahmen der Büro- und Buchungsarbeit für die Theater Maskara GbR zuständig.
-      </p>
-
-      <h3>Datenschutz</h3>
-      <p>
-        Wenn Sie über diese Seite eine Anfrage für freie Gruppenplätze im Weiherhaus Theater oder einen Rückruf absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
-      </p>
-
-      <button type="button" class="btn-primary legal-close" id="legal-close">Schließen</button>
-    </div>
-  </div>
-
   <script>
     (function () {
-      function selectTermin(terminText) {
-        var head = document.getElementById('boerse-head');
-        var hidden = document.getElementById('selected-termin');
-        var hiddenRr = document.getElementById('selected-termin-rr');
-        if (head) {
-          head.innerHTML = terminText ? '<h2>' + terminText + '</h2>' : '';
-        }
-        if (hidden) hidden.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
-        if (hiddenRr) hiddenRr.value = terminText || 'Allgemeine Anfrage Weiherhaus Theater';
-      }
-
       function switchTab(tabName) {
         var fp = document.getElementById('form-plaetze');
         var fr = document.getElementById('form-rueckruf');
@@ -832,90 +609,26 @@
         if (fr) fr.classList.toggle('hidden', isPlaetze);
       }
 
-      function openLightbox(src, title) {
-        var lb = document.getElementById('lightbox');
-        var img = document.getElementById('lightbox-img');
-        var cap = document.getElementById('lightbox-caption');
-        if (!lb || !img || !src) return;
-        img.src = src;
-        img.alt = title || 'Motiv';
-        if (cap) cap.textContent = (title ? title + ' · ' : '') + 'Nochmal klicken zum Schließen';
-        lb.classList.remove('hidden');
-      }
-
-      function closeLightbox() {
-        var lb = document.getElementById('lightbox');
-        var img = document.getElementById('lightbox-img');
-        if (lb) lb.classList.add('hidden');
-        if (img) img.src = '';
-      }
-
-      function openLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.remove('hidden');
-      }
-
-      function closeLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.add('hidden');
-      }
-
       document.addEventListener('click', function (e) {
-        if (e.target.closest('[data-open-legal]')) {
-          e.preventDefault();
-          openLegal();
-          return;
-        }
-
-        if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
-          closeLegal();
-          return;
-        }
-
-        if (e.target.closest('#lightbox')) {
-          closeLightbox();
-          return;
-        }
-
-        var zoomTarget = e.target.closest('.round-icon[data-full-src]');
-        if (zoomTarget) {
-          openLightbox(zoomTarget.getAttribute('data-full-src'), zoomTarget.getAttribute('data-full-title'));
-          return;
-        }
-
         var tab = e.target.closest('.tab-btn');
         if (tab) {
           switchTab(tab.getAttribute('data-tab'));
           return;
         }
 
-        var btn = e.target.closest('[data-termin]');
-        if (btn) {
+        var pick = e.target.closest('.btn-pick[data-slot]');
+        if (pick) {
           switchTab('plaetze');
-          selectTermin(btn.getAttribute('data-termin'));
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeLightbox();
-          closeLegal();
-        }
-      });
-
-      document.addEventListener('blur', function (e) {
-        if (e.target && e.target.id === 'rr-zeit' && e.target.value) {
-          var parts = e.target.value.split(':');
-          var h = parseInt(parts[0], 10);
-          var m = parseInt(parts[1], 10);
-          if (!isNaN(h) && !isNaN(m)) {
-            var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
-            e.target.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
+          var slotVal = pick.getAttribute('data-slot');
+          var hiddenSlot = document.getElementById('ausgewaehlter-termin');
+          var notes = document.getElementById('wh-anmerkungen');
+          if (hiddenSlot) hiddenSlot.value = slotVal;
+          if (notes && !notes.value.trim()) {
+            notes.value = 'Anfrage zu: ' + slotVal;
           }
         }
-      }, true);
+      });
     })();
   </script>
-
 </body>
 </html>
