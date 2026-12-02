@@ -564,8 +564,39 @@
     .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--orange-main); flex-shrink: 0; }
     .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
 
-    .contact-footer-note { font-size: 0.8rem; color: var(--ink); background: var(--sand); padding: 0.65rem 0.8rem; border-radius: 10px; margin-bottom: 0.9rem; }
-    .contact-footer-note a { color: var(--btn-main); font-weight: 700; }
+    .contact-footer-note {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.8rem;
+      color: var(--ink);
+      background: var(--sand);
+      padding: 0.65rem 0.8rem;
+      border-radius: 10px;
+      margin-bottom: 0.9rem;
+    }
+    .contact-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--orange-main);
+      flex-shrink: 0;
+      background: var(--cream);
+    }
+    .contact-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      line-height: 1.4;
+    }
+    .contact-person {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .contact-footer-note a { color: var(--btn-main); font-weight: 700; text-decoration: none; }
+    .contact-footer-note a:hover { text-decoration: underline; }
     .hidden { display: none !important; }
 
     footer {
@@ -863,7 +894,11 @@
           </div>
 
           <div class="contact-footer-note">
-            Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+            <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
+            <div class="contact-meta">
+              <span class="contact-person">Norbert Galiger · Theaterbüro</span>
+              <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
+            </div>
           </div>
 
           <button type="submit" class="btn-primary" style="width:100%">Unverbindliche Anfrage senden</button>
@@ -912,7 +947,11 @@
           </div>
 
           <div class="contact-footer-note">
-            Theaterbüro: <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr
+            <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
+            <div class="contact-meta">
+              <span class="contact-person">Norbert Galiger · Theaterbüro</span>
+              <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
+            </div>
           </div>
 
           <button type="submit" class="btn-primary" style="width:100%">Rückruf anfordern</button>
