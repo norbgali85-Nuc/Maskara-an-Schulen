@@ -24,7 +24,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -67,14 +67,15 @@
       justify-content: center;
       align-items: center;
       text-decoration: none;
+      height: 152px;
     }
 
-    .logo-img {
+    .logo-svg {
       height: 152px;
       width: auto;
       max-width: 320px;
-      object-fit: contain;
       display: block;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.22));
     }
 
     .main-nav {
@@ -108,7 +109,8 @@
         padding: 1rem 0.85rem 1.05rem;
       }
       .header-inner { gap: 0.65rem; }
-      .logo-img { height: 118px; max-width: 260px; }
+      .brand-center { height: 118px; }
+      .logo-svg { height: 118px; max-width: 260px; }
       .main-nav { gap: 0.28rem; }
       .nav-link { font-size: 0.9rem; }
     }
@@ -421,7 +423,28 @@
     <header>
       <div class="header-inner">
         <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
-          <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+          <!-- WEISSES OVAL MIT ROTER SCHRIFT – IDENTISCHE ABMESSUNGEN WIE AUF INDEX.HTML -->
+          <svg class="logo-svg" viewBox="0 0 260 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Theater Maskara Logo">
+            <ellipse cx="130" cy="76" rx="122" ry="70" fill="#FFFFFF" stroke="#A82028" stroke-width="5" />
+            <g fill="none" stroke="#A82028" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+              <!-- THEATER -->
+              <path d="M58 36 L82 35 M70 35.5 L69 68" />
+              <path d="M89 35 L88 68 M104 35 L103 68 M88.5 51 L103.5 50.5" />
+              <path d="M126 35 L113 35.5 L112 67.5 L126 67.5 M112.5 50.5 L123 50.5" />
+              <path d="M132 68 L141 35 L150 68 M134.5 57.5 L147.5 57.5" />
+              <path d="M153 35.5 L174 35 M163.5 35.5 L163 68" />
+              <path d="M191 35.5 L180 36 L179.5 67.5 L191.5 67.5 M180 50.5 L189 50.5" />
+              <path d="M198 68 L198 35.5 C208 35 212 42 211 47 C210 52 204 53.5 198.5 53.5 L212 68" />
+              <!-- MASKARA -->
+              <path d="M54 114 L57 81 L67 103 L77 81 L80 114" />
+              <path d="M87 114 L96 81 L105 114 M89.5 103.5 L102.5 103.5" />
+              <path d="M126 84 C121 80 113 82 113 88 C113 95 127 97 127 106 C127 113 118 115 112 111" />
+              <path d="M136 81 L136 114 M151 81 L136.5 98 L152 114" />
+              <path d="M158 114 L167 81 L176 114 M160.5 103.5 L173.5 103.5" />
+              <path d="M183 114 L183 81 C193 80.5 197 87.5 196 92.5 C195 97.5 189 99 183.5 99 L197 114" />
+              <path d="M202 114 L210 81 L218 114 M204 103.5 L216 103.5" />
+            </g>
+          </svg>
         </a>
         <nav class="main-nav" aria-label="Hauptmenü">
           <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
