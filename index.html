@@ -561,54 +561,123 @@
       color: #4D2607;
     }
 
+    /* Zweigeteilte Honorarübersicht */
+    .price-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.95rem;
+      margin: 0.95rem 0;
+      align-items: stretch;
+    }
+    @media (min-width: 720px) {
+      .price-split {
+        grid-template-columns: 1.05fr 0.95fr;
+      }
+    }
+
     .price-card {
       background: var(--orange-main);
       color: var(--white);
       border-radius: 12px;
-      padding: 0.95rem 1.1rem;
-      margin: 0.95rem 0;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .price-card-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 0.45rem; }
-
-    .price-tri-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.55rem 1rem;
-      padding-bottom: 0.55rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    @media (min-width: 640px) {
-      .price-tri-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .price-tri-grid .price-col:not(:last-child) {
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
-        padding-right: 0.85rem;
-      }
-    }
-
-    .price-col-label {
+    .price-card-title {
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.06em;
       color: var(--gold-soft);
       text-transform: uppercase;
-      margin-bottom: 0.15rem;
-    }
-    .price-col-val {
-      font-family: 'Cinzel', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .price-col-sub {
-      font-size: 0.76rem;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 0.15rem;
+      margin-bottom: 0.65rem;
     }
 
-    .price-detail { font-size: 0.8rem; color: var(--gold-soft); font-weight: 600; margin-top: 0.45rem; }
-    .price-includes { font-size: 0.76rem; color: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 0.45rem; margin-top: 0.48rem; line-height: 1.45; }
+    .receipt-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .receipt-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+    .receipt-label {
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .receipt-label small {
+      display: block;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .receipt-val {
+      font-weight: 700;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .receipt-total {
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 2px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .receipt-total-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .receipt-total-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .receipt-sub-note {
+      margin-top: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      line-height: 1.4;
+    }
+
+    .price-info-box {
+      background: var(--sand);
+      border: 1px solid #DCD6C9;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      font-size: 0.81rem;
+      color: var(--ink);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55rem;
+    }
+    .info-steps {
+      font-weight: 700;
+      color: var(--orange-deep);
+      font-size: 0.83rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #DCD6C9;
+    }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+    .info-list li strong {
+      color: var(--ink);
+    }
 
     .checkbox-group {
       display: flex;
@@ -862,7 +931,7 @@
         <div class="calc-head" id="calc-head"></div>
 
         <div class="stueck-pflicht-banner" id="stueck-pflicht-banner">
-          <span>Zuerst oben ein Stück auswählen – dann wird der Preis berechnet.</span>
+          <span>1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</span>
           <a href="#stuecke">↑ Stück auswählen</a>
         </div>
 
@@ -899,30 +968,43 @@
 
           <div class="hinweis hidden" id="hinweis"></div>
 
-          <div class="price-card">
-            <div class="price-card-title">Honorarübersicht (Rechnung über Gesamtbetrag per Überweisung)</div>
-            <div class="price-tri-grid">
-              <div class="price-col">
-                <div class="price-col-label">Preis / Kind</div>
-                <div class="price-col-val" id="col-per-child">— €</div>
-                <div class="price-col-sub" id="col-per-child-sub">auf 10 Cent gerundet</div>
+          <div class="price-split">
+            <div class="price-card">
+              <div>
+                <div class="price-card-title">Preisrechnung</div>
+                <div class="receipt-lines">
+                  <div class="receipt-row">
+                    <span class="receipt-label">Preis / Kind <small id="row-per-child-sub">auf 10 Cent gerundet</small></span>
+                    <span class="receipt-val" id="row-per-child">— €</span>
+                  </div>
+                  <div class="receipt-row">
+                    <span class="receipt-label">Gruppenpreis <small id="row-group-sub">Kinder × Staffel / Mindestgage</small></span>
+                    <span class="receipt-val" id="row-group-price">— €</span>
+                  </div>
+                  <div class="receipt-row" id="row-surcharge-wrap">
+                    <span class="receipt-label">Aufschlag 2. Vorst. <small id="row-surcharge-sub">nur bei 2 Vorstellungen</small></span>
+                    <span class="receipt-val" id="row-surcharge">—</span>
+                  </div>
+                </div>
               </div>
-              <div class="price-col">
-                <div class="price-col-label">Gruppenpreis</div>
-                <div class="price-col-val" id="col-group-price">— €</div>
-                <div class="price-col-sub" id="col-group-sub">Kinder × Staffel / Mindestgage</div>
-              </div>
-              <div class="price-col">
-                <div class="price-col-label">Aufschlag 2. Vorst.</div>
-                <div class="price-col-val" id="col-surcharge">—</div>
-                <div class="price-col-sub" id="col-surcharge-sub">nur bei 2 Vorstellungen</div>
+
+              <div>
+                <div class="receipt-total">
+                  <span class="receipt-total-label">Überweisungsbetrag</span>
+                  <span class="receipt-total-val" id="receipt-total">— €</span>
+                </div>
+                <div class="receipt-sub-note" id="receipt-note">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
               </div>
             </div>
-            <div class="price-detail hidden" id="price-detail"></div>
-            <div class="price-includes">
-              <span id="price-note" style="display:block">Zuerst ein Stück auswählen und Kinderzahl eingeben.</span>
-              Abrechnung per Rechnung (Überweisung); kein Einzeln-Kassieren vor Ort · Barzahlung nur nach vorheriger Absprache · All-In inkl. Anfahrt, Übernachtung, Technik (1× 230V) &amp; Spesen · Steuerfrei nach § 4 Nr. 20 Buchst. a UStG · Vereinbarte Preise im Nachgang nicht verhandelbar · Schuljahr 2026/27.
-            </div>
+
+            <aside class="price-info-box" aria-label="Hinweise zur Abrechnung">
+              <div class="info-steps">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
+              <ul class="info-list">
+                <li><strong>Abrechnung:</strong> Gesamtrechnung per Überweisung (Übergabe am Aufführungstag). Kein Einzelkassieren vor Ort; Barzahlung nur nach vorheriger Absprache.</li>
+                <li><strong>Leistung:</strong> All-In-Festpreis inkl. Anfahrt, Übernachtung, Technik &amp; Spesen. Steuerfrei nach § 4 Nr. 20 Buchst. a UStG.</li>
+                <li><strong>Bindung:</strong> Vereinbarte Preise sind verbindlich und nachträglich nicht verhandelbar. Gültig ab Schuljahr 2027/28 (Preisänderungen für künftige Anfragen vorbehalten).</li>
+              </ul>
+            </aside>
           </div>
 
           <div class="form-group">
@@ -1187,37 +1269,21 @@
         return val.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
       }
 
-      function resetTriDisplay(noteText, stufeText) {
-        var colPerChild = document.getElementById('col-per-child');
-        var colPerChildSub = document.getElementById('col-per-child-sub');
-        var colGroup = document.getElementById('col-group-price');
-        var colGroupSub = document.getElementById('col-group-sub');
-        var colSurcharge = document.getElementById('col-surcharge');
-        var colSurchargeSub = document.getElementById('col-surcharge-sub');
-        var detailEl = document.getElementById('price-detail');
-        var note = document.getElementById('price-note');
-        var inPreis = document.getElementById('calc-price-input');
-        var inGruppenpreis = document.getElementById('calc-gruppenpreis-input');
-        var inAufschlag = document.getElementById('calc-aufschlag-input');
-        var inStufe = document.getElementById('calc-stufe-input');
-        var inPerKind = document.getElementById('calc-perkind-input');
+      function resetReceipt(noteText, stufeText) {
+        document.getElementById('row-per-child').textContent = '— €';
+        document.getElementById('row-per-child-sub').textContent = 'auf 10 Cent gerundet';
+        document.getElementById('row-group-price').textContent = '— €';
+        document.getElementById('row-group-sub').textContent = 'Kinder × Staffel / Mindestgage';
+        document.getElementById('row-surcharge').textContent = '—';
+        document.getElementById('row-surcharge-sub').textContent = 'nur bei 2 Vorstellungen';
+        document.getElementById('receipt-total').textContent = '— €';
+        document.getElementById('receipt-note').textContent = noteText;
 
-        if (colPerChild) colPerChild.textContent = '— €';
-        if (colPerChildSub) colPerChildSub.textContent = 'auf 10 Cent gerundet';
-        if (colGroup) colGroup.textContent = '— €';
-        if (colGroupSub) colGroupSub.textContent = 'Kinder × Staffel / Mindestgage';
-        if (colSurcharge) colSurcharge.textContent = '—';
-        if (colSurchargeSub) colSurchargeSub.textContent = 'nur bei 2 Vorstellungen';
-        if (detailEl) {
-          detailEl.textContent = '';
-          detailEl.classList.add('hidden');
-        }
-        if (note) note.textContent = noteText;
-        if (inPreis) inPreis.value = '';
-        if (inGruppenpreis) inGruppenpreis.value = '';
-        if (inAufschlag) inAufschlag.value = '';
-        if (inStufe) inStufe.value = stufeText || '';
-        if (inPerKind) inPerKind.value = '';
+        document.getElementById('calc-price-input').value = '';
+        document.getElementById('calc-gruppenpreis-input').value = '';
+        document.getElementById('calc-aufschlag-input').value = '';
+        document.getElementById('calc-stufe-input').value = stufeText || '';
+        document.getElementById('calc-perkind-input').value = '';
       }
 
       function calculate() {
@@ -1233,31 +1299,23 @@
         if (hinweis) hinweis.classList.add('hidden');
 
         if (!selectedType) {
-          resetTriDisplay('Erst ein Stück auswählen, dann wird der Preis berechnet.', '');
+          resetReceipt('1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen', '');
           return;
         }
 
         var regel = selectedType === 'zauberfloete' ? PREIS_REGELN.zf : PREIS_REGELN.solo;
 
         if (n <= 0) {
-          resetTriDisplay('Kinderzahl eingeben', '');
+          resetReceipt('Bitte Kinderzahl eingeben.', '');
           return;
         }
 
         if (n >= 501) {
-          var colPerChild = document.getElementById('col-per-child');
-          var colGroup = document.getElementById('col-group-price');
-          var colSurcharge = document.getElementById('col-surcharge');
-          var detailEl = document.getElementById('price-detail');
-          var note = document.getElementById('price-note');
-          if (colPerChild) colPerChild.textContent = 'Auf Anfrage';
-          if (colGroup) colGroup.textContent = 'Auf Anfrage';
-          if (colSurcharge) colSurcharge.textContent = '—';
-          if (detailEl) {
-            detailEl.textContent = '';
-            detailEl.classList.add('hidden');
-          }
-          if (note) note.textContent = 'Ab 501 Kindern auf Anfrage.';
+          document.getElementById('row-per-child').textContent = 'Auf Anfrage';
+          document.getElementById('row-group-price').textContent = 'Auf Anfrage';
+          document.getElementById('row-surcharge').textContent = '—';
+          document.getElementById('receipt-total').textContent = 'Auf Anfrage';
+          document.getElementById('receipt-note').textContent = 'Ab 501 Kindern erstellen wir ein persönliches Angebot.';
           document.getElementById('calc-price-input').value = 'Auf Anfrage';
           document.getElementById('calc-stufe-input').value = 'ab 501';
           return;
@@ -1302,51 +1360,27 @@
         var preisProKindGerundet = roundToTenCents(gruppenpreis / n);
         var aufschlagProKindGerundet = roundToTenCents(aufschlag / n);
 
-        var elPerChild = document.getElementById('col-per-child');
-        var elPerChildSub = document.getElementById('col-per-child-sub');
-        var elGroup = document.getElementById('col-group-price');
-        var elGroupSub = document.getElementById('col-group-sub');
-        var elSurcharge = document.getElementById('col-surcharge');
-        var elSurchargeSub = document.getElementById('col-surcharge-sub');
-        var elDetail = document.getElementById('price-detail');
-        var elNote = document.getElementById('price-note');
+        document.getElementById('row-per-child').textContent = formatEuroDecimal(preisProKindGerundet);
+        document.getElementById('row-per-child-sub').textContent = nutzteMindestgage
+          ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
+          : 'Staffel ' + formatEuroDecimal(staffelPreis) + ' / Kind';
 
-        if (elPerChild) elPerChild.textContent = formatEuroDecimal(preisProKindGerundet);
-        if (elPerChildSub) {
-          elPerChildSub.textContent = nutzteMindestgage
-            ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
-            : 'Staffel ' + formatEuroDecimal(staffelPreis) + ' / Kind';
-        }
+        document.getElementById('row-group-price').textContent = gruppenpreis.toLocaleString('de-DE') + ' €';
+        document.getElementById('row-group-sub').textContent = nutzteMindestgage
+          ? 'Mindestgage greift'
+          : n + ' Kinder × ' + formatEuroDecimal(staffelPreis);
 
-        if (elGroup) elGroup.textContent = gruppenpreis.toLocaleString('de-DE') + ' €';
-        if (elGroupSub) {
-          elGroupSub.textContent = istZweiVorstellungen
-            ? 'Rechnungsbetrag gesamt: ' + gesamtpreis.toLocaleString('de-DE') + ' €'
-            : 'Rechnungsbetrag gesamt';
-        }
+        document.getElementById('row-surcharge').textContent = istZweiVorstellungen
+          ? '+ ' + aufschlag.toLocaleString('de-DE') + ' €'
+          : '0 €';
+        document.getElementById('row-surcharge-sub').textContent = istZweiVorstellungen
+          ? aufschlagLabel
+          : '1 Vorstellung';
 
-        if (elSurcharge) {
-          elSurcharge.textContent = istZweiVorstellungen ? '+ ' + aufschlag.toLocaleString('de-DE') + ' €' : '—';
-        }
-        if (elSurchargeSub) {
-          elSurchargeSub.textContent = istZweiVorstellungen ? aufschlagLabel : '1 Vorstellung';
-        }
-
-        if (elDetail) {
-          if (istZweiVorstellungen) {
-            elDetail.textContent = 'Rechnungsbetrag gesamt: ' + gesamtpreis.toLocaleString('de-DE') + ' € · Theoretischer Aufschlag-Anteil bei Umlage auf ' + n + ' Kinder: ca. ' + formatEuroDecimal(aufschlagProKindGerundet) + ' / Kind.';
-            elDetail.classList.remove('hidden');
-          } else {
-            elDetail.textContent = '';
-            elDetail.classList.add('hidden');
-          }
-        }
-
-        if (elNote) {
-          elNote.textContent = istZweiVorstellungen
-            ? '2 Vorstellungen (' + aufschlagLabel + '). Wie die Schule den Aufschlag intern verteilt oder fördert, entscheidet die Schule.'
-            : '1 Vorstellung · Staffelpreis ab 7,00 € (Solo) bzw. 12,00 € (Zauberflöte) mit Mengenrabatt nach Gruppengröße.';
-        }
+        document.getElementById('receipt-total').textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
+        document.getElementById('receipt-note').textContent = istZweiVorstellungen
+          ? '2 Vorstellungen · Theoretischer Aufschlag-Anteil bei Umlage auf ' + n + ' Kinder: ca. ' + formatEuroDecimal(aufschlagProKindGerundet) + ' / Kind.'
+          : '1 Vorstellung · inkl. Mengenrabatt nach Gruppengröße.';
 
         document.getElementById('calc-price-input').value = gesamtpreis + ' EUR';
         document.getElementById('calc-gruppenpreis-input').value = gruppenpreis + ' EUR';
