@@ -561,7 +561,6 @@
       color: #4D2607;
     }
 
-    /* Zweigeteilte Honorarübersicht */
     .price-split {
       display: grid;
       grid-template-columns: 1fr;
@@ -1179,12 +1178,9 @@
           aufschlagPflicht: 200,
           aufschlagFreiwillig: 250,
           staffel: [
-            { bis: 180, preis: 7.00 },
-            { bis: 220, preis: 6.80 },
-            { bis: 250, preis: 6.60 },
-            { bis: 300, preis: 6.40 },
-            { bis: 360, preis: 6.20 },
-            { bis: 500, preis: 6.00 }
+            { bis: 250, preis: 7.00 },
+            { bis: 360, preis: 6.70 },
+            { bis: 500, preis: 6.50 }
           ]
         },
         zf: {
@@ -1193,12 +1189,9 @@
           aufschlagPflicht: 400,
           aufschlagFreiwillig: 500,
           staffel: [
-            { bis: 180, preis: 12.00 },
-            { bis: 220, preis: 11.70 },
-            { bis: 250, preis: 11.40 },
-            { bis: 300, preis: 11.10 },
-            { bis: 360, preis: 10.80 },
-            { bis: 500, preis: 10.50 }
+            { bis: 250, preis: 12.00 },
+            { bis: 360, preis: 11.60 },
+            { bis: 500, preis: 11.20 }
           ]
         }
       };
@@ -1380,7 +1373,7 @@
         document.getElementById('receipt-total').textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
         document.getElementById('receipt-note').textContent = istZweiVorstellungen
           ? '2 Vorstellungen · Theoretischer Aufschlag-Anteil bei Umlage auf ' + n + ' Kinder: ca. ' + formatEuroDecimal(aufschlagProKindGerundet) + ' / Kind.'
-          : '1 Vorstellung · inkl. Mengenrabatt nach Gruppengröße.';
+          : '1 Vorstellung · voller Grundpreis bis 250 Kinder.';
 
         document.getElementById('calc-price-input').value = gesamtpreis + ' EUR';
         document.getElementById('calc-gruppenpreis-input').value = gruppenpreis + ' EUR';
