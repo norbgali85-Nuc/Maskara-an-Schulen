@@ -539,6 +539,17 @@
       cursor: pointer;
     }
 
+    .hinweis {
+      margin-bottom: 0.75rem;
+      padding: 0.65rem 0.85rem;
+      background: #FFF3D6;
+      border-left: 4px solid var(--orange-main);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #4D2607;
+    }
+
     .price-card {
       background: var(--orange-main);
       color: var(--white);
@@ -547,10 +558,41 @@
       margin: 0.95rem 0;
     }
     .price-card-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 0.22rem; }
-    .price-display { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+    .price-display { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
     .price-amount { font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
     .price-per-child { font-size: 0.85rem; color: rgba(255, 255, 255, 0.95); }
-    .price-includes { font-size: 0.77rem; color: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 0.42rem; margin-top: 0.42rem; }
+    .price-detail { font-size: 0.82rem; color: var(--gold-soft); font-weight: 600; margin-top: 0.35rem; }
+    .price-includes { font-size: 0.77rem; color: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 0.42rem; margin-top: 0.48rem; line-height: 1.45; }
+
+    .umlage-box {
+      background: var(--sand);
+      border: 1px solid #DCD6C9;
+      border-radius: 10px;
+      padding: 0.7rem 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+    .umlage-toggle {
+      display: flex !important;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0 !important;
+      font-size: 0.83rem !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+    }
+    .umlage-toggle input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      accent-color: var(--orange-main);
+      flex-shrink: 0;
+    }
+    .umlage-hint {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+      line-height: 1.4;
+    }
 
     .checkbox-group {
       display: flex;
@@ -706,8 +748,8 @@
             <img src="Info-Za.webp" alt="Die Zauberflöte">
           </div>
           <h3 class="slide-title">Die Zauberflöte</h3>
-          <span class="trio-note">Trio-Inszenierung</span>
-          <div class="slide-meta">6 × 8 m, Höhe 4,5 m</div>
+          <span class="trio-note">Trio-Inszenierung · Vorschule bis Oberstufe</span>
+          <div class="slide-meta">6 × 8 m, Höhe 4,5 m · 1× 230V</div>
           <p class="slide-desc">Mozarts Werk mit Masken, Musik und Gesang – drei frühere Knabenchor-Sänger lassen die Geschichte lebendig werden.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="zauberfloete" data-pick-title="Die Zauberflöte">Stück übernehmen</a>
         </article>
@@ -718,7 +760,7 @@
             <img src="Info-G.webp" alt="Das Glückskind">
           </div>
           <h3 class="slide-title">Das Glückskind</h3>
-          <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Nach „Der Teufel mit den 3 goldenen Haaren“: Ein Glückskind geht trotz aller Hindernisse seinen Weg und findet Hilfe.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Glückskind">Stück übernehmen</a>
         </article>
@@ -728,7 +770,7 @@
             <img src="Info-HZ.webp" alt="Zottelhaube">
           </div>
           <h3 class="slide-title">Zottelhaube</h3>
-          <div class="slide-meta">ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m, Höhe 4 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Norwegisches Volksmärchen: Zottelhaube segelt ins Land der Trollweiber, um ihre Schwester Goldhaar zu retten.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Zottelhaube">Stück übernehmen</a>
         </article>
@@ -738,7 +780,7 @@
             <img src="Info-V.webp" alt="Der goldene Vogel">
           </div>
           <h3 class="slide-title">Der goldene Vogel</h3>
-          <div class="slide-meta">ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Grimms Märchen: Der jüngste Sohn sucht den goldenen Vogel – und bekommt klugen Rat von einem Fuchs.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Der goldene Vogel">Stück übernehmen</a>
         </article>
@@ -748,7 +790,7 @@
             <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
           </div>
           <h3 class="slide-title">Die Prinzessin auf dem Baum</h3>
-          <div class="slide-meta">ca. 7 × 5 m, Höhe 4 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 4 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Ein Schweinehirt steigt auf einen himmelhohen Baum und befreit mit Hilfe wilder Tiere eine verwünschte Prinzessin.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Die Prinzessin auf dem Baum">Stück übernehmen</a>
         </article>
@@ -758,7 +800,7 @@
             <img src="Info-Es.webp" alt="Das Eselein">
           </div>
           <h3 class="slide-title">Das Eselein</h3>
-          <div class="slide-meta">ca. 6 × 4 m</div>
+          <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Ein lautespielender Königssohn zieht in die Welt hinaus, streift die Eselshaut ab und findet sein Glück.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Eselein">Stück übernehmen</a>
         </article>
@@ -768,7 +810,7 @@
             <img src="Info-K.webp" alt="Die Kristallkugel">
           </div>
           <h3 class="slide-title">Die Kristallkugel</h3>
-          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Im Schloss von der goldenen Sonne stellt sich der jüngste Sohn den Aufgaben und erlöst alle mit der Kristallkugel.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Die Kristallkugel">Stück übernehmen</a>
         </article>
@@ -778,7 +820,7 @@
             <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
           </div>
           <h3 class="slide-title">Das Wasser des Lebens</h3>
-          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
+          <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Für den kranken Vater sucht der jüngste Sohn das Wasser des Lebens – ein Zwerg hilft ihm auf dem Weg.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Das Wasser des Lebens">Stück übernehmen</a>
         </article>
@@ -788,7 +830,7 @@
             <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin">
           </div>
           <h3 class="slide-title">Der faule Lars &amp; die Prinzessin</h3>
-          <div class="slide-meta">ca. 7 × 4 m</div>
+          <div class="slide-meta">ca. 7 × 4 m, Höhe 3 m · Vorschule–4. Kl. · 1× 230V</div>
           <p class="slide-desc">Musikalisches Märchen: Mit Hilfe eines Frosches und eigener Wunschkraft wächst Lars über sich hinaus.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück übernehmen</a>
         </article>
@@ -814,6 +856,7 @@
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
+          <input type="hidden" id="calc-aufschlag-modus-input" name="aufschlag_darstellung" value="separat">
           <input type="hidden" id="stueck" name="stueck" value="">
           <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
@@ -826,21 +869,33 @@
           <div class="form-group">
             <label for="vorstellungen">Anzahl Vorstellungen</label>
             <select id="vorstellungen" name="vorstellungen">
-              <option value="1">1 Vorstellung</option>
+              <option value="1">1 Vorstellung (bis 250 Kinder)</option>
               <option value="2">2 Vorstellungen (am selben Tag)</option>
             </select>
           </div>
 
-          <p class="hinweis hidden" id="hinweis"></p>
+          <div class="umlage-box hidden" id="umlage-box">
+            <label class="umlage-toggle">
+              <input type="checkbox" id="aufschlag-umlegen">
+              <span>Aufschlag für 2. Aufführung auf alle Kinder umlegen</span>
+            </label>
+            <p class="umlage-hint">
+              Standardmäßig wird der Aufschlag für die 2. Aufführung offen ausgewiesen (z. B. zur Übernahme durch Förderverein, Elternbeirat oder Gemeinde/Schulträger). Bei aktiver Umlage verteilt sich der Aufschlag auf alle Kinder – abgerechnet wird stets als eine Gesamtposition.
+            </p>
+          </div>
+
+          <div class="hinweis hidden" id="hinweis"></div>
+
           <div class="price-card">
-            <div class="price-card-title">Honorarübersicht</div>
+            <div class="price-card-title">Honorarübersicht (Gesamtpreis in einer Position)</div>
             <div class="price-display">
               <span class="price-amount" id="price-val">— €</span>
               <span class="price-per-child" id="price-per-child"></span>
             </div>
+            <div class="price-detail hidden" id="price-detail"></div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Erst ein Stück auswählen und Kinderzahl eingeben</span>
-              Festpreis inkl. Anfahrt, Übernachtung, Technik &amp; Spesen · Steuerfrei nach § 4 Nr. 20a UStG · Schuljahr 2026/27.
+              All-In inkl. Anfahrt, Übernachtung, Technik (nur 1× 230V-Steckdose nötig) &amp; Spesen · Steuerfrei nach § 4 Nr. 20 Buchst. a UStG · Vereinbarte Preise sind im Nachgang nicht mehr verhandelbar · Schuljahr 2026/27.
             </div>
           </div>
 
@@ -1009,16 +1064,35 @@
 
   <script>
     (function () {
-      var PREISE = {
-        eine: {
-          solo: [[149,1000],[179,1180],[209,1390],[239,1600],[269,1810]],
-          zf:   [[149,1670],[179,2030],[209,2390],[239,2750],[269,3110]]
+      var PREIS_REGELN = {
+        solo: {
+          mindestgage: 1000,
+          startPreis: 7.00,
+          aufschlagPflicht: 200,
+          aufschlagFreiwillig: 250,
+          staffel: [
+            { bis: 180, preis: 7.00 },
+            { bis: 220, preis: 6.80 },
+            { bis: 250, preis: 6.60 },
+            { bis: 300, preis: 6.40 },
+            { bis: 360, preis: 6.20 },
+            { bis: 500, preis: 6.00 }
+          ]
         },
-        zwei: {
-          solo: [[269,2010],[299,2220],[329,2430],[359,2640],[389,2850],[419,3060],[449,3270]],
-          zf:   [[269,3510],[299,3870],[329,4230],[359,4590],[389,4950],[419,5310],[449,5670]]
-        },
-        pauschaleZwei: { solo: 1810, zf: 3110 }
+        zf: {
+          mindestgage: 1700,
+          startPreis: 12.00,
+          aufschlagPflicht: 400,
+          aufschlagFreiwillig: 500,
+          staffel: [
+            { bis: 180, preis: 12.00 },
+            { bis: 220, preis: 11.70 },
+            { bis: 250, preis: 11.40 },
+            { bis: 300, preis: 11.10 },
+            { bis: 360, preis: 10.80 },
+            { bis: 500, preis: 10.50 }
+          ]
+        }
       };
 
       var navSlot = document.getElementById('nav-slot');
@@ -1070,20 +1144,24 @@
         if (fr) fr.classList.toggle('hidden', isAnfrage);
       }
 
-      function stufe(tabelle, n) {
-        var von = 1;
-        for (var i = 0; i < tabelle.length; i++) {
-          if (n <= tabelle[i][0]) return { preis: tabelle[i][1], von: von, bis: tabelle[i][0] };
-          von = tabelle[i][0] + 1;
+      function getEinzelpreis(regel, n) {
+        for (var i = 0; i < regel.staffel.length; i++) {
+          if (n <= regel.staffel[i].bis) {
+            return regel.staffel[i].preis;
+          }
         }
-        return null;
+        return regel.staffel[regel.staffel.length - 1].preis;
       }
 
       function calculate() {
         var kinderEl = document.getElementById('kinder');
         var stueckEl = document.getElementById('stueck');
         var sel = document.getElementById('vorstellungen');
+        var umlageBox = document.getElementById('umlage-box');
+        var umlageChk = document.getElementById('aufschlag-umlegen');
+        var inUmlageModus = document.getElementById('calc-aufschlag-modus-input');
         var priceVal = document.getElementById('price-val');
+        var detailEl = document.getElementById('price-detail');
         var note = document.getElementById('price-note');
         var inPreis = document.getElementById('calc-price-input');
         var inStufe = document.getElementById('calc-stufe-input');
@@ -1094,9 +1172,17 @@
 
         var selectedType = stueckEl ? stueckEl.value : '';
         var n = parseInt(kinderEl.value, 10) || 0;
+        var umlegen = Boolean(umlageChk && umlageChk.checked);
+        if (inUmlageModus) inUmlageModus.value = umlegen ? 'auf_alle_kinder_umgelegt' : 'separat_ausgewiesen';
+
         if (hinweis) hinweis.classList.add('hidden');
+        if (detailEl) {
+          detailEl.textContent = '';
+          detailEl.classList.add('hidden');
+        }
 
         if (!selectedType) {
+          if (umlageBox) umlageBox.classList.add('hidden');
           priceVal.textContent = '— €';
           if (perKind) perKind.textContent = '';
           if (inPerKind) inPerKind.value = '';
@@ -1106,10 +1192,10 @@
           return;
         }
 
-        var mode = selectedType === 'zauberfloete' ? 'zf' : 'solo';
-        var preis = null, text = '', stufeTxt = '';
+        var regel = selectedType === 'zauberfloete' ? PREIS_REGELN.zf : PREIS_REGELN.solo;
 
         if (n <= 0) {
+          if (umlageBox) umlageBox.classList.add('hidden');
           priceVal.textContent = '— €';
           if (perKind) perKind.textContent = '';
           if (inPerKind) inPerKind.value = '';
@@ -1118,44 +1204,98 @@
           if (inStufe) inStufe.value = '';
           return;
         }
-        if (n >= 450) {
+
+        if (n >= 501) {
+          if (umlageBox) umlageBox.classList.add('hidden');
           priceVal.textContent = 'Auf Anfrage';
           if (perKind) perKind.textContent = '';
           if (inPerKind) inPerKind.value = '';
-          if (note) note.textContent = 'Ab 450 Kindern erstellen wir ein persönliches Angebot.';
+          if (note) note.textContent = 'Ab 501 Kindern erstellen wir ein persönliches Angebot.';
           if (inPreis) inPreis.value = 'Auf Anfrage';
-          if (inStufe) inStufe.value = 'ab 450';
+          if (inStufe) inStufe.value = 'ab 501';
           return;
         }
-        if (n > 269 && sel && sel.value === '1') {
+
+        var pflichtZwei = n >= 251;
+        var optOne = sel ? sel.querySelector('option[value="1"]') : null;
+        if (optOne) {
+          optOne.disabled = pflichtZwei;
+          optOne.textContent = pflichtZwei ? '1 Vorstellung (ab 251 Kindern nicht möglich)' : '1 Vorstellung (bis 250 Kinder)';
+        }
+
+        if (pflichtZwei && sel && sel.value !== '2') {
           sel.value = '2';
           if (hinweis) {
-            hinweis.textContent = 'Ab 270 Kindern zwei Vorstellungen – automatisch umgestellt.';
+            hinweis.textContent = 'Ab 251 Kindern sind automatisch 2 Vorstellungen vorgesehen.';
             hinweis.classList.remove('hidden');
           }
         }
+
         var v = sel ? parseInt(sel.value, 10) : 1;
-        if (v === 1) {
-          var s1 = stufe(PREISE.eine[mode], n);
-          preis = s1.preis;
-          stufeTxt = (s1.von === 1 ? 'bis ' + s1.bis : s1.von + '–' + s1.bis) + ' Kinder, eine Vorstellung';
-        } else if (n < 240) {
-          preis = PREISE.pauschaleZwei[mode];
-          stufeTxt = 'Festpauschale zwei Vorstellungen (unter 240 Kinder)';
-          text = 'Festpauschale für zwei Vorstellungen unter 240 Kindern';
-        } else {
-          var s2 = stufe(PREISE.zwei[mode], n);
-          preis = s2.preis;
-          stufeTxt = s2.von + '–' + s2.bis + ' Kinder, zwei Vorstellungen';
+        var istZweiVorstellungen = pflichtZwei || v === 2;
+        if (umlageBox) {
+          umlageBox.classList.toggle('hidden', !istZweiVorstellungen);
         }
 
-        var pk = (Math.round(preis / n * 10) / 10).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        if (perKind) perKind.textContent = '(ca. ' + pk + ' € pro Kind)';
-        if (inPerKind) inPerKind.value = pk + ' EUR';
-        priceVal.textContent = preis.toLocaleString('de-DE') + ' €';
-        if (note) note.textContent = text;
-        if (inPreis) inPreis.value = preis + ' EUR';
-        if (inStufe) inStufe.value = stufeTxt;
+        var einzelpreis = getEinzelpreis(regel, n);
+        var basisGerundet = Math.round(n * einzelpreis);
+        var grundpreis = Math.max(regel.mindestgage, basisGerundet);
+        var nutzteMindestgage = basisGerundet < regel.mindestgage;
+
+        var aufschlag = 0;
+        var aufschlagLabel = '';
+        if (istZweiVorstellungen) {
+          if (pflichtZwei) {
+            aufschlag = regel.aufschlagPflicht;
+            aufschlagLabel = 'Pflicht ab 251 Kindern';
+          } else {
+            aufschlag = regel.aufschlagFreiwillig;
+            aufschlagLabel = 'freiwillig bis 250 Kinder';
+          }
+        }
+
+        var gesamtpreis = grundpreis + aufschlag;
+        var schnittProKind = Math.round(gesamtpreis / n);
+
+        priceVal.textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
+        if (perKind) {
+          perKind.textContent = '(ca. ' + schnittProKind.toLocaleString('de-DE') + ' € pro Kind · Staffel ' + einzelpreis.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €/Kind)';
+        }
+        if (inPerKind) {
+          inPerKind.value = schnittProKind + ' EUR';
+        }
+
+        if (!istZweiVorstellungen) {
+          if (note) {
+            note.textContent = nutzteMindestgage
+              ? '1 Vorstellung · Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' € (' + n + ' × ' + einzelpreis.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' € = ' + basisGerundet.toLocaleString('de-DE') + ' €).'
+              : '1 Vorstellung · ' + n + ' Kinder × ' + einzelpreis.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' € (auf ganze Euro gerundet).';
+          }
+          if (inStufe) {
+            inStufe.value = (nutzteMindestgage ? 'Mindestgage ' : 'Staffel ' + einzelpreis.toFixed(2) + ' € ') + '– 1 Vorstellung';
+          }
+        } else {
+          if (detailEl) {
+            if (umlegen) {
+              detailEl.textContent = 'Aufschlag für 2. Aufführung (+ ' + aufschlag.toLocaleString('de-DE') + ' €, ' + aufschlagLabel + ') auf alle ' + n + ' Kinder umgelegt → gesamt ' + gesamtpreis.toLocaleString('de-DE') + ' €.';
+            } else {
+              detailEl.textContent = 'Grundpreis ' + grundpreis.toLocaleString('de-DE') + ' € + Aufschlag 2. Aufführung ' + aufschlag.toLocaleString('de-DE') + ' € (' + aufschlagLabel + ') = ' + gesamtpreis.toLocaleString('de-DE') + ' €.';
+            }
+            detailEl.classList.remove('hidden');
+          }
+          if (note) {
+            note.textContent = umlegen
+              ? '2 Vorstellungen · Aufschlag in den Gesamtpreis eingerechnet (gerne auch über Förderverein, Elternbeirat oder Gemeinde/Schulträger finanzierbar).'
+              : '2 Vorstellungen · Aufschlag offen ausgewiesen (ideal für Übernahme durch Förderverein, Elternbeirat oder Gemeinde/Schulträger).';
+          }
+          if (inStufe) {
+            inStufe.value = '2 Vorstellungen (' + aufschlagLabel + ', +' + aufschlag + ' €, ' + (umlegen ? 'umgelegt' : 'separat') + ')';
+          }
+        }
+
+        if (inPreis) {
+          inPreis.value = gesamtpreis + ' EUR';
+        }
       }
 
       function openLightbox(src, title) {
@@ -1248,7 +1388,7 @@
       });
 
       document.addEventListener('change', function (e) {
-        if (e.target && e.target.id === 'vorstellungen') {
+        if (e.target && (e.target.id === 'vorstellungen' || e.target.id === 'aufschlag-umlegen')) {
           calculate();
         }
       });
