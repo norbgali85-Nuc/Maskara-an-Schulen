@@ -555,38 +555,49 @@
       color: var(--white);
       border-radius: 12px;
       padding: 0.95rem 1.1rem;
-      margin: 0.95rem 0 0.65rem;
+      margin: 0.95rem 0;
     }
-    .price-card-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 0.22rem; }
-    .price-display { display: flex; align-items: baseline; gap: 0.55rem; flex-wrap: wrap; }
-    .price-amount { font-family: 'Cinzel', serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
-    .price-per-child { font-size: 0.85rem; color: rgba(255, 255, 255, 0.95); }
-    .price-detail { font-size: 0.82rem; color: var(--gold-soft); font-weight: 600; margin-top: 0.35rem; }
-    .price-includes { font-size: 0.77rem; color: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 0.42rem; margin-top: 0.48rem; line-height: 1.45; }
+    .price-card-title { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; color: var(--gold-soft); text-transform: uppercase; margin-bottom: 0.45rem; }
 
-    .umlage-box {
-      background: var(--sand);
-      border: 1px solid #DCD6C9;
-      border-radius: 10px;
-      padding: 0.6rem 0.8rem;
-      margin-bottom: 0.9rem;
+    .price-tri-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.55rem 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
     }
-    .umlage-toggle {
-      display: flex !important;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0 !important;
-      font-size: 0.84rem !important;
-      font-weight: 700 !important;
-      cursor: pointer;
+    @media (min-width: 640px) {
+      .price-tri-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .price-tri-grid .price-col:not(:last-child) {
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+        padding-right: 0.85rem;
+      }
     }
-    .umlage-toggle input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      min-height: 18px;
-      accent-color: var(--orange-main);
-      flex-shrink: 0;
+
+    .price-col-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      margin-bottom: 0.15rem;
     }
+    .price-col-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .price-col-sub {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 0.15rem;
+    }
+
+    .price-detail { font-size: 0.8rem; color: var(--gold-soft); font-weight: 600; margin-top: 0.45rem; }
+    .price-includes { font-size: 0.76rem; color: rgba(255, 255, 255, 0.92); border-top: 1px solid rgba(255, 255, 255, 0.22); padding-top: 0.45rem; margin-top: 0.48rem; line-height: 1.45; }
 
     .checkbox-group {
       display: flex;
@@ -848,9 +859,10 @@
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
           <input type="hidden" name="form-name" value="termin-anfrage">
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
+          <input type="hidden" id="calc-gruppenpreis-input" name="gruppenpreis" value="">
+          <input type="hidden" id="calc-aufschlag-input" name="aufschlag_zweite_vorstellung" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
-          <input type="hidden" id="calc-aufschlag-modus-input" name="aufschlag_darstellung" value="separat">
           <input type="hidden" id="stueck" name="stueck" value="">
           <input type="hidden" id="stueck-titel-input" name="stueck_titel" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
@@ -871,23 +883,29 @@
           <div class="hinweis hidden" id="hinweis"></div>
 
           <div class="price-card">
-            <div class="price-card-title">Honorarübersicht (Gesamtpreis in einer Position)</div>
-            <div class="price-display">
-              <span class="price-amount" id="price-val">— €</span>
-              <span class="price-per-child" id="price-per-child"></span>
+            <div class="price-card-title">Honorarübersicht (Rechnung über Gesamtbetrag per Überweisung)</div>
+            <div class="price-tri-grid">
+              <div class="price-col">
+                <div class="price-col-label">Preis / Kind</div>
+                <div class="price-col-val" id="col-per-child">— €</div>
+                <div class="price-col-sub" id="col-per-child-sub">auf 10 Cent gerundet</div>
+              </div>
+              <div class="price-col">
+                <div class="price-col-label">Gruppenpreis</div>
+                <div class="price-col-val" id="col-group-price">— €</div>
+                <div class="price-col-sub" id="col-group-sub">Kinder × Staffel / Mindestgage</div>
+              </div>
+              <div class="price-col">
+                <div class="price-col-label">Aufschlag 2. Vorst.</div>
+                <div class="price-col-val" id="col-surcharge">—</div>
+                <div class="price-col-sub" id="col-surcharge-sub">nur bei 2 Vorstellungen</div>
+              </div>
             </div>
             <div class="price-detail hidden" id="price-detail"></div>
             <div class="price-includes">
               <span id="price-note" style="display:block">Erst ein Stück auswählen und Kinderzahl eingeben</span>
-              All-In inkl. Anfahrt, Übernachtung, Technik (nur 1× 230V-Steckdose nötig) &amp; Spesen · Steuerfrei nach § 4 Nr. 20 Buchst. a UStG · Vereinbarte Preise sind im Nachgang nicht mehr verhandelbar · Schuljahr 2026/27.
+              Abrechnung per Rechnung (Überweisung); kein Einzeln-Kassieren vor Ort · Barzahlung nur nach vorheriger Absprache · All-In inkl. Anfahrt, Übernachtung, Technik (1× 230V) &amp; Spesen · Steuerfrei nach § 4 Nr. 20 Buchst. a UStG · Vereinbarte Preise im Nachgang nicht verhandelbar · Schuljahr 2026/27.
             </div>
-          </div>
-
-          <div class="umlage-box hidden" id="umlage-box">
-            <label class="umlage-toggle">
-              <input type="checkbox" id="aufschlag-umlegen">
-              <span>Aufschlag für 2. Aufführung auf alle Kinder umlegen</span>
-            </label>
           </div>
 
           <div class="form-group">
@@ -1144,66 +1162,87 @@
         return regel.staffel[regel.staffel.length - 1].preis;
       }
 
-      function calculate() {
-        var kinderEl = document.getElementById('kinder');
-        var stueckEl = document.getElementById('stueck');
-        var sel = document.getElementById('vorstellungen');
-        var umlageBox = document.getElementById('umlage-box');
-        var umlageChk = document.getElementById('aufschlag-umlegen');
-        var inUmlageModus = document.getElementById('calc-aufschlag-modus-input');
-        var priceVal = document.getElementById('price-val');
+      function roundToTenCents(amount) {
+        return Math.round(amount * 10) / 10;
+      }
+
+      function formatEuroDecimal(val) {
+        return val.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      }
+
+      function resetTriDisplay(noteText, stufeText) {
+        var colPerChild = document.getElementById('col-per-child');
+        var colPerChildSub = document.getElementById('col-per-child-sub');
+        var colGroup = document.getElementById('col-group-price');
+        var colGroupSub = document.getElementById('col-group-sub');
+        var colSurcharge = document.getElementById('col-surcharge');
+        var colSurchargeSub = document.getElementById('col-surcharge-sub');
         var detailEl = document.getElementById('price-detail');
         var note = document.getElementById('price-note');
         var inPreis = document.getElementById('calc-price-input');
+        var inGruppenpreis = document.getElementById('calc-gruppenpreis-input');
+        var inAufschlag = document.getElementById('calc-aufschlag-input');
         var inStufe = document.getElementById('calc-stufe-input');
-        var perKind = document.getElementById('price-per-child');
         var inPerKind = document.getElementById('calc-perkind-input');
-        var hinweis = document.getElementById('hinweis');
-        if (!kinderEl || !priceVal) return;
 
-        var selectedType = stueckEl ? stueckEl.value : '';
-        var n = parseInt(kinderEl.value, 10) || 0;
-        var umlegen = Boolean(umlageChk && umlageChk.checked);
-        if (inUmlageModus) inUmlageModus.value = umlegen ? 'auf_alle_kinder_umgelegt' : 'separat_ausgewiesen';
-
-        if (hinweis) hinweis.classList.add('hidden');
+        if (colPerChild) colPerChild.textContent = '— €';
+        if (colPerChildSub) colPerChildSub.textContent = 'auf 10 Cent gerundet';
+        if (colGroup) colGroup.textContent = '— €';
+        if (colGroupSub) colGroupSub.textContent = 'Kinder × Staffel / Mindestgage';
+        if (colSurcharge) colSurcharge.textContent = '—';
+        if (colSurchargeSub) colSurchargeSub.textContent = 'nur bei 2 Vorstellungen';
         if (detailEl) {
           detailEl.textContent = '';
           detailEl.classList.add('hidden');
         }
+        if (note) note.textContent = noteText;
+        if (inPreis) inPreis.value = '';
+        if (inGruppenpreis) inGruppenpreis.value = '';
+        if (inAufschlag) inAufschlag.value = '';
+        if (inStufe) inStufe.value = stufeText || '';
+        if (inPerKind) inPerKind.value = '';
+      }
+
+      function calculate() {
+        var kinderEl = document.getElementById('kinder');
+        var stueckEl = document.getElementById('stueck');
+        var sel = document.getElementById('vorstellungen');
+        var hinweis = document.getElementById('hinweis');
+        if (!kinderEl) return;
+
+        var selectedType = stueckEl ? stueckEl.value : '';
+        var n = parseInt(kinderEl.value, 10) || 0;
+
+        if (hinweis) hinweis.classList.add('hidden');
 
         if (!selectedType) {
-          if (umlageBox) umlageBox.classList.add('hidden');
-          priceVal.textContent = '— €';
-          if (perKind) perKind.textContent = '';
-          if (inPerKind) inPerKind.value = '';
-          if (note) note.textContent = 'Bitte zuerst oben ein Stück auswählen.';
-          if (inPreis) inPreis.value = '';
-          if (inStufe) inStufe.value = '';
+          resetTriDisplay('Erst ein Stück auswählen und Kinderzahl eingeben', '');
           return;
         }
 
         var regel = selectedType === 'zauberfloete' ? PREIS_REGELN.zf : PREIS_REGELN.solo;
 
         if (n <= 0) {
-          if (umlageBox) umlageBox.classList.add('hidden');
-          priceVal.textContent = '— €';
-          if (perKind) perKind.textContent = '';
-          if (inPerKind) inPerKind.value = '';
-          if (note) note.textContent = 'Kinderzahl eingeben';
-          if (inPreis) inPreis.value = '';
-          if (inStufe) inStufe.value = '';
+          resetTriDisplay('Kinderzahl eingeben', '');
           return;
         }
 
         if (n >= 501) {
-          if (umlageBox) umlageBox.classList.add('hidden');
-          priceVal.textContent = 'Auf Anfrage';
-          if (perKind) perKind.textContent = '';
-          if (inPerKind) inPerKind.value = '';
+          var colPerChild = document.getElementById('col-per-child');
+          var colGroup = document.getElementById('col-group-price');
+          var colSurcharge = document.getElementById('col-surcharge');
+          var detailEl = document.getElementById('price-detail');
+          var note = document.getElementById('price-note');
+          if (colPerChild) colPerChild.textContent = 'Auf Anfrage';
+          if (colGroup) colGroup.textContent = 'Auf Anfrage';
+          if (colSurcharge) colSurcharge.textContent = '—';
+          if (detailEl) {
+            detailEl.textContent = '';
+            detailEl.classList.add('hidden');
+          }
           if (note) note.textContent = 'Ab 501 Kindern auf Anfrage.';
-          if (inPreis) inPreis.value = 'Auf Anfrage';
-          if (inStufe) inStufe.value = 'ab 501';
+          document.getElementById('calc-price-input').value = 'Auf Anfrage';
+          document.getElementById('calc-stufe-input').value = 'ab 501';
           return;
         }
 
@@ -1224,13 +1263,10 @@
 
         var v = sel ? parseInt(sel.value, 10) : 1;
         var istZweiVorstellungen = pflichtZwei || v === 2;
-        if (umlageBox) {
-          umlageBox.classList.toggle('hidden', !istZweiVorstellungen);
-        }
 
-        var einzelpreis = getEinzelpreis(regel, n);
-        var basisGerundet = Math.round(n * einzelpreis);
-        var grundpreis = Math.max(regel.mindestgage, basisGerundet);
+        var staffelPreis = getEinzelpreis(regel, n);
+        var basisGerundet = Math.round(n * staffelPreis);
+        var gruppenpreis = Math.max(regel.mindestgage, basisGerundet);
         var nutzteMindestgage = basisGerundet < regel.mindestgage;
 
         var aufschlag = 0;
@@ -1245,46 +1281,63 @@
           }
         }
 
-        var gesamtpreis = grundpreis + aufschlag;
-        var schnittProKind = Math.round(gesamtpreis / n);
+        var gesamtpreis = gruppenpreis + aufschlag;
+        var preisProKindGerundet = roundToTenCents(gruppenpreis / n);
+        var aufschlagProKindGerundet = roundToTenCents(aufschlag / n);
 
-        priceVal.textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
-        if (perKind) {
-          perKind.textContent = '(ca. ' + schnittProKind.toLocaleString('de-DE') + ' € pro Kind · Staffel ' + einzelpreis.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €/Kind)';
-        }
-        if (inPerKind) {
-          inPerKind.value = schnittProKind + ' EUR';
-        }
+        var elPerChild = document.getElementById('col-per-child');
+        var elPerChildSub = document.getElementById('col-per-child-sub');
+        var elGroup = document.getElementById('col-group-price');
+        var elGroupSub = document.getElementById('col-group-sub');
+        var elSurcharge = document.getElementById('col-surcharge');
+        var elSurchargeSub = document.getElementById('col-surcharge-sub');
+        var elDetail = document.getElementById('price-detail');
+        var elNote = document.getElementById('price-note');
 
-        if (!istZweiVorstellungen) {
-          if (note) {
-            note.textContent = nutzteMindestgage
-              ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €.'
-              : n + ' Kinder × ' + einzelpreis.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' € (auf ganze Euro gerundet).';
-          }
-          if (inStufe) {
-            inStufe.value = (nutzteMindestgage ? 'Mindestgage ' : 'Staffel ' + einzelpreis.toFixed(2) + ' € ') + '– 1 Vorstellung';
-          }
-        } else {
-          if (detailEl) {
-            if (umlegen) {
-              detailEl.textContent = 'Aufschlag 2. Aufführung (+ ' + aufschlag.toLocaleString('de-DE') + ' €, ' + aufschlagLabel + ') auf alle Kinder umgelegt.';
-            } else {
-              detailEl.textContent = 'Grundpreis ' + grundpreis.toLocaleString('de-DE') + ' € + Aufschlag 2. Aufführung ' + aufschlag.toLocaleString('de-DE') + ' € (' + aufschlagLabel + ').';
-            }
-            detailEl.classList.remove('hidden');
-          }
-          if (note) {
-            note.textContent = '2 Vorstellungen · auch über Förderverein, Elternbeirat oder Schulträger finanzierbar.';
-          }
-          if (inStufe) {
-            inStufe.value = '2 Vorstellungen (' + aufschlagLabel + ', +' + aufschlag + ' €, ' + (umlegen ? 'umgelegt' : 'separat') + ')';
-          }
+        if (elPerChild) elPerChild.textContent = formatEuroDecimal(preisProKindGerundet);
+        if (elPerChildSub) {
+          elPerChildSub.textContent = nutzteMindestgage
+            ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
+            : 'Staffel ' + formatEuroDecimal(staffelPreis) + ' / Kind';
         }
 
-        if (inPreis) {
-          inPreis.value = gesamtpreis + ' EUR';
+        if (elGroup) elGroup.textContent = gruppenpreis.toLocaleString('de-DE') + ' €';
+        if (elGroupSub) {
+          elGroupSub.textContent = istZweiVorstellungen
+            ? 'Rechnungsbetrag gesamt: ' + gesamtpreis.toLocaleString('de-DE') + ' €'
+            : 'Rechnungsbetrag gesamt';
         }
+
+        if (elSurcharge) {
+          elSurcharge.textContent = istZweiVorstellungen ? '+ ' + aufschlag.toLocaleString('de-DE') + ' €' : '—';
+        }
+        if (elSurchargeSub) {
+          elSurchargeSub.textContent = istZweiVorstellungen ? aufschlagLabel : '1 Vorstellung';
+        }
+
+        if (elDetail) {
+          if (istZweiVorstellungen) {
+            elDetail.textContent = 'Rechnungsbetrag gesamt: ' + gesamtpreis.toLocaleString('de-DE') + ' € · Theoretischer Aufschlag-Anteil bei Umlage auf ' + n + ' Kinder: ca. ' + formatEuroDecimal(aufschlagProKindGerundet) + ' / Kind.';
+            elDetail.classList.remove('hidden');
+          } else {
+            elDetail.textContent = '';
+            elDetail.classList.add('hidden');
+          }
+        }
+
+        if (elNote) {
+          elNote.textContent = istZweiVorstellungen
+            ? '2 Vorstellungen (' + aufschlagLabel + '). Wie die Schule den Aufschlag intern verteilt oder fördert, entscheidet die Schule.'
+            : '1 Vorstellung · Staffelpreis ab 7,00 € (Solo) bzw. 12,00 € (Zauberflöte) mit Mengenrabatt nach Gruppengröße.';
+        }
+
+        document.getElementById('calc-price-input').value = gesamtpreis + ' EUR';
+        document.getElementById('calc-gruppenpreis-input').value = gruppenpreis + ' EUR';
+        document.getElementById('calc-aufschlag-input').value = (istZweiVorstellungen ? aufschlag : 0) + ' EUR';
+        document.getElementById('calc-perkind-input').value = preisProKindGerundet.toFixed(2) + ' EUR';
+        document.getElementById('calc-stufe-input').value = istZweiVorstellungen
+          ? '2 Vorstellungen (' + aufschlagLabel + ', +' + aufschlag + ' €)'
+          : (nutzteMindestgage ? 'Mindestgage' : 'Staffel ' + staffelPreis.toFixed(2) + ' €') + ' – 1 Vorstellung';
       }
 
       function openLightbox(src, title) {
@@ -1377,7 +1430,7 @@
       });
 
       document.addEventListener('change', function (e) {
-        if (e.target && (e.target.id === 'vorstellungen' || e.target.id === 'aufschlag-umlegen')) {
+        if (e.target && e.target.id === 'vorstellungen') {
           calculate();
         }
       });
