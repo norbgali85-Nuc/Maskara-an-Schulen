@@ -433,28 +433,20 @@
     }
 
     .stueck-pflicht-banner {
-      margin: 0.9rem 1rem 0;
-      padding: 0.75rem 0.95rem;
-      background: #FFF3D6;
-      border: 1.5px solid #E39B38;
-      border-left: 5px solid var(--orange-main);
-      border-radius: 10px;
-      color: #4D2607;
-      font-size: 0.88rem;
+      margin: 1rem 1rem 0;
+      color: var(--ink);
+      font-size: 0.95rem;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
     }
-    @media (min-width: 640px) { .stueck-pflicht-banner { margin: 1rem 1.6rem 0; } }
+    @media (min-width: 640px) { .stueck-pflicht-banner { margin: 1.1rem 1.6rem 0; } }
 
     .stueck-pflicht-banner a {
-      color: var(--orange-deep);
-      text-decoration: underline;
+      color: var(--ink);
+      text-decoration: none;
       font-weight: 700;
-      white-space: nowrap;
+    }
+    .stueck-pflicht-banner a:hover {
+      text-decoration: underline;
     }
 
     .tabs {
@@ -593,12 +585,12 @@
       justify-content: space-between;
     }
     .price-card-title {
-      font-size: 0.74rem;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.08rem, 2.4vw, 1.28rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
       color: var(--gold-soft);
-      text-transform: uppercase;
-      margin-bottom: 0.7rem;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
     }
 
     .receipt-lines {
@@ -961,8 +953,7 @@
         <div class="calc-head" id="calc-head"></div>
 
         <div class="stueck-pflicht-banner" id="stueck-pflicht-banner">
-          <span>1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</span>
-          <a href="#stuecke">↑ Stück auswählen</a>
+          <a href="#stuecke">1. Stück auswählen ↑</a>
         </div>
 
         <div class="tabs">
@@ -983,7 +974,7 @@
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="kinder">Anzahl der Kinder *</label>
+              <label for="kinder">2. Anzahl der Kinder *</label>
               <input type="number" id="kinder" name="kinderzahl" min="1" required>
             </div>
 
@@ -1001,7 +992,7 @@
           <div class="price-split">
             <div class="price-card">
               <div>
-                <div class="price-card-title">Unser Theatertag an der Schule</div>
+                <div class="price-card-title">3. Unser Theatertag an der Schule</div>
                 <div class="receipt-lines">
                   <div class="receipt-row">
                     <span class="receipt-label">Preis / Kind</span>
@@ -1023,39 +1014,48 @@
                   <span class="receipt-total-label">Unser Theatertag Festbetrag</span>
                   <span class="receipt-total-val" id="receipt-total">— €</span>
                 </div>
-                <div class="receipt-sub-note" id="receipt-note">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
+                <div class="receipt-sub-note" id="receipt-sub-note">Bitte oben ein Stück auswählen und die Kinderzahl eintragen.</div>
               </div>
             </div>
 
-            <aside class="price-info-box" aria-label="Hinweise zur Abrechnung">
-              <div class="info-steps">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
+            <div class="price-info-box">
+              <div class="info-steps">Wichtige Hinweise zu Ablauf &amp; Festbetrag</div>
               <ul class="info-list">
-                <li><strong>Ablauf:</strong> Am Tag der Aufführung übergibt unser Spieler Ihnen die Gesamtrechnung (im Anschluss zahlbar per Überweisung). Kein Einzelkassieren vor Ort; Barzahlung nur nach vorheriger Absprache.</li>
-                <li><strong>Leistung:</strong> Festpreispauschale berechnet aus Theaterstück, Kinderzahl und Anzahl der Aufführungen, inkl. Anfahrt, Übernachtung, Technik &amp; Spesen. Steuerfrei nach § 4 Nr. 20 Buchst. a UStG.</li>
-                <li><strong>Bindung:</strong> Vereinbarte Preise sind verbindlich und nachträglich nicht verhandelbar. Gültig ab Schuljahr 2027/28 (Preisänderungen für künftige Anfragen vorbehalten).</li>
+                <li><strong>Ablauf:</strong> Am Tag der Aufführung übergibt unser Spieler Ihnen die Gesamtrechnung (im Anschluss zahlbar per Überweisung). Kein Vorkasse-Risiko.</li>
+                <li><strong>Festbetrag:</strong> Inklusive Anfahrt, Aufbau, Spiel und Abbau – keine versteckten Zusatzkosten.</li>
+                <li><strong>2 Vorstellungen:</strong> Für größere Schulen oder getrennte Gruppen am selben Vormittag geeignet.</li>
               </ul>
-            </aside>
-          </div>
-
-          <div class="form-group">
-            <label for="schule">Schule / Einrichtung *</label>
-            <input type="text" id="schule" name="schule" required>
-          </div>
-
-          <div class="form-group">
-            <label for="ort-name">PLZ &amp; Ort *</label>
-            <input type="text" id="ort-name" name="ort" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">E-Mail *</label>
-            <input type="email" id="email" name="email" required>
+            </div>
           </div>
 
           <div class="two-col-row">
             <div class="form-group">
+              <label for="schule">Schule / Einrichtung *</label>
+              <input type="text" id="schule" name="schule" required>
+            </div>
+
+            <div class="form-group">
+              <label for="ort">PLZ &amp; Ort *</label>
+              <input type="text" id="ort" name="ort" required>
+            </div>
+          </div>
+
+          <div class="two-col-row">
+            <div class="form-group">
+              <label for="email">E-Mail *</label>
+              <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
               <label for="telefon">Telefon *</label>
               <input type="tel" id="telefon" name="telefon" required>
+            </div>
+          </div>
+
+          <div class="two-col-row">
+            <div class="form-group">
+              <label for="wunschdatum">Wunschtermin (optional)</label>
+              <input type="date" id="wunschdatum" name="wunschdatum">
             </div>
 
             <div class="form-group">
@@ -1070,21 +1070,9 @@
             </div>
           </div>
 
-          <div class="two-col-row">
-            <div class="form-group">
-              <label for="t1">Wunschtermin 1 *</label>
-              <input type="date" id="t1" name="wunschtermin_1" required>
-            </div>
-
-            <div class="form-group">
-              <label for="t2">Wunschtermin 2</label>
-              <input type="date" id="t2" name="wunschtermin_2">
-            </div>
-          </div>
-
           <div class="form-group">
             <label for="anmerkungen">Anmerkungen</label>
-            <textarea id="anmerkungen" name="besondere_anmerkungen"></textarea>
+            <textarea id="anmerkungen" name="anmerkungen"></textarea>
           </div>
 
           <div class="checkbox-group">
@@ -1103,8 +1091,8 @@
           <button type="submit" class="btn-primary" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
-        <form id="form-rueckruf" name="rueckruf-anfrage" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
-          <input type="hidden" name="form-name" value="rueckruf-anfrage">
+        <form id="form-rueckruf" name="rueckruf-anforderung" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="rueckruf-anforderung">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
@@ -1144,7 +1132,7 @@
 
           <div class="form-group">
             <label for="rr-anmerkungen">Anmerkungen</label>
-            <textarea id="rr-anmerkungen" name="besondere_anmerkungen"></textarea>
+            <textarea id="rr-anmerkungen" name="anmerkungen"></textarea>
           </div>
 
           <div class="contact-footer-note">
@@ -1172,9 +1160,9 @@
     </footer>
   </div>
 
-  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Plakat vergrößert">
     <img id="lightbox-img" src="" alt="">
-    <div class="lightbox-caption" id="lightbox-caption">Nochmal klicken zum Schließen</div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
   <div class="legal-modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
@@ -1204,33 +1192,6 @@
 
   <script>
     (function () {
-      var PREIS_REGELN = {
-        solo: {
-          mindestgage: 1000,
-          startPreis: 7.00,
-          aufschlagPflicht: 200,
-          aufschlagFreiwillig: 250,
-          staffel: [
-            { bis: 250, preis: 7.00 },
-            { bis: 360, preis: 6.70 },
-            { bis: 500, preis: 6.50 }
-          ]
-        },
-        zf: {
-          mindestgage: 1700,
-          startPreis: 12.00,
-          aufschlagPflicht: 400,
-          aufschlagFreiwillig: 500,
-          staffel: [
-            { bis: 250, preis: 12.00 },
-            { bis: 360, preis: 11.60 },
-            { bis: 500, preis: 11.20 }
-          ]
-        }
-      };
-
-      var autoSetTwoShows = false;
-
       var navSlot = document.getElementById('nav-slot');
       var navEl = document.getElementById('main-nav');
       var dockTop = 0;
@@ -1255,18 +1216,44 @@
       window.addEventListener('load', measureDock);
       measureDock();
 
-      function setSelectedStueck(title, type) {
-        var head = document.getElementById('calc-head');
-        var stueckInput = document.getElementById('stueck');
-        var titelInput = document.getElementById('stueck-titel-input');
-        var banner = document.getElementById('stueck-pflicht-banner');
-        if (head) {
-          head.innerHTML = title ? '<h2>' + title + '</h2>' : '';
-        }
-        if (stueckInput) stueckInput.value = type || '';
-        if (titelInput) titelInput.value = title || '';
-        if (banner) banner.classList.toggle('hidden', Boolean(type));
-        calculate();
+      var track = document.getElementById('slide-track');
+      var prevBtn = document.getElementById('slide-prev');
+      var nextBtn = document.getElementById('slide-next');
+      if (track && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function () {
+          track.scrollBy({ left: -320, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          track.scrollBy({ left: 320, behavior: 'smooth' });
+        });
+      }
+
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      var lbCap = document.getElementById('lightbox-caption');
+
+      function openLightbox(src, title) {
+        if (!lb || !lbImg || !lbCap) return;
+        lbImg.src = src;
+        lbImg.alt = title;
+        lbCap.textContent = title + ' – zum Schließen klicken';
+        lb.classList.remove('hidden');
+      }
+
+      function closeLightbox() {
+        if (!lb) return;
+        lb.classList.add('hidden');
+        if (lbImg) lbImg.src = '';
+      }
+
+      function openLegal() {
+        var m = document.getElementById('legal-modal');
+        if (m) m.classList.remove('hidden');
+      }
+
+      function closeLegal() {
+        var m = document.getElementById('legal-modal');
+        if (m) m.classList.add('hidden');
       }
 
       function switchTab(tabName) {
@@ -1280,264 +1267,82 @@
         if (fr) fr.classList.toggle('hidden', isAnfrage);
       }
 
-      function getEinzelpreis(regel, n) {
-        for (var i = 0; i < regel.staffel.length; i++) {
-          if (n <= regel.staffel[i].bis) {
-            return regel.staffel[i].preis;
-          }
-        }
-        return regel.staffel[regel.staffel.length - 1].preis;
-      }
+      var selectedType = '';
+      var selectedTitle = '';
 
-      function roundToTenCents(amount) {
-        return Math.round(amount * 10) / 10;
-      }
-
-      function formatEuroDecimal(val) {
-        return val.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-      }
-
-      function resetReceipt(noteText, stufeText) {
-        document.getElementById('row-per-child').textContent = '— €';
-        document.getElementById('row-group-price').textContent = '— €';
-        document.getElementById('row-group-sub').textContent = 'Kinder × Einzelpreis / Mindestgage';
-        document.getElementById('row-surcharge').textContent = '—';
-        document.getElementById('row-surcharge-sub').textContent = 'nur bei 2 Vorstellungen';
-        document.getElementById('receipt-total').textContent = '— €';
-        document.getElementById('receipt-note').textContent = noteText;
-
-        document.getElementById('calc-price-input').value = '';
-        document.getElementById('calc-gruppenpreis-input').value = '';
-        document.getElementById('calc-aufschlag-input').value = '';
-        document.getElementById('calc-stufe-input').value = stufeText || '';
-        document.getElementById('calc-perkind-input').value = '';
-      }
-
-      function calculate() {
+      function calcPrice() {
         var kinderEl = document.getElementById('kinder');
-        var stueckEl = document.getElementById('stueck');
-        var sel = document.getElementById('vorstellungen');
-        var hinweis = document.getElementById('hinweis');
-        if (!kinderEl) return;
+        var vorstEl = document.getElementById('vorstellungen');
+        var hinweisEl = document.getElementById('hinweis');
+        var perChildEl = document.getElementById('row-per-child');
+        var groupPriceEl = document.getElementById('row-group-price');
+        var groupSubEl = document.getElementById('row-group-sub');
+        var surchargeEl = document.getElementById('row-surcharge');
+        var surchargeSubEl = document.getElementById('row-surcharge-sub');
+        var totalEl = document.getElementById('receipt-total');
+        var subNoteEl = document.getElementById('receipt-sub-note');
 
-        var selectedType = stueckEl ? stueckEl.value : '';
-        var n = parseInt(kinderEl.value, 10) || 0;
-
-        if (hinweis) hinweis.classList.add('hidden');
-
-        var pflichtZwei = n >= 251 && n <= 500;
-        var optOne = sel ? sel.querySelector('option[value="1"]') : null;
-        if (optOne) {
-          optOne.disabled = pflichtZwei;
-          optOne.textContent = pflichtZwei ? '1 Vorstellung (ab 251 Kindern nicht möglich)' : '1 Vorstellung (bis 250 Kinder)';
-        }
-
-        if (pflichtZwei) {
-          if (sel && sel.value !== '2') {
-            sel.value = '2';
-            autoSetTwoShows = true;
-          }
-          if (hinweis) {
-            hinweis.textContent = 'Ab 251 Kindern sind automatisch 2 Vorstellungen vorgesehen.';
-            hinweis.classList.remove('hidden');
-          }
-        } else if (autoSetTwoShows && sel && sel.value === '2') {
-          sel.value = '1';
-          autoSetTwoShows = false;
-        }
+        var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
+        var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
+        var hints = [];
 
         if (!selectedType) {
-          resetReceipt('1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen', '');
+          if (hinweisEl) hinweisEl.classList.add('hidden');
+          if (perChildEl) perChildEl.textContent = '— €';
+          if (groupPriceEl) groupPriceEl.textContent = '— €';
+          if (groupSubEl) groupSubEl.textContent = 'Kinder × Einzelpreis / Mindestgage';
+          if (surchargeEl) surchargeEl.textContent = vorst === 2 ? 'wird berechnet' : '—';
+          if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? 'bei 2 Vorstellungen' : 'nur bei 2 Vorstellungen';
+          if (totalEl) totalEl.textContent = '— €';
+          if (subNoteEl) subNoteEl.textContent = 'Bitte oben ein Stück auswählen und die Kinderzahl eintragen.';
           return;
         }
 
-        var regel = selectedType === 'zauberfloete' ? PREIS_REGELN.zf : PREIS_REGELN.solo;
-
-        if (n <= 0) {
-          resetReceipt('Bitte Kinderzahl eingeben.', '');
+        if (!rawKinder || rawKinder < 1) {
+          if (hinweisEl) hinweisEl.classList.add('hidden');
+          if (perChildEl) perChildEl.textContent = '— €';
+          if (groupPriceEl) groupPriceEl.textContent = '— €';
+          if (groupSubEl) groupSubEl.textContent = selectedTitle;
+          if (surchargeEl) surchargeEl.textContent = vorst === 2 ? 'wird berechnet' : '—';
+          if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? 'bei 2 Vorstellungen' : 'nur bei 2 Vorstellungen';
+          if (totalEl) totalEl.textContent = '— €';
+          if (subNoteEl) subNoteEl.textContent = selectedTitle + ' gewählt – bitte noch die Kinderzahl eintragen.';
           return;
         }
 
-        if (n >= 501) {
-          document.getElementById('row-per-child').textContent = 'Auf Anfrage';
-          document.getElementById('row-group-price').textContent = 'Auf Anfrage';
-          document.getElementById('row-surcharge').textContent = '—';
-          document.getElementById('receipt-total').textContent = 'Auf Anfrage';
-          document.getElementById('receipt-note').textContent = 'Ab 501 Kindern erstellen wir ein persönliches Angebot.';
-          document.getElementById('calc-price-input').value = 'Auf Anfrage';
-          document.getElementById('calc-stufe-input').value = 'ab 501';
-          return;
+        var kinder = rawKinder;
+        if (kinder > 250) {
+          kinder = 250;
+          hints.push('Maximale Kinderzahl pro Vorstellung beträgt 250 – auf 250 Kinder begrenzt.');
         }
 
-        var v = sel ? parseInt(sel.value, 10) : 1;
-        var istZweiVorstellungen = pflichtZwei || v === 2;
+        var isZF = selectedType === 'zauberfloete';
+        var perKind = isZF ? (kinder >= 100 ? 7.5 : 8.5) : (kinder >= 100 ? 6.5 : 7.0);
+        var mindestgage = isZF ? 750 : 600;
+        var aufschlagZweite = isZF ? 350 : 250;
 
-        var einzelpreis = getEinzelpreis(regel, n);
-        var basisGerundet = Math.round(n * einzelpreis);
-        var gruppenpreis = Math.max(regel.mindestgage, basisGerundet);
-        var nutzteMindestgage = basisGerundet < regel.mindestgage;
+        var gruppenpreis = Math.max(kinder * perKind, mindestgage);
+        var aufschlag = vorst === 2 ? aufschlagZweite : 0;
+        var gesamt = gruppenpreis + aufschlag;
 
-        var aufschlag = 0;
-        var aufschlagLabel = '';
-        if (istZweiVorstellungen) {
-          if (pflichtZwei) {
-            aufschlag = regel.aufschlagPflicht;
-            aufschlagLabel = 'ab 251 Kindern immer 2. Vorstellung notwendig';
+        if (rawKinder < 90 && kinder * perKind < mindestgage) {
+          hints.push('Unter 90 Kindern greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
+        }
+
+        if (hinweisEl) {
+          if (hints.length) {
+            hinweisEl.textContent = hints.join(' ');
+            hinweisEl.classList.remove('hidden');
           } else {
-            aufschlag = regel.aufschlagFreiwillig;
-            aufschlagLabel = 'freiwillig bis 250 Kinder';
+            hinweisEl.classList.add('hidden');
           }
         }
 
-        var gesamtpreis = gruppenpreis + aufschlag;
-        var preisProKindGerundet = roundToTenCents(gruppenpreis / n);
-        var aufschlagProKindGerundet = roundToTenCents(aufschlag / n);
-        var gesamtProKindUmlage = roundToTenCents(preisProKindGerundet + aufschlagProKindGerundet);
-
-        document.getElementById('row-per-child').textContent = formatEuroDecimal(preisProKindGerundet);
-
-        document.getElementById('row-group-price').textContent = gruppenpreis.toLocaleString('de-DE') + ' €';
-        document.getElementById('row-group-sub').textContent = nutzteMindestgage
-          ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
-          : n + ' Kinder × ' + formatEuroDecimal(einzelpreis);
-
-        document.getElementById('row-surcharge').textContent = istZweiVorstellungen
-          ? '+ ' + aufschlag.toLocaleString('de-DE') + ' €'
-          : '0 €';
-        document.getElementById('row-surcharge-sub').textContent = istZweiVorstellungen
-          ? aufschlagLabel
-          : '1 Vorstellung';
-
-        document.getElementById('receipt-total').textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
-        document.getElementById('receipt-note').textContent = istZweiVorstellungen
-          ? 'Umlage 2. Vorstellung auf alle ' + n + ' Kinder: ' + formatEuroDecimal(preisProKindGerundet) + ' + ' + formatEuroDecimal(aufschlagProKindGerundet) + ' (' + aufschlag.toLocaleString('de-DE') + ' € / ' + n + ' Kinder) = ' + formatEuroDecimal(gesamtProKindUmlage) + ' Einzelpreis/Kind, keine weiteren Kosten'
-          : '1 Vorstellung · ' + formatEuroDecimal(preisProKindGerundet) + ' Einzelpreis/Kind, keine weiteren Kosten';
-
-        document.getElementById('calc-price-input').value = gesamtpreis + ' EUR';
-        document.getElementById('calc-gruppenpreis-input').value = gruppenpreis + ' EUR';
-        document.getElementById('calc-aufschlag-input').value = (istZweiVorstellungen ? aufschlag : 0) + ' EUR';
-        document.getElementById('calc-perkind-input').value = preisProKindGerundet.toFixed(2) + ' EUR';
-        document.getElementById('calc-stufe-input').value = istZweiVorstellungen
-          ? '2 Vorstellungen (' + aufschlagLabel + ', +' + aufschlag + ' €)'
-          : (nutzteMindestgage ? 'Mindestgage' : 'Einzelpreis ' + einzelpreis.toFixed(2) + ' €') + ' – 1 Vorstellung';
-      }
-
-      function openLightbox(src, title) {
-        var lb = document.getElementById('lightbox');
-        var img = document.getElementById('lightbox-img');
-        var cap = document.getElementById('lightbox-caption');
-        if (!lb || !img || !src) return;
-        img.src = src;
-        img.alt = title || 'Plakat';
-        if (cap) cap.textContent = (title ? title + ' · ' : '') + 'Nochmal klicken zum Schließen';
-        lb.classList.remove('hidden');
-      }
-
-      function closeLightbox() {
-        var lb = document.getElementById('lightbox');
-        var img = document.getElementById('lightbox-img');
-        if (lb) lb.classList.add('hidden');
-        if (img) img.src = '';
-      }
-
-      function openLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.remove('hidden');
-      }
-
-      function closeLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.add('hidden');
-      }
-
-      document.addEventListener('click', function (e) {
-        if (e.target.closest('[data-open-legal]')) {
-          e.preventDefault();
-          openLegal();
-          return;
-        }
-
-        if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
-          closeLegal();
-          return;
-        }
-
-        if (e.target.closest('#lightbox')) {
-          closeLightbox();
-          return;
-        }
-
-        var zoomTarget = e.target.closest('.round-icon[data-full-src]');
-        if (zoomTarget) {
-          openLightbox(zoomTarget.getAttribute('data-full-src'), zoomTarget.getAttribute('data-full-title'));
-          return;
-        }
-
-        if (e.target.closest('#slide-prev')) {
-          var track = document.getElementById('slide-track');
-          if (track) track.scrollBy({ left: -320, behavior: 'smooth' });
-          return;
-        }
-
-        if (e.target.closest('#slide-next')) {
-          var trackNext = document.getElementById('slide-track');
-          if (trackNext) trackNext.scrollBy({ left: 320, behavior: 'smooth' });
-          return;
-        }
-
-        var pick = e.target.closest('.btn-pick');
-        if (pick) {
-          switchTab('anfrage');
-          setSelectedStueck(pick.getAttribute('data-pick-title'), pick.getAttribute('data-pick-type'));
-          return;
-        }
-
-        var tab = e.target.closest('.tab-btn');
-        if (tab) {
-          switchTab(tab.getAttribute('data-tab'));
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') {
-          closeLightbox();
-          closeLegal();
-        }
-      });
-
-      document.addEventListener('input', function (e) {
-        if (e.target && e.target.id === 'kinder') {
-          calculate();
-        }
-      });
-
-      document.addEventListener('change', function (e) {
-        if (e.target && e.target.id === 'vorstellungen') {
-          autoSetTwoShows = false;
-          calculate();
-        }
-      });
-
-      document.addEventListener('blur', function (e) {
-        if (e.target && e.target.id === 'rr-zeit' && e.target.value) {
-          var parts = e.target.value.split(':');
-          var h = parseInt(parts[0], 10);
-          var m = parseInt(parts[1], 10);
-          if (!isNaN(h) && !isNaN(m)) {
-            var snappedMin = Math.min(840, Math.max(540, Math.round((h * 60 + m) / 15) * 15));
-            e.target.value = String(Math.floor(snappedMin / 60)).padStart(2, '0') + ':' + String(snappedMin % 60).padStart(2, '0');
-          }
-        }
-      }, true);
-
-      var d = new Date();
-      var iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-      var t1 = document.getElementById('t1');
-      var t2 = document.getElementById('t2');
-      if (t1) t1.min = iso;
-      if (t2) t2.min = iso;
-    })();
-  </script>
-
-</body>
-</html>
+        if (perChildEl) perChildEl.textContent = perKind.toFixed(2).replace('.', ',') + ' €';
+        if (groupPriceEl) groupPriceEl.textContent = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
+        if (groupSubEl) groupSubEl.textContent = kinder + ' Kinder · ' + selectedTitle;
+        if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0,00 €';
+        if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
+        if (totalEl) totalEl.textContent = gesamt.toFixed(0) + ' €';
+        if (subNoteEl) {
+          subNoteEl.textContent = selectedTitle + ' · '
