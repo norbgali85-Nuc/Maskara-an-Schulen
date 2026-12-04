@@ -437,6 +437,10 @@
       color: var(--ink);
       font-size: 0.95rem;
       font-weight: 700;
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
     @media (min-width: 640px) { .stueck-pflicht-banner { margin: 1.1rem 1.6rem 0; } }
 
@@ -447,6 +451,14 @@
     }
     .stueck-pflicht-banner a:hover {
       text-decoration: underline;
+    }
+
+    .stueck-gewaehlt-titel {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(1.12rem, 2.5vw, 1.35rem);
+      font-weight: 700;
+      color: var(--orange-deep);
+      line-height: 1.25;
     }
 
     .tabs {
@@ -954,6 +966,7 @@
 
         <div class="stueck-pflicht-banner" id="stueck-pflicht-banner">
           <a href="#stuecke">1. Stück auswählen ↑</a>
+          <span class="stueck-gewaehlt-titel" id="stueck-gewaehlt-titel"></span>
         </div>
 
         <div class="tabs">
@@ -1345,4 +1358,78 @@
         if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
         if (totalEl) totalEl.textContent = gesamt.toFixed(0) + ' €';
         if (subNoteEl) {
-          subNoteEl.textContent = selectedTitle + ' · '
+          subNoteEl.textContent = selectedTitle + ' · ' + kinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+        }
+
+        var pInput = document.getElementById('calc-price-input');
+        var gInput = document.getElementById('calc-gruppenpreis-input');
+        var aInput = document.getElementById('calc-aufschlag-input');
+        var sInput = document.getElementById('calc-stufe-input');
+        var kInput = document.getElementById('calc-perkind-input');
+        if (pInput) pInput.value = gesamt.toFixed(0) + ' €';
+        if (gInput) gInput.value = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
+        if (aInput) aInput.value = aufschlag.toFixed(2).replace('.', ',') + ' €';
+        if (sInput) sInput.value = kinder >= 100 ? 'ab 100 Kinder' : 'bis 99 Kinder';
+        if (kInput) kInput.value = perKind.toFixed(2).replace('.', ',') + ' €';
+      }
+
+      document.addEventListener('click', function (e) {
+        if (e.target.closest('[data-open-legal]')) {
+          e.preventDefault();
+          openLegal();
+          return;
+        }
+
+        if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
+          closeLegal();
+          return;
+        }
+
+        if (e.target.id === 'lightbox' || e.target.closest('.lightbox-caption')) {
+          closeLightbox();
+          return;
+        }
+
+        var icon = e.target.closest('.round-icon[data-full-src]');
+        if (icon) {
+          openLightbox(icon.getAttribute('data-full-src'), icon.getAttribute('data-full-title') || '');
+          return;
+        }
+
+        var tab = e.target.closest('.tab-btn');
+        if (tab) {
+          switchTab(tab.getAttribute('data-tab'));
+          return;
+        }
+
+        var pick = e.target.closest('.btn-pick[data-pick-type]');
+        if (pick) {
+          selectedType = pick.getAttribute('data-pick-type') || '';
+          selectedTitle = pick.getAttribute('data-pick-title') || '';
+          var stueckInput = document.getElementById('stueck');
+          var stueckTitelInput = document.getElementById('stueck-titel-input');
+          var gewaehltEl = document.getElementById('stueck-gewaehlt-titel');
+          if (stueckInput) stueckInput.value = selectedTitle;
+          if (stueckTitelInput) stueckTitelInput.value = selectedTitle;
+          if (gewaehltEl) gewaehltEl.textContent = selectedTitle;
+          switchTab('anfrage');
+          calcPrice();
+        }
+      });
+
+      var kinderInput = document.getElementById('kinder');
+      var vorstSelect = document.getElementById('vorstellungen');
+      if (kinderInput) kinderInput.addEventListener('input', calcPrice);
+      if (vorstSelect) vorstSelect.addEventListener('change', calcPrice);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeLegal();
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>
