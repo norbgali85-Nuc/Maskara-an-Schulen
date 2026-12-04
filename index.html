@@ -1283,6 +1283,10 @@
       var selectedType = '';
       var selectedTitle = '';
 
+      function roundTo10Cents(val) {
+        return Math.round(val * 10) / 10;
+      }
+
       function calcPrice() {
         var kinderEl = document.getElementById('kinder');
         var vorstEl = document.getElementById('vorstellungen');
@@ -1298,17 +1302,17 @@
 
         var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
 
-        if (rawKinder > 250 && vorstEl) {
+        if (rawKinder >= 251 && vorstEl) {
           vorstEl.value = '2';
         } else if (rawKinder > 0 && rawKinder < 250 && vorstEl) {
           vorstEl.value = '1';
         }
 
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
-        var hints = [];
+        var isErmassigt = rawKinder >= 250 || vorst === 2;
 
         if (perChildSubEl) {
-          perChildSubEl.textContent = rawKinder >= 250 ? 'ermäßigter Preis' : '';
+          perChildSubEl.textContent = isErmassigt ? 'ermäßigter Preis' : '';
         }
 
         if (!selectedType) {
@@ -1336,16 +1340,58 @@
         }
 
         var isZF = selectedType === 'zauberfloete';
-        var perKind = isZF ? (rawKinder >= 100 ? 7.5 : 8.5) : (rawKinder >= 100 ? 6.5 : 7.0);
-        var mindestgage = isZF ? 750 : 600;
-        var aufschlagZweite = isZF ? 350 : 250;
+        var basisPreis = isZF ? 12.0 : 7.0;
+        var zielPreis500 = isZF ? 10.5 : 6.0;
+        var mindestgage = isZF ? 1700 : 1000;
+        var aufschlagZweite = rawKinder >= 251 ? (isZF ? 400 : 200) : (isZF ? 500 : 250);
+
+        if (rawKinder >= 501) {
+          if (hinweisEl) {
+            hinweisEl.textContent = 'Ab 501 Kindern erfolgt die Preisgestaltung individuell auf Anfrage.';
+            hinweisEl.classList.remove('hidden');
+          }
+          if (perChildEl) perChildEl.textContent = 'auf Anfrage';
+          if (groupPriceEl) groupPriceEl.textContent = 'auf Anfrage';
+          if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
+          if (surchargeEl) surchargeEl.textContent = 'auf Anfrage';
+          if (surchargeSubEl) surchargeSubEl.textContent = 'individuelle Abstimmung';
+          if (totalEl) totalEl.textContent = 'auf Anfrage';
+          if (subNoteEl) subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · Preis auf Anfrage.';
+
+          var pInp = document.getElementById('calc-price-input');
+          var gInp = document.getElementById('calc-gruppenpreis-input');
+          var aInp = document.getElementById('calc-aufschlag-input');
+          var sInp = document.getElementById('calc-stufe-input');
+          var kInp = document.getElementById('calc-perkind-input');
+          if (pInp) pInp.value = 'auf Anfrage';
+          if (gInp) gInp.value = 'auf Anfrage';
+          if (aInp) aInp.value = 'auf Anfrage';
+          if (sInp) sInp.value = 'ab 501 Kinder (auf Anfrage)';
+          if (kInp) kInp.value = 'auf Anfrage';
+          return;
+        }
+
+        var perKind = basisPreis;
+        if (isErmassigt) {
+          if (rawKinder <= 250) {
+            perKind = basisPreis;
+          } else {
+            var t = Math.min(1, (rawKinder - 250) / 250);
+            var linearPreis = basisPreis + t * (zielPreis500 - basisPreis);
+            perKind = roundTo10Cents(linearPreis);
+          }
+        }
 
         var gruppenpreis = Math.max(rawKinder * perKind, mindestgage);
         var aufschlag = vorst === 2 ? aufschlagZweite : 0;
-        var gesamt = gruppenpreis + aufschlag;
+        var gesamt = Math.round(gruppenpreis + aufschlag);
 
-        if (rawKinder < 90 && rawKinder * perKind < mindestgage) {
-          hints.push('Unter 90 Kindern greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
+        var hints = [];
+        if (rawKinder * perKind < mindestgage) {
+          hints.push('Es greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
+        }
+        if (rawKinder >= 251) {
+          hints.push('Ab 251 Kindern sind 2 Vorstellungen verpflichtend.');
         }
 
         if (hinweisEl) {
@@ -1358,11 +1404,11 @@
         }
 
         if (perChildEl) perChildEl.textContent = perKind.toFixed(2).replace('.', ',') + ' €';
-        if (groupPriceEl) groupPriceEl.textContent = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
+        if (groupPriceEl) groupPriceEl.textContent = Math.round(gruppenpreis) + ' €';
         if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
-        if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0,00 €';
+        if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0 €';
         if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
-        if (totalEl) totalEl.textContent = gesamt.toFixed(0) + ' €';
+        if (totalEl) totalEl.textContent = gesamt + ' €';
         if (subNoteEl) {
           subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
         }
@@ -1372,10 +1418,10 @@
         var aInput = document.getElementById('calc-aufschlag-input');
         var sInput = document.getElementById('calc-stufe-input');
         var kInput = document.getElementById('calc-perkind-input');
-        if (pInput) pInput.value = gesamt.toFixed(0) + ' €';
-        if (gInput) gInput.value = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
-        if (aInput) aInput.value = aufschlag.toFixed(2).replace('.', ',') + ' €';
-        if (sInput) sInput.value = rawKinder >= 100 ? 'ab 100 Kinder' : 'bis 99 Kinder';
+        if (pInput) pInput.value = gesamt + ' €';
+        if (gInput) gInput.value = Math.round(gruppenpreis) + ' €';
+        if (aInput) aInput.value = aufschlag + ' €';
+        if (sInput) sInput.value = rawKinder >= 251 ? 'ab 251 Kinder (2 Vorstellungen)' : (isErmassigt ? 'ab 250 / 2. Vorstellung' : 'bis 250 Kinder');
         if (kInput) kInput.value = perKind.toFixed(2).replace('.', ',') + ' €';
       }
 
