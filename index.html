@@ -665,6 +665,12 @@
       color: var(--gold-soft);
       line-height: 1.42;
     }
+    .receipt-fair-note {
+      margin-top: 0.25rem;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.38;
+    }
 
     .price-info-box {
       background: var(--sand);
@@ -1007,7 +1013,7 @@
               <div>
                 <div class="price-card-title">3. Unser Theatertag an der Schule</div>
                 <div class="receipt-lines">
-                  <div class="receipt-row">
+                  <div class="receipt-row" id="row-per-child-wrap">
                     <span class="receipt-label">Preis / Kind<small id="row-per-child-sub"></small></span>
                     <span class="receipt-val" id="row-per-child">— €</span>
                   </div>
@@ -1028,15 +1034,17 @@
                   <span class="receipt-total-val" id="receipt-total">— €</span>
                 </div>
                 <div class="receipt-sub-note" id="receipt-sub-note">Bitte oben ein Stück auswählen und die Kinderzahl eintragen.</div>
+                <div class="receipt-fair-note hidden" id="receipt-fair-note"></div>
               </div>
             </div>
 
             <div class="price-info-box">
               <div class="info-steps">Wichtige Hinweise zu Ablauf &amp; Festbetrag</div>
               <ul class="info-list">
-                <li><strong>Ablauf:</strong> Am Tag der Aufführung übergibt unser Spieler Ihnen die Gesamtrechnung (im Anschluss zahlbar per Überweisung). Kein Vorkasse-Risiko.</li>
-                <li><strong>Festbetrag:</strong> Inklusive Anfahrt, Aufbau, Spiel und Abbau – keine versteckten Zusatzkosten.</li>
-                <li><strong>2 Vorstellungen:</strong> Für größere Schulen oder getrennte Gruppen am selben Vormittag geeignet.</li>
+                <li><strong>Bezahlung ohne Risiko:</strong> Keine Vorkasse. Gesamtrechnung am Spieltag (zahlbar per Überweisung).</li>
+                <li><strong>All-inclusive-Festbetrag:</strong> Inklusive Anfahrt, Aufbau, Aufführung und Abbau.</li>
+                <li><strong>2 Vorstellungen (am Vormittag):</strong> Ab 251 Kindern verpflichtend; darunter frei wählbar für getrennte Jahrgänge.</li>
+                <li><strong>Mindestgage &amp; Staffelrabatt:</strong> Mindestgage 1.000 € (Solo) bzw. 1.700 € (<em>Die Zauberflöte</em>). Ab 250 Kindern sinkt der Kinderpreis automatisch.</li>
               </ul>
             </div>
           </div>
@@ -1067,19 +1075,24 @@
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="wunschdatum">Wunschtermin (optional)</label>
-              <input type="date" id="wunschdatum" name="wunschdatum">
+              <label for="wunschdatum">Wunschtermin 1 *</label>
+              <input type="date" id="wunschdatum" name="wunschtermin_1" required>
             </div>
 
             <div class="form-group">
-              <label>Erreichbar (optional)</label>
-              <div class="days-row">
-                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mo"> Mo</label>
-                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Di"> Di</label>
-                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mi"> Mi</label>
-                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Do"> Do</label>
-                <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Fr"> Fr</label>
-              </div>
+              <label for="wunschdatum2">Wunschtermin 2 (optional)</label>
+              <input type="date" id="wunschdatum2" name="wunschtermin_2">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Erreichbar (optional)</label>
+            <div class="days-row">
+              <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mo"> Mo</label>
+              <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Di"> Di</label>
+              <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Mi"> Mi</label>
+              <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Do"> Do</label>
+              <label class="day-check"><input type="checkbox" name="erreichbar_tage[]" value="Fr"> Fr</label>
             </div>
           </div>
 
@@ -1287,10 +1300,15 @@
         return Math.round(val * 10) / 10;
       }
 
+      function formatEuroComma(val) {
+        return val.toFixed(2).replace('.', ',') + ' €';
+      }
+
       function calcPrice() {
         var kinderEl = document.getElementById('kinder');
         var vorstEl = document.getElementById('vorstellungen');
         var hinweisEl = document.getElementById('hinweis');
+        var perChildWrapEl = document.getElementById('row-per-child-wrap');
         var perChildEl = document.getElementById('row-per-child');
         var perChildSubEl = document.getElementById('row-per-child-sub');
         var groupPriceEl = document.getElementById('row-group-price');
@@ -1299,17 +1317,28 @@
         var surchargeSubEl = document.getElementById('row-surcharge-sub');
         var totalEl = document.getElementById('receipt-total');
         var subNoteEl = document.getElementById('receipt-sub-note');
+        var fairNoteEl = document.getElementById('receipt-fair-note');
 
         var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
 
-        if (rawKinder >= 251 && vorstEl) {
-          vorstEl.value = '2';
-        } else if (rawKinder > 0 && rawKinder < 250 && vorstEl) {
-          vorstEl.value = '1';
+        if (vorstEl) {
+          var opt1 = vorstEl.querySelector('option[value="1"]');
+          if (rawKinder >= 251) {
+            vorstEl.value = '2';
+            if (opt1) opt1.disabled = true;
+          } else {
+            if (opt1) opt1.disabled = false;
+          }
         }
 
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
-        var isErmassigt = rawKinder >= 250 || vorst === 2;
+        var isErmassigt = rawKinder >= 250;
+
+        if (perChildWrapEl) perChildWrapEl.classList.remove('hidden');
+        if (fairNoteEl) {
+          fairNoteEl.textContent = '';
+          fairNoteEl.classList.add('hidden');
+        }
 
         if (perChildSubEl) {
           perChildSubEl.textContent = isErmassigt ? 'ermäßigter Preis' : '';
@@ -1372,22 +1401,20 @@
         }
 
         var perKind = basisPreis;
-        if (isErmassigt) {
-          if (rawKinder <= 250) {
-            perKind = basisPreis;
-          } else {
-            var t = Math.min(1, (rawKinder - 250) / 250);
-            var linearPreis = basisPreis + t * (zielPreis500 - basisPreis);
-            perKind = roundTo10Cents(linearPreis);
-          }
+        if (rawKinder >= 250) {
+          var startErmassigt = basisPreis - 0.1;
+          var t = Math.min(1, (rawKinder - 250) / 250);
+          var linearPreis = startErmassigt + t * (zielPreis500 - startErmassigt);
+          perKind = roundTo10Cents(linearPreis);
         }
 
+        var isMindestgage = rawKinder * perKind < mindestgage;
         var gruppenpreis = Math.max(rawKinder * perKind, mindestgage);
         var aufschlag = vorst === 2 ? aufschlagZweite : 0;
         var gesamt = Math.round(gruppenpreis + aufschlag);
 
         var hints = [];
-        if (rawKinder * perKind < mindestgage) {
+        if (isMindestgage) {
           hints.push('Es greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
         }
         if (rawKinder >= 251) {
@@ -1403,14 +1430,32 @@
           }
         }
 
-        if (perChildEl) perChildEl.textContent = perKind.toFixed(2).replace('.', ',') + ' €';
+        if (perChildWrapEl) {
+          perChildWrapEl.classList.toggle('hidden', isMindestgage);
+        }
+        if (perChildEl) {
+          perChildEl.textContent = formatEuroComma(perKind);
+        }
+
         if (groupPriceEl) groupPriceEl.textContent = Math.round(gruppenpreis) + ' €';
-        if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
+        if (groupSubEl) {
+          groupSubEl.textContent = isMindestgage
+            ? ('Mindestgage für ' + selectedTitle + ' (' + rawKinder + ' Kinder)')
+            : (rawKinder + ' Kinder · ' + selectedTitle);
+        }
         if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0 €';
         if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
         if (totalEl) totalEl.textContent = gesamt + ' €';
         if (subNoteEl) {
           subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+        }
+
+        if (fairNoteEl && vorst === 2) {
+          var basisProKind = gruppenpreis / rawKinder;
+          var umlageProKind = aufschlag / rawKinder;
+          var gesamtProKind = gesamt / rawKinder;
+          fairNoteEl.textContent = 'Umlage Aufpreis für 2. Vorstellung fair auf die ganze Gruppe verteilt (' + aufschlag + ' € / ' + rawKinder + ' Kinder): ' + formatEuroComma(basisProKind).replace(' €', '') + ' + ' + formatEuroComma(umlageProKind).replace(' €', '') + ' = ' + formatEuroComma(gesamtProKind) + ' / Kind';
+          fairNoteEl.classList.remove('hidden');
         }
 
         var pInput = document.getElementById('calc-price-input');
@@ -1421,8 +1466,8 @@
         if (pInput) pInput.value = gesamt + ' €';
         if (gInput) gInput.value = Math.round(gruppenpreis) + ' €';
         if (aInput) aInput.value = aufschlag + ' €';
-        if (sInput) sInput.value = rawKinder >= 251 ? 'ab 251 Kinder (2 Vorstellungen)' : (isErmassigt ? 'ab 250 / 2. Vorstellung' : 'bis 250 Kinder');
-        if (kInput) kInput.value = perKind.toFixed(2).replace('.', ',') + ' €';
+        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (rawKinder >= 251 ? 'ab 251 Kinder (2 Vorstellungen)' : (isErmassigt ? 'ab 250 Kinder' : 'bis 249 Kinder'));
+        if (kInput) kInput.value = isMindestgage ? 'Mindestgage' : formatEuroComma(perKind);
       }
 
       document.addEventListener('click', function (e) {
