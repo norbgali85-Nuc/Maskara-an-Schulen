@@ -213,7 +213,7 @@
 
     .section-title {
       font-size: clamp(1.35rem, 3.8vw, 1.75rem);
-      color: var(--ink);
+      color: var(--orange-deep);
     }
 
     .slider-controls {
@@ -359,7 +359,7 @@
       background: var(--cream);
       border: 1px solid #DFD9CD;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       color: var(--ink);
       line-height: 1.5;
     }
@@ -593,18 +593,18 @@
       justify-content: space-between;
     }
     .price-card-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--gold-soft);
       text-transform: uppercase;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.7rem;
     }
 
     .receipt-lines {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: 0.55rem;
     }
     .receipt-row {
       display: grid;
@@ -614,12 +614,13 @@
       font-size: 0.88rem;
     }
     .receipt-label {
-      color: rgba(255, 255, 255, 0.94);
+      color: rgba(255, 255, 255, 0.96);
     }
     .receipt-label small {
       display: block;
       font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.35;
     }
     .receipt-val {
       font-weight: 700;
@@ -629,7 +630,7 @@
     }
 
     .receipt-total {
-      margin-top: 0.7rem;
+      margin-top: 0.75rem;
       padding-top: 0.7rem;
       border-top: 2px solid rgba(255, 255, 255, 0.45);
       display: grid;
@@ -638,11 +639,12 @@
       gap: 0.75rem;
     }
     .receipt-total-label {
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--gold-soft);
       text-transform: uppercase;
       letter-spacing: 0.03em;
+      line-height: 1.25;
     }
     .receipt-total-val {
       font-family: 'Cinzel', serif;
@@ -654,10 +656,10 @@
       font-variant-numeric: tabular-nums;
     }
     .receipt-sub-note {
-      margin-top: 0.5rem;
-      font-size: 0.76rem;
+      margin-top: 0.55rem;
+      font-size: 0.77rem;
       color: var(--gold-soft);
-      line-height: 1.4;
+      line-height: 1.42;
     }
 
     .price-info-box {
@@ -684,7 +686,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
     .info-list li strong {
       color: var(--ink);
@@ -692,15 +694,32 @@
 
     .checkbox-group {
       display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      margin: 0.85rem 0 0.95rem;
-      background: var(--sand);
-      padding: 0.68rem 0.75rem;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.95rem 0 1rem;
+      background: #FFF3D6;
+      border: 1.5px solid #E39B38;
+      border-left: 5px solid var(--orange-main);
+      padding: 0.82rem 0.95rem;
       border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(212, 106, 30, 0.1);
     }
-    .checkbox-group input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; margin-top: 1px; accent-color: var(--orange-main); flex-shrink: 0; }
-    .checkbox-group label { margin-bottom: 0; font-size: 0.78rem; color: var(--ink); font-weight: 400; cursor: pointer; }
+    .checkbox-group input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      min-height: 22px;
+      accent-color: var(--orange-main);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-size: 0.86rem;
+      color: #4D2607;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.4;
+    }
 
     .contact-footer-note {
       display: flex;
@@ -825,8 +844,8 @@
   <main class="container">
 
     <section class="hero">
-      <h1>Theater Maskara an Schulen und im Weiherhaus</h1>
-      <p>Wir kommen an Schulen oder begrüßen Gruppen im Weiherhaus Theater – mit Masken, Musik und Geschichten.</p>
+      <h1>Theater Maskara kommt an Ihre Schule</h1>
+      <p>Wir kommen in Ihre Turnhalle oder große Aula und entführen Ihre Kinder ins Reich der Märchen-Theater – mit Masken, Musik und Geschichten.</p>
     </section>
 
     <section id="stuecke">
@@ -933,7 +952,7 @@
       </div>
 
       <p class="stuecke-common-note">
-        <strong>Für alle Stücke:</strong> Solostücke von Vorschule bis 4. Klasse, <em>Die Zauberflöte</em> von Vorschule bis Mittel- und Oberstufe · Technik bringen wir komplett mit (nur 1× 230V-Steckdose nötig).
+        <strong>Eignung:</strong> Alle Solostücke von Vorschule bis 4. Klasse · <em>Die Zauberflöte</em> ab Grundschule bis Oberstufe
       </p>
     </section>
 
@@ -982,14 +1001,14 @@
           <div class="price-split">
             <div class="price-card">
               <div>
-                <div class="price-card-title">Preisrechnung</div>
+                <div class="price-card-title">Unser Theatertag an der Schule</div>
                 <div class="receipt-lines">
                   <div class="receipt-row">
-                    <span class="receipt-label">Preis / Kind <small id="row-per-child-sub">auf 10 Cent gerundet</small></span>
+                    <span class="receipt-label">Preis / Kind</span>
                     <span class="receipt-val" id="row-per-child">— €</span>
                   </div>
                   <div class="receipt-row">
-                    <span class="receipt-label">Gruppenpreis <small id="row-group-sub">Kinder × Staffel / Mindestgage</small></span>
+                    <span class="receipt-label">Gruppenpreis <small id="row-group-sub">Kinder × Einzelpreis / Mindestgage</small></span>
                     <span class="receipt-val" id="row-group-price">— €</span>
                   </div>
                   <div class="receipt-row" id="row-surcharge-wrap">
@@ -1001,7 +1020,7 @@
 
               <div>
                 <div class="receipt-total">
-                  <span class="receipt-total-label">Überweisungsbetrag</span>
+                  <span class="receipt-total-label">Unser Theatertag Festbetrag</span>
                   <span class="receipt-total-val" id="receipt-total">— €</span>
                 </div>
                 <div class="receipt-sub-note" id="receipt-note">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
@@ -1011,8 +1030,8 @@
             <aside class="price-info-box" aria-label="Hinweise zur Abrechnung">
               <div class="info-steps">1. Stück auswählen · 2. Kinderzahl eingeben · 3. Preis berechnen</div>
               <ul class="info-list">
-                <li><strong>Abrechnung:</strong> Gesamtrechnung per Überweisung (Übergabe am Aufführungstag). Kein Einzelkassieren vor Ort; Barzahlung nur nach vorheriger Absprache.</li>
-                <li><strong>Leistung:</strong> All-In-Festpreis inkl. Anfahrt, Übernachtung, Technik &amp; Spesen. Steuerfrei nach § 4 Nr. 20 Buchst. a UStG.</li>
+                <li><strong>Ablauf:</strong> Am Tag der Aufführung übergibt unser Spieler Ihnen die Gesamtrechnung (im Anschluss zahlbar per Überweisung). Kein Einzelkassieren vor Ort; Barzahlung nur nach vorheriger Absprache.</li>
+                <li><strong>Leistung:</strong> Festpreispauschale berechnet aus Theaterstück, Kinderzahl und Anzahl der Aufführungen, inkl. Anfahrt, Übernachtung, Technik &amp; Spesen. Steuerfrei nach § 4 Nr. 20 Buchst. a UStG.</li>
                 <li><strong>Bindung:</strong> Vereinbarte Preise sind verbindlich und nachträglich nicht verhandelbar. Gültig ab Schuljahr 2027/28 (Preisänderungen für künftige Anfragen vorbehalten).</li>
               </ul>
             </aside>
@@ -1280,9 +1299,8 @@
 
       function resetReceipt(noteText, stufeText) {
         document.getElementById('row-per-child').textContent = '— €';
-        document.getElementById('row-per-child-sub').textContent = 'auf 10 Cent gerundet';
         document.getElementById('row-group-price').textContent = '— €';
-        document.getElementById('row-group-sub').textContent = 'Kinder × Staffel / Mindestgage';
+        document.getElementById('row-group-sub').textContent = 'Kinder × Einzelpreis / Mindestgage';
         document.getElementById('row-surcharge').textContent = '—';
         document.getElementById('row-surcharge-sub').textContent = 'nur bei 2 Vorstellungen';
         document.getElementById('receipt-total').textContent = '— €';
@@ -1354,8 +1372,8 @@
         var v = sel ? parseInt(sel.value, 10) : 1;
         var istZweiVorstellungen = pflichtZwei || v === 2;
 
-        var staffelPreis = getEinzelpreis(regel, n);
-        var basisGerundet = Math.round(n * staffelPreis);
+        var einzelpreis = getEinzelpreis(regel, n);
+        var basisGerundet = Math.round(n * einzelpreis);
         var gruppenpreis = Math.max(regel.mindestgage, basisGerundet);
         var nutzteMindestgage = basisGerundet < regel.mindestgage;
 
@@ -1364,7 +1382,7 @@
         if (istZweiVorstellungen) {
           if (pflichtZwei) {
             aufschlag = regel.aufschlagPflicht;
-            aufschlagLabel = 'Pflicht ab 251 Kindern';
+            aufschlagLabel = 'ab 251 Kindern immer 2. Vorstellung notwendig';
           } else {
             aufschlag = regel.aufschlagFreiwillig;
             aufschlagLabel = 'freiwillig bis 250 Kinder';
@@ -1374,16 +1392,14 @@
         var gesamtpreis = gruppenpreis + aufschlag;
         var preisProKindGerundet = roundToTenCents(gruppenpreis / n);
         var aufschlagProKindGerundet = roundToTenCents(aufschlag / n);
+        var gesamtProKindUmlage = roundToTenCents(preisProKindGerundet + aufschlagProKindGerundet);
 
         document.getElementById('row-per-child').textContent = formatEuroDecimal(preisProKindGerundet);
-        document.getElementById('row-per-child-sub').textContent = nutzteMindestgage
-          ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
-          : 'Staffel ' + formatEuroDecimal(staffelPreis) + ' / Kind';
 
         document.getElementById('row-group-price').textContent = gruppenpreis.toLocaleString('de-DE') + ' €';
         document.getElementById('row-group-sub').textContent = nutzteMindestgage
-          ? 'Mindestgage greift'
-          : n + ' Kinder × ' + formatEuroDecimal(staffelPreis);
+          ? 'Mindestgage ' + regel.mindestgage.toLocaleString('de-DE') + ' €'
+          : n + ' Kinder × ' + formatEuroDecimal(einzelpreis);
 
         document.getElementById('row-surcharge').textContent = istZweiVorstellungen
           ? '+ ' + aufschlag.toLocaleString('de-DE') + ' €'
@@ -1394,8 +1410,8 @@
 
         document.getElementById('receipt-total').textContent = gesamtpreis.toLocaleString('de-DE') + ' €';
         document.getElementById('receipt-note').textContent = istZweiVorstellungen
-          ? '2 Vorstellungen · Theoretischer Aufschlag-Anteil bei Umlage auf ' + n + ' Kinder: ca. ' + formatEuroDecimal(aufschlagProKindGerundet) + ' / Kind.'
-          : '1 Vorstellung · voller Grundpreis bis 250 Kinder.';
+          ? 'Umlage 2. Vorstellung auf alle ' + n + ' Kinder: ' + formatEuroDecimal(preisProKindGerundet) + ' + ' + formatEuroDecimal(aufschlagProKindGerundet) + ' (' + aufschlag.toLocaleString('de-DE') + ' € / ' + n + ' Kinder) = ' + formatEuroDecimal(gesamtProKindUmlage) + ' Einzelpreis/Kind, keine weiteren Kosten'
+          : '1 Vorstellung · ' + formatEuroDecimal(preisProKindGerundet) + ' Einzelpreis/Kind, keine weiteren Kosten';
 
         document.getElementById('calc-price-input').value = gesamtpreis + ' EUR';
         document.getElementById('calc-gruppenpreis-input').value = gruppenpreis + ' EUR';
@@ -1403,7 +1419,7 @@
         document.getElementById('calc-perkind-input').value = preisProKindGerundet.toFixed(2) + ' EUR';
         document.getElementById('calc-stufe-input').value = istZweiVorstellungen
           ? '2 Vorstellungen (' + aufschlagLabel + ', +' + aufschlag + ' €)'
-          : (nutzteMindestgage ? 'Mindestgage' : 'Staffel ' + staffelPreis.toFixed(2) + ' €') + ' – 1 Vorstellung';
+          : (nutzteMindestgage ? 'Mindestgage' : 'Einzelpreis ' + einzelpreis.toFixed(2) + ' €') + ' – 1 Vorstellung';
       }
 
       function openLightbox(src, title) {
