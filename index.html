@@ -1008,7 +1008,7 @@
                 <div class="price-card-title">3. Unser Theatertag an der Schule</div>
                 <div class="receipt-lines">
                   <div class="receipt-row">
-                    <span class="receipt-label">Preis / Kind</span>
+                    <span class="receipt-label">Preis / Kind<small id="row-per-child-sub"></small></span>
                     <span class="receipt-val" id="row-per-child">— €</span>
                   </div>
                   <div class="receipt-row">
@@ -1032,10 +1032,11 @@
             </div>
 
             <div class="price-info-box">
-              <div class="info-steps">Ablauf Theatertag und drumherum</div>
+              <div class="info-steps">Wichtige Hinweise zu Ablauf &amp; Festbetrag</div>
               <ul class="info-list">
-                <li><strong>Ablauf:</strong> Am Tag der Aufführung kommen wir bereits 2 Stunden vor Beginn. Unsere Bühnenbilder sind aufwendig gestaltet, mit vielen Vorhängen. Meistens haben wir mehrere Musikinstrumente dabei, Licht- und Soundtechnik viele Requisiten und natürlich unsere Masken. Der Aufbau (mit Zuschauertribühne) nimmt 2 Stunden in Anspruch.</li>
-                <li><strong>Festbetrag:</strong> Berechnet aus Theaterstück, Kinderzahl und Anzahl der Aufführungen. Inklusive Anfahrt, Übernachtung, Aufbau, Spiel und Abbau. Vor der Veranstaltung übergibt unser Spieler Ihnen die Gesamtrechnung persönlich. Im Anschluss bequem zahlbar per Überweisung.</li>
+                <li><strong>Ablauf:</strong> Am Tag der Aufführung übergibt unser Spieler Ihnen die Gesamtrechnung (im Anschluss zahlbar per Überweisung). Kein Vorkasse-Risiko.</li>
+                <li><strong>Festbetrag:</strong> Inklusive Anfahrt, Aufbau, Spiel und Abbau – keine versteckten Zusatzkosten.</li>
+                <li><strong>2 Vorstellungen:</strong> Für größere Schulen oder getrennte Gruppen am selben Vormittag geeignet.</li>
               </ul>
             </div>
           </div>
@@ -1287,6 +1288,7 @@
         var vorstEl = document.getElementById('vorstellungen');
         var hinweisEl = document.getElementById('hinweis');
         var perChildEl = document.getElementById('row-per-child');
+        var perChildSubEl = document.getElementById('row-per-child-sub');
         var groupPriceEl = document.getElementById('row-group-price');
         var groupSubEl = document.getElementById('row-group-sub');
         var surchargeEl = document.getElementById('row-surcharge');
@@ -1295,8 +1297,19 @@
         var subNoteEl = document.getElementById('receipt-sub-note');
 
         var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
+
+        if (rawKinder > 250 && vorstEl) {
+          vorstEl.value = '2';
+        } else if (rawKinder > 0 && rawKinder < 250 && vorstEl) {
+          vorstEl.value = '1';
+        }
+
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
         var hints = [];
+
+        if (perChildSubEl) {
+          perChildSubEl.textContent = rawKinder >= 250 ? 'ermäßigter Preis' : '';
+        }
 
         if (!selectedType) {
           if (hinweisEl) hinweisEl.classList.add('hidden');
@@ -1322,22 +1335,16 @@
           return;
         }
 
-        var kinder = rawKinder;
-        if (kinder > 250) {
-          kinder = 250;
-          hints.push('Maximale Kinderzahl pro Vorstellung beträgt 250 – auf 250 Kinder begrenzt.');
-        }
-
         var isZF = selectedType === 'zauberfloete';
-        var perKind = isZF ? (kinder >= 100 ? 7.5 : 8.5) : (kinder >= 100 ? 6.5 : 7.0);
+        var perKind = isZF ? (rawKinder >= 100 ? 7.5 : 8.5) : (rawKinder >= 100 ? 6.5 : 7.0);
         var mindestgage = isZF ? 750 : 600;
         var aufschlagZweite = isZF ? 350 : 250;
 
-        var gruppenpreis = Math.max(kinder * perKind, mindestgage);
+        var gruppenpreis = Math.max(rawKinder * perKind, mindestgage);
         var aufschlag = vorst === 2 ? aufschlagZweite : 0;
         var gesamt = gruppenpreis + aufschlag;
 
-        if (rawKinder < 90 && kinder * perKind < mindestgage) {
+        if (rawKinder < 90 && rawKinder * perKind < mindestgage) {
           hints.push('Unter 90 Kindern greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
         }
 
@@ -1352,12 +1359,12 @@
 
         if (perChildEl) perChildEl.textContent = perKind.toFixed(2).replace('.', ',') + ' €';
         if (groupPriceEl) groupPriceEl.textContent = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
-        if (groupSubEl) groupSubEl.textContent = kinder + ' Kinder · ' + selectedTitle;
+        if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
         if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0,00 €';
         if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
         if (totalEl) totalEl.textContent = gesamt.toFixed(0) + ' €';
         if (subNoteEl) {
-          subNoteEl.textContent = selectedTitle + ' · ' + kinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+          subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
         }
 
         var pInput = document.getElementById('calc-price-input');
@@ -1368,7 +1375,7 @@
         if (pInput) pInput.value = gesamt.toFixed(0) + ' €';
         if (gInput) gInput.value = gruppenpreis.toFixed(2).replace('.', ',') + ' €';
         if (aInput) aInput.value = aufschlag.toFixed(2).replace('.', ',') + ' €';
-        if (sInput) sInput.value = kinder >= 100 ? 'ab 100 Kinder' : 'bis 99 Kinder';
+        if (sInput) sInput.value = rawKinder >= 100 ? 'ab 100 Kinder' : 'bis 99 Kinder';
         if (kInput) kInput.value = perKind.toFixed(2).replace('.', ',') + ' €';
       }
 
