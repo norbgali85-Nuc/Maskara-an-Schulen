@@ -56,16 +56,6 @@
       text-align: center;
     }
 
-    .header-wh-logo {
-      position: absolute;
-      top: 1rem;
-      right: 1.15rem;
-      height: 62px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-    }
-
     .header-top {
       display: flex;
       justify-content: center;
@@ -145,27 +135,10 @@
       border-bottom-color: var(--gold-soft);
     }
 
-    .fixed-wh-logo {
-      position: fixed;
-      bottom: 1.1rem;
-      right: 1.15rem;
-      height: 60px;
-      width: auto;
-      object-fit: contain;
-      display: block;
-      z-index: 95;
-      pointer-events: none;
-    }
-
     @media (max-width: 640px) {
       header {
         border-radius: 0 0 16px 16px;
         padding: 0.95rem 0.85rem 1rem;
-      }
-      .header-wh-logo {
-        top: 0.75rem;
-        right: 0.75rem;
-        height: 46px;
       }
       .brand-center { height: 124px; }
       .logo-img { height: 124px; max-width: 280px; transform: scale(1.22); }
@@ -177,11 +150,6 @@
         border-radius: 0 0 16px 16px;
       }
       .nav-link { font-size: 0.88rem; }
-      .fixed-wh-logo {
-        bottom: 0.85rem;
-        right: 0.85rem;
-        height: 46px;
-      }
     }
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
@@ -201,6 +169,18 @@
     .hero h1 {
       font-size: clamp(1.48rem, 4vw, 2.15rem);
       color: var(--teal-dark);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hero-wh-logo {
+      height: 1.35em;
+      width: auto;
+      object-fit: contain;
+      display: inline-block;
+      vertical-align: middle;
     }
 
     .hero p {
@@ -575,7 +555,6 @@
 
   <div class="card-frame-wrap">
     <header>
-      <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="header-wh-logo" onerror="this.style.display='none'">
       <div class="header-top">
         <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
           <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
@@ -591,12 +570,10 @@
     </header>
   </div>
 
-  <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="fixed-wh-logo" onerror="this.style.display='none'">
-
   <main class="container">
     <section class="hero">
-      <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
-      <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich anfragen und abstimmen.</p>
+      <h1>Freie Gruppenplätze im Weiherhaus Theater <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="hero-wh-logo" onerror="this.style.display='none'"></h1>
+      <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich freie Plätze anfragen.</p>
     </section>
 
     <section id="plaetze">
