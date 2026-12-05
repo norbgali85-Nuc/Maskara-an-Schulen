@@ -930,7 +930,7 @@
       </div>
 
       <p class="stuecke-common-note">
-        <strong>Empfehlung:</strong> Alle Märchen-Solostücke für Vorschule und Grundschule · <em>Die Zauberflöte</em> - Masken-Singspiel ab Grundschule bis Oberstufe
+        <strong>Empfehlung:</strong> Alle Märchen-Solostücke für Vorschule und Grundschule · <em>Die Zauberflöte</em> – Masken-Singspiel ab Grundschule bis Oberstufe
       </p>
     </section>
 
@@ -1291,7 +1291,7 @@
         if (wasPflichtVorst) {
           vorst = 1;
         }
-        var isErmassigt = rawKinder >= 250;
+        var isErmassigt = rawKinder >= 251;
 
         if (perChildWrapEl) perChildWrapEl.classList.remove('hidden');
         if (fairNoteEl) {
@@ -1371,9 +1371,9 @@
         }
 
         var perKind = basisPreis;
-        if (rawKinder >= 250) {
+        if (rawKinder >= 251) {
           var startErmassigt = basisPreis - 0.1;
-          var t = Math.min(1, (rawKinder - 250) / 250);
+          var t = Math.min(1, (rawKinder - 251) / 249);
           var linearPreis = startErmassigt + t * (zielPreis500 - startErmassigt);
           perKind = roundTo10Cents(linearPreis);
         }
@@ -1452,7 +1452,7 @@
         if (pInput) pInput.value = gesamt + ' €';
         if (gInput) gInput.value = Math.round(gruppenpreis) + ' €';
         if (aInput) aInput.value = aufschlag + ' €';
-        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (rawKinder >= 251 ? 'ab 251 Kinder (2 Vorstellungen)' : (isErmassigt ? 'ab 250 Kinder' : 'bis 249 Kinder'));
+        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (isErmassigt ? 'ab 251 Kinder (2 Vorstellungen)' : 'bis 250 Kinder');
         if (kInput) kInput.value = isMindestgage ? 'Mindestgage' : formatEuroComma(perKind);
       }
 
