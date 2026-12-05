@@ -531,37 +531,6 @@
     .calc-shell textarea { resize: vertical; min-height: 68px; }
     .calc-shell input:focus, .calc-shell select:focus, .calc-shell textarea:focus { outline: none; border-color: var(--orange-main); }
 
-    .days-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.35rem;
-      min-height: 44px;
-      padding: 0.4rem 0.65rem;
-      background: var(--white);
-      border: 1.5px solid #CEC7B8;
-      border-radius: 10px;
-    }
-
-    .day-check {
-      display: inline-flex !important;
-      align-items: center;
-      gap: 0.28rem;
-      margin-bottom: 0 !important;
-      font-size: 0.82rem !important;
-      font-weight: 600 !important;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .day-check input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      min-height: 16px;
-      accent-color: var(--orange-main);
-      cursor: pointer;
-    }
-
     .hinweis {
       margin-bottom: 0.75rem;
       padding: 0.65rem 0.85rem;
@@ -1041,10 +1010,10 @@
             <div class="price-info-box">
               <div class="info-steps">zum Ablauf &amp; drumherum</div>
               <ul class="info-list">
-                <li><strong>Bezahlung ohne Risiko:</strong> Keine Vorkasse. Gesamtrechnung am Spieltag (zahlbar per Überweisung).</li>
-                <li><strong>All-inclusive-Festbetrag:</strong> Inklusive Anfahrt, Aufbau, Aufführung und Abbau.</li>
-                <li><strong>2 Vorstellungen (am Vormittag):</strong> Ab 251 Kindern spielen wir 2 Vorstellungen. Darunter frei wählbar.</li>
-                <li><strong>Mindestgage &amp; Staffelrabatt:</strong> Mindestgage 1.000 € (Solo) bzw. 1.700 € (<em>Die Zauberflöte</em>). Ab 250 Kindern sinkt der Kinderpreis automatisch.</li>
+                <li><strong>Kein Aufwand für Sie – großes Theater für die Kinder:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf: mehrteilige Bühnenvorhänge, eigene Licht- und Tontechnik, Live-Musikinstrumente und ausdrucksstarke Masken für viele Figuren.</li>
+                <li><strong>Garantierter Endpreis ohne Risiko:</strong> Der berechnete Betrag deckt wirklich alles ab (Anfahrt, Technik, Aufbau, Spesen). Sie zahlen ohne Vorkasse bequem per Überweisung nach dem Spieltag.</li>
+                <li><strong>2 Vorstellungen (am Vormittag):</strong> Ab 251 Kindern spielen wir für ein optimales Erlebnis automatisch zwei Durchgänge (darunter auf Wunsch frei wählbar). Der Aufpreis für die 2. Vorstellung beträgt 250 € (Solo) bzw. 500 € (<em>Die Zauberflöte</em>) – ab 250 Kindern reduziert sich dieser auf 200 € bzw. 400 €.</li>
+                <li><strong>Mindestgage &amp; Staffelrabatt:</strong> Mindestgage 1.000 € (Solo) bzw. 1.700 € (<em>Die Zauberflöte</em>). Ab 250 Kindern sinkt zudem der Einzelpreis pro Kind automatisch.</li>
               </ul>
             </div>
           </div>
@@ -1128,9 +1097,10 @@
               <input type="tel" id="rr-telefon" name="telefon" required>
             </div>
 
-          <div class="form-group">
-            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+            <div class="form-group">
+              <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
+              <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+            </div>
           </div>
 
           <div class="form-group">
@@ -1349,7 +1319,7 @@
         var basisPreis = isZF ? 12.0 : 7.0;
         var zielPreis500 = isZF ? 10.5 : 6.0;
         var mindestgage = isZF ? 1700 : 1000;
-        var aufschlagZweite = rawKinder >= 251 ? (isZF ? 400 : 200) : (isZF ? 500 : 250);
+        var aufschlagZweite = rawKinder >= 250 ? (isZF ? 400 : 200) : (isZF ? 500 : 250);
 
         if (rawKinder >= 501) {
           if (hinweisEl) {
