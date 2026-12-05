@@ -633,12 +633,6 @@
       color: var(--gold-soft);
       line-height: 1.42;
     }
-    .receipt-fair-note {
-      margin-top: 0.25rem;
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.92);
-      line-height: 1.38;
-    }
 
     .price-info-box {
       background: var(--sand);
@@ -968,7 +962,7 @@
             <div class="form-group">
               <label for="vorstellungen">Anzahl Vorstellungen</label>
               <select id="vorstellungen" name="vorstellungen">
-                <option value="1">1 Vorstellung (bis 250 Kinder)</option>
+                <option value="1">1 Vorstellung</option>
                 <option value="2">2 Vorstellungen (am selben Tag)</option>
               </select>
             </div>
@@ -982,15 +976,15 @@
                 <div class="price-card-title">3. Theater Maskara an unserer Schule</div>
                 <div class="receipt-lines">
                   <div class="receipt-row" id="row-per-child-wrap">
-                    <span class="receipt-label">Preis / Kind<small id="row-per-child-sub"></small></span>
+                    <span class="receipt-label">Preis / Kind</span>
                     <span class="receipt-val" id="row-per-child">— €</span>
                   </div>
                   <div class="receipt-row">
-                    <span class="receipt-label">Gruppenpreis <small id="row-group-sub">Kinder × Einzelpreis / Mindestgage</small></span>
+                    <span class="receipt-label">Gruppenpreis <small id="row-group-sub">Kinder × Preis / Mindestgage</small></span>
                     <span class="receipt-val" id="row-group-price">— €</span>
                   </div>
                   <div class="receipt-row" id="row-surcharge-wrap">
-                    <span class="receipt-label">Aufpreis für 2. Vorstellung<small id="row-surcharge-sub">am selben Tag</small></span>
+                    <span class="receipt-label">2. Vorstellung (+0,50 € / Kind)<small>am selben Tag</small></span>
                     <span class="receipt-val" id="row-surcharge">—</span>
                   </div>
                 </div>
@@ -1001,17 +995,16 @@
                   <span class="receipt-total-label">Festbetrag</span>
                   <span class="receipt-total-val" id="receipt-total">— €</span>
                 </div>
-                <div class="receipt-sub-note" id="receipt-sub-note">Das war’s</div>
-                <div class="receipt-fair-note hidden" id="receipt-fair-note"></div>
+                <div class="receipt-sub-note">Das war’s</div>
               </div>
             </div>
 
             <div class="price-info-box">
               <div class="info-steps">zum Ablauf &amp; drumherum</div>
               <ul class="info-list">
-                <li><strong>Kein Aufwand für Sie – großes Theater für die Kinder:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf: mehrteilige Bühnenvorhänge, eigene Licht- und Tontechnik, Live-Musikinstrumente und ausdrucksstarke Masken für viele Figuren.</li>
-                <li><strong>Garantierter Endpreis:</strong> Der berechnete Betrag deckt alles ab (Anfahrt, Technik, Aufbau, Spesen). Keine Vorkasse! Zahlbar per Überweisung als Gesamtbetrag nach dem Spieltag.</li>
-                <li><strong>2 Vorstellungen (an einem Vormittag):</strong> Ab 251 Kindern spielen wir für ein optimales Erlebnis zwei Durchgänge. Der Aufpreis für die 2. Vorstellung beträgt 200 € (Solo) bzw. 400 € (<em>Die Zauberflöte</em>) – Ab 251 Kindern sinkt zudem der Einzelpreis pro Kind automatisch.</li>
+                <li><strong>Kein Aufwand für Sie:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf (Bühnenvorhänge, Licht- und Tontechnik, Live-Musikinstrumente, Masken).</li>
+                <li><strong>Endpreis ohne Vorkasse:</strong> Alles inklusive (Anfahrt, Technik, Aufbau, Spesen). Zahlung per Überweisung nach dem Spieltag.</li>
+                <li><strong>2 Vorstellungen:</strong> +0,50 € pro Kind am selben Tag.</li>
               </ul>
             </div>
           </div>
@@ -1241,16 +1234,8 @@
       var selectedType = '';
       var selectedTitle = '';
 
-      function roundTo10Cents(val) {
-        return Math.round(val * 10) / 10;
-      }
-
       function formatEuroComma(val) {
         return val.toFixed(2).replace('.', ',') + ' €';
-      }
-
-      function formatNumComma(val) {
-        return val.toFixed(2).replace('.', ',');
       }
 
       function calcPrice() {
@@ -1259,54 +1244,20 @@
         var hinweisEl = document.getElementById('hinweis');
         var perChildWrapEl = document.getElementById('row-per-child-wrap');
         var perChildEl = document.getElementById('row-per-child');
-        var perChildSubEl = document.getElementById('row-per-child-sub');
         var groupPriceEl = document.getElementById('row-group-price');
         var groupSubEl = document.getElementById('row-group-sub');
         var surchargeEl = document.getElementById('row-surcharge');
-        var surchargeSubEl = document.getElementById('row-surcharge-sub');
         var totalEl = document.getElementById('receipt-total');
-        var subNoteEl = document.getElementById('receipt-sub-note');
-        var fairNoteEl = document.getElementById('receipt-fair-note');
 
         var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
-
-        var wasPflichtVorst = false;
-        if (vorstEl) {
-          var opt1 = vorstEl.querySelector('option[value="1"]');
-          if (rawKinder >= 251) {
-            vorstEl.value = '2';
-            if (opt1) opt1.disabled = true;
-            vorstEl.dataset.autoTwoShows = '1';
-          } else {
-            if (opt1) opt1.disabled = false;
-            if (vorstEl.dataset.autoTwoShows === '1' && vorstEl.value === '2') {
-              vorstEl.value = '1';
-              wasPflichtVorst = true;
-            }
-            vorstEl.dataset.autoTwoShows = '';
-          }
-        }
-
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
-        if (wasPflichtVorst) {
-          vorst = 1;
-        }
-        var isErmassigt = rawKinder >= 251;
 
         if (perChildWrapEl) perChildWrapEl.classList.remove('hidden');
-        if (fairNoteEl) {
-          fairNoteEl.textContent = '';
-          fairNoteEl.classList.add('hidden');
-        }
-
-        if (perChildSubEl) {
-          perChildSubEl.textContent = isErmassigt ? 'ermäßigter Preis' : '';
-        }
 
         if (!selectedType) {
           if (hinweisEl) {
             if (rawKinder >= 1 || vorst === 2) {
-              hinweisEl.textContent = 'Bitte zuerst oben bei einem Stück auf „Stück übernehmen“ klicken – ohne gewähltes Stück wird kein Preis berechnet.';
+              hinweisEl.textContent = 'Bitte zuerst oben bei einem Stück auf „Stück übernehmen“ klicken.';
               hinweisEl.classList.remove('hidden');
             } else {
               hinweisEl.textContent = '';
@@ -1315,11 +1266,9 @@
           }
           if (perChildEl) perChildEl.textContent = '— €';
           if (groupPriceEl) groupPriceEl.textContent = '— €';
-          if (groupSubEl) groupSubEl.textContent = 'Kinder × Einzelpreis / Mindestgage';
+          if (groupSubEl) groupSubEl.textContent = 'Kinder × Preis / Mindestgage';
           if (surchargeEl) surchargeEl.textContent = '—';
-          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
           if (totalEl) totalEl.textContent = '— €';
-          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
           return;
         }
 
@@ -1329,71 +1278,27 @@
           if (groupPriceEl) groupPriceEl.textContent = '— €';
           if (groupSubEl) groupSubEl.textContent = selectedTitle;
           if (surchargeEl) surchargeEl.textContent = '—';
-          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
           if (totalEl) totalEl.textContent = '— €';
-          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
           return;
         }
 
         var isZF = selectedType === 'zauberfloete';
         var basisPreis = isZF ? 12.0 : 7.0;
-        var zielPreis500 = isZF ? 10.5 : 6.0;
         var mindestgage = isZF ? 1700 : 1000;
-        var basisAufschlag = isZF ? 400 : 200;
-        var zusatzAufschlagUnter250 = isZF ? 100 : 50;
-        var isUnter250Zweite = rawKinder < 250 && vorst === 2;
-        var aufschlagZweite = basisAufschlag + (isUnter250Zweite ? zusatzAufschlagUnter250 : 0);
+        var aufschlagProKind = 0.5;
 
-        if (rawKinder >= 501) {
-          if (hinweisEl) {
-            hinweisEl.textContent = 'Ab 501 Kindern erfolgt die Preisgestaltung individuell auf Anfrage.';
-            hinweisEl.classList.remove('hidden');
-          }
-          if (perChildEl) perChildEl.textContent = 'auf Anfrage';
-          if (groupPriceEl) groupPriceEl.textContent = 'auf Anfrage';
-          if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
-          if (surchargeEl) surchargeEl.textContent = 'auf Anfrage';
-          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
-          if (totalEl) totalEl.textContent = 'auf Anfrage';
-          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
-
-          var pInp = document.getElementById('calc-price-input');
-          var gInp = document.getElementById('calc-gruppenpreis-input');
-          var aInp = document.getElementById('calc-aufschlag-input');
-          var sInp = document.getElementById('calc-stufe-input');
-          var kInp = document.getElementById('calc-perkind-input');
-          if (pInp) pInp.value = 'auf Anfrage';
-          if (gInp) gInp.value = 'auf Anfrage';
-          if (aInp) aInp.value = 'auf Anfrage';
-          if (sInp) sInp.value = 'ab 501 Kinder (auf Anfrage)';
-          if (kInp) kInp.value = 'auf Anfrage';
-          return;
-        }
-
-        var perKind = basisPreis;
-        if (rawKinder >= 251) {
-          var startErmassigt = basisPreis - 0.1;
-          var t = Math.min(1, (rawKinder - 251) / 249);
-          var linearPreis = startErmassigt + t * (zielPreis500 - startErmassigt);
-          perKind = roundTo10Cents(linearPreis);
-        }
-
-        var isMindestgage = rawKinder * perKind < mindestgage;
-        var gruppenpreis = Math.max(rawKinder * perKind, mindestgage);
-        var aufschlag = vorst === 2 ? aufschlagZweite : 0;
+        var roherGruppenpreis = rawKinder * basisPreis;
+        var isMindestgage = roherGruppenpreis < mindestgage;
+        var gruppenpreis = Math.max(roherGruppenpreis, mindestgage);
+        var gruppenpreisGerundet = Math.round(gruppenpreis);
+        var aufschlag = vorst === 2 ? rawKinder * aufschlagProKind : 0;
+        var aufschlagGerundet = Math.round(aufschlag);
         var gesamt = Math.round(gruppenpreis + aufschlag);
-
-        var hints = [];
-        if (isMindestgage) {
-          hints.push('Es greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
-        }
-        if (rawKinder >= 251) {
-          hints.push('Ab 251 Kindern spielen wir für ein optimales Erlebnis zwei Durchgänge.');
-        }
+        var effektivProKind = basisPreis + (vorst === 2 ? aufschlagProKind : 0);
 
         if (hinweisEl) {
-          if (hints.length) {
-            hinweisEl.textContent = hints.join(' ');
+          if (isMindestgage) {
+            hinweisEl.textContent = 'Es greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.';
             hinweisEl.classList.remove('hidden');
           } else {
             hinweisEl.classList.add('hidden');
@@ -1404,45 +1309,19 @@
           perChildWrapEl.classList.toggle('hidden', isMindestgage);
         }
         if (perChildEl) {
-          perChildEl.textContent = formatEuroComma(perKind);
+          perChildEl.textContent = formatEuroComma(effektivProKind);
         }
 
-        if (groupPriceEl) groupPriceEl.textContent = Math.round(gruppenpreis) + ' €';
+        if (groupPriceEl) groupPriceEl.textContent = gruppenpreisGerundet + ' €';
         if (groupSubEl) {
           groupSubEl.textContent = isMindestgage
-            ? ('Mindestgage für ' + selectedTitle + ' (' + rawKinder + ' Kinder)')
+            ? ('Mindestgage für ' + selectedTitle)
             : (rawKinder + ' Kinder · ' + selectedTitle);
         }
         if (surchargeEl) {
-          surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €' + (isUnter250Zweite ? ' *' : '')) : '0 €';
-        }
-        if (surchargeSubEl) {
-          surchargeSubEl.textContent = 'am selben Tag';
+          surchargeEl.textContent = vorst === 2 ? ('+' + formatEuroComma(aufschlag)) : '0 €';
         }
         if (totalEl) totalEl.textContent = gesamt + ' €';
-        if (subNoteEl) {
-          subNoteEl.textContent = 'Das war’s';
-        }
-
-        var notes = [];
-        if (isUnter250Zweite) {
-          notes.push('* Inkl. +' + zusatzAufschlagUnter250 + ' € Zusatz-Aufpreis bei 2 Vorstellungen unter 250 Kindern.');
-        }
-        if (vorst === 2) {
-          var basisProKind = gruppenpreis / rawKinder;
-          var umlageProKind = aufschlag / rawKinder;
-          var gesamtProKind = gesamt / rawKinder;
-          notes.push('Umlage Aufpreis auf alle: (' + aufschlag + ' € / ' + rawKinder + ' Kinder = ' + formatNumComma(umlageProKind) + ' €): ' + formatNumComma(basisProKind) + ' + ' + formatNumComma(umlageProKind) + ' = ' + formatEuroComma(gesamtProKind) + ' / Kind');
-        }
-        if (fairNoteEl) {
-          if (notes.length) {
-            fairNoteEl.textContent = notes.join(' ');
-            fairNoteEl.classList.remove('hidden');
-          } else {
-            fairNoteEl.textContent = '';
-            fairNoteEl.classList.add('hidden');
-          }
-        }
 
         var pInput = document.getElementById('calc-price-input');
         var gInput = document.getElementById('calc-gruppenpreis-input');
@@ -1450,10 +1329,10 @@
         var sInput = document.getElementById('calc-stufe-input');
         var kInput = document.getElementById('calc-perkind-input');
         if (pInput) pInput.value = gesamt + ' €';
-        if (gInput) gInput.value = Math.round(gruppenpreis) + ' €';
-        if (aInput) aInput.value = aufschlag + ' €';
-        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (isErmassigt ? 'ab 251 Kinder (2 Vorstellungen)' : 'bis 250 Kinder');
-        if (kInput) kInput.value = isMindestgage ? 'Mindestgage' : formatEuroComma(perKind);
+        if (gInput) gInput.value = gruppenpreisGerundet + ' €';
+        if (aInput) aInput.value = aufschlagGerundet + ' €';
+        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+        if (kInput) kInput.value = isMindestgage ? 'Mindestgage' : formatEuroComma(effektivProKind);
       }
 
       document.addEventListener('click', function (e) {
