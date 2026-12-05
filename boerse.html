@@ -779,6 +779,43 @@
         if (m) m.classList.add('hidden');
       }
 
+      var lastAutoSlotLine = '';
+
+      function applySlotToNotes(notesEl, slotVal) {
+        if (!notesEl) return;
+        var newLine = 'Anfrage zu: ' + slotVal;
+        var current = notesEl.value;
+
+        if (!current.trim()) {
+          notesEl.value = newLine;
+          lastAutoSlotLine = newLine;
+          return;
+        }
+
+        if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
+          notesEl.value = current.replace(lastAutoSlotLine, newLine);
+          lastAutoSlotLine = newLine;
+          return;
+        }
+
+        var lines = current.split('\n');
+        var replaced = false;
+        for (var i = 0; i < lines.length; i++) {
+          if (/^Anfrage zu:\s*/.test(lines[i].trim())) {
+            lines[i] = newLine;
+            replaced = true;
+            break;
+          }
+        }
+
+        if (replaced) {
+          notesEl.value = lines.join('\n');
+        } else {
+          notesEl.value = newLine + '\n' + current;
+        }
+        lastAutoSlotLine = newLine;
+      }
+
       document.addEventListener('click', function (e) {
         if (e.target.closest('[data-open-legal]')) {
           e.preventDefault();
@@ -804,9 +841,7 @@
           var hiddenSlot = document.getElementById('ausgewaehlter-termin');
           var notes = document.getElementById('wh-anmerkungen');
           if (hiddenSlot) hiddenSlot.value = slotVal;
-          if (notes && !notes.value.trim()) {
-            notes.value = 'Anfrage zu: ' + slotVal;
-          }
+          applySlotToNotes(notes, slotVal);
         }
       });
 
