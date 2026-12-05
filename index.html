@@ -991,7 +991,7 @@
                     <span class="receipt-val" id="row-group-price">— €</span>
                   </div>
                   <div class="receipt-row" id="row-surcharge-wrap">
-                    <span class="receipt-label">Aufpreis für 2. Vorstellung <small id="row-surcharge-sub">nur bei 2 Vorstellungen</small></span>
+                    <span class="receipt-label">Aufpreis für 2. Vorstellung am selben Tag<small id="row-surcharge-sub">am selben Tag</small></span>
                     <span class="receipt-val" id="row-surcharge">—</span>
                   </div>
                 </div>
@@ -999,10 +999,10 @@
 
               <div>
                 <div class="receipt-total">
-                  <span class="receipt-total-label">Unser Festbetrag</span>
+                  <span class="receipt-total-label">Festbetrag</span>
                   <span class="receipt-total-val" id="receipt-total">— €</span>
                 </div>
-                <div class="receipt-sub-note" id="receipt-sub-note">Bitte oben ein Stück auswählen und die Kinderzahl eintragen.</div>
+                <div class="receipt-sub-note" id="receipt-sub-note">Das war’s</div>
                 <div class="receipt-fair-note hidden" id="receipt-fair-note"></div>
               </div>
             </div>
@@ -1011,9 +1011,8 @@
               <div class="info-steps">zum Ablauf &amp; drumherum</div>
               <ul class="info-list">
                 <li><strong>Kein Aufwand für Sie – großes Theater für die Kinder:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf: mehrteilige Bühnenvorhänge, eigene Licht- und Tontechnik, Live-Musikinstrumente und ausdrucksstarke Masken für viele Figuren.</li>
-                <li><strong>Garantierter Endpreis ohne Risiko:</strong> Der berechnete Betrag deckt wirklich alles ab (Anfahrt, Technik, Aufbau, Spesen). Sie zahlen ohne Vorkasse bequem per Überweisung nach dem Spieltag.</li>
-                <li><strong>2 Vorstellungen (am Vormittag):</strong> Ab 251 Kindern spielen wir für ein optimales Erlebnis automatisch zwei Durchgänge (darunter auf Wunsch frei wählbar). Der Aufpreis für die 2. Vorstellung beträgt 250 € (Solo) bzw. 500 € (<em>Die Zauberflöte</em>) – ab 250 Kindern reduziert sich dieser auf 200 € bzw. 400 €.</li>
-                <li><strong>Mindestgage &amp; Staffelrabatt:</strong> Mindestgage 1.000 € (Solo) bzw. 1.700 € (<em>Die Zauberflöte</em>). Ab 250 Kindern sinkt zudem der Einzelpreis pro Kind automatisch.</li>
+                <li><strong>Garantierter Endpreis:</strong> Der berechnete Betrag deckt alles ab (Anfahrt, Technik, Aufbau, Spesen). Keine Vorkasse! Zahlbar per Überweisung als Gesamtbetrag nach dem Spieltag.</li>
+                <li><strong>2 Vorstellungen (an einem Vormittag):</strong> Ab 251 Kindern spielen wir für ein optimales Erlebnis zwei Durchgänge. Der Aufpreis für die 2. Vorstellung beträgt 200 € (Solo) bzw. 400 € (<em>Die Zauberflöte</em>) – Ab 251 Kindern sinkt zudem der Einzelpreis pro Kind automatisch.</li>
               </ul>
             </div>
           </div>
@@ -1251,6 +1250,10 @@
         return val.toFixed(2).replace('.', ',') + ' €';
       }
 
+      function formatNumComma(val) {
+        return val.toFixed(2).replace('.', ',');
+      }
+
       function calcPrice() {
         var kinderEl = document.getElementById('kinder');
         var vorstEl = document.getElementById('vorstellungen');
@@ -1268,17 +1271,27 @@
 
         var rawKinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
 
+        var wasPflichtVorst = false;
         if (vorstEl) {
           var opt1 = vorstEl.querySelector('option[value="1"]');
           if (rawKinder >= 251) {
             vorstEl.value = '2';
             if (opt1) opt1.disabled = true;
+            vorstEl.dataset.autoTwoShows = '1';
           } else {
             if (opt1) opt1.disabled = false;
+            if (vorstEl.dataset.autoTwoShows === '1' && vorstEl.value === '2') {
+              vorstEl.value = '1';
+              wasPflichtVorst = true;
+            }
+            vorstEl.dataset.autoTwoShows = '';
           }
         }
 
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
+        if (wasPflichtVorst) {
+          vorst = 1;
+        }
         var isErmassigt = rawKinder >= 250;
 
         if (perChildWrapEl) perChildWrapEl.classList.remove('hidden');
@@ -1297,9 +1310,9 @@
           if (groupPriceEl) groupPriceEl.textContent = '— €';
           if (groupSubEl) groupSubEl.textContent = 'Kinder × Einzelpreis / Mindestgage';
           if (surchargeEl) surchargeEl.textContent = vorst === 2 ? 'wird berechnet' : '—';
-          if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? 'bei 2 Vorstellungen' : 'nur bei 2 Vorstellungen';
+          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
           if (totalEl) totalEl.textContent = '— €';
-          if (subNoteEl) subNoteEl.textContent = 'Bitte oben ein Stück auswählen und die Kinderzahl eintragen.';
+          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
           return;
         }
 
@@ -1309,9 +1322,9 @@
           if (groupPriceEl) groupPriceEl.textContent = '— €';
           if (groupSubEl) groupSubEl.textContent = selectedTitle;
           if (surchargeEl) surchargeEl.textContent = vorst === 2 ? 'wird berechnet' : '—';
-          if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? 'bei 2 Vorstellungen' : 'nur bei 2 Vorstellungen';
+          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
           if (totalEl) totalEl.textContent = '— €';
-          if (subNoteEl) subNoteEl.textContent = selectedTitle + ' gewählt – bitte noch die Kinderzahl eintragen.';
+          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
           return;
         }
 
@@ -1319,7 +1332,10 @@
         var basisPreis = isZF ? 12.0 : 7.0;
         var zielPreis500 = isZF ? 10.5 : 6.0;
         var mindestgage = isZF ? 1700 : 1000;
-        var aufschlagZweite = rawKinder >= 250 ? (isZF ? 400 : 200) : (isZF ? 500 : 250);
+        var basisAufschlag = isZF ? 400 : 200;
+        var zusatzAufschlagUnter250 = isZF ? 100 : 50;
+        var isUnter250Zweite = rawKinder < 250 && vorst === 2;
+        var aufschlagZweite = basisAufschlag + (isUnter250Zweite ? zusatzAufschlagUnter250 : 0);
 
         if (rawKinder >= 501) {
           if (hinweisEl) {
@@ -1330,9 +1346,9 @@
           if (groupPriceEl) groupPriceEl.textContent = 'auf Anfrage';
           if (groupSubEl) groupSubEl.textContent = rawKinder + ' Kinder · ' + selectedTitle;
           if (surchargeEl) surchargeEl.textContent = 'auf Anfrage';
-          if (surchargeSubEl) surchargeSubEl.textContent = 'individuelle Abstimmung';
+          if (surchargeSubEl) surchargeSubEl.textContent = 'am selben Tag';
           if (totalEl) totalEl.textContent = 'auf Anfrage';
-          if (subNoteEl) subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · Preis auf Anfrage.';
+          if (subNoteEl) subNoteEl.textContent = 'Das war’s';
 
           var pInp = document.getElementById('calc-price-input');
           var gInp = document.getElementById('calc-gruppenpreis-input');
@@ -1365,7 +1381,7 @@
           hints.push('Es greift die Mindestgage von ' + mindestgage + ' € für ' + selectedTitle + '.');
         }
         if (rawKinder >= 251) {
-          hints.push('Ab 251 Kindern sind 2 Vorstellungen verpflichtend.');
+          hints.push('Ab 251 Kindern spielen wir für ein optimales Erlebnis zwei Durchgänge.');
         }
 
         if (hinweisEl) {
@@ -1390,19 +1406,35 @@
             ? ('Mindestgage für ' + selectedTitle + ' (' + rawKinder + ' Kinder)')
             : (rawKinder + ' Kinder · ' + selectedTitle);
         }
-        if (surchargeEl) surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €') : '0 €';
-        if (surchargeSubEl) surchargeSubEl.textContent = vorst === 2 ? '2. Vorstellung am selben Tag' : 'nur bei 2 Vorstellungen';
+        if (surchargeEl) {
+          surchargeEl.textContent = vorst === 2 ? ('+' + aufschlag + ' €' + (isUnter250Zweite ? ' *' : '')) : '0 €';
+        }
+        if (surchargeSubEl) {
+          surchargeSubEl.textContent = 'am selben Tag';
+        }
         if (totalEl) totalEl.textContent = gesamt + ' €';
         if (subNoteEl) {
-          subNoteEl.textContent = selectedTitle + ' · ' + rawKinder + ' Kinder · ' + (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+          subNoteEl.textContent = 'Das war’s';
         }
 
-        if (fairNoteEl && vorst === 2) {
+        var notes = [];
+        if (isUnter250Zweite) {
+          notes.push('* Inkl. +' + zusatzAufschlagUnter250 + ' € Zusatz-Aufpreis bei 2 Vorstellungen unter 250 Kindern.');
+        }
+        if (vorst === 2) {
           var basisProKind = gruppenpreis / rawKinder;
           var umlageProKind = aufschlag / rawKinder;
           var gesamtProKind = gesamt / rawKinder;
-          fairNoteEl.textContent = 'Umlage Aufpreis für 2. Vorstellung fair auf die ganze Gruppe verteilt (' + aufschlag + ' € / ' + rawKinder + ' Kinder): ' + formatEuroComma(basisProKind).replace(' €', '') + ' + ' + formatEuroComma(umlageProKind).replace(' €', '') + ' = ' + formatEuroComma(gesamtProKind) + ' / Kind';
-          fairNoteEl.classList.remove('hidden');
+          notes.push('Umlage Aufpreis auf alle: (' + aufschlag + ' € / ' + rawKinder + ' Kinder = ' + formatNumComma(umlageProKind) + ' €): ' + formatNumComma(basisProKind) + ' + ' + formatNumComma(umlageProKind) + ' = ' + formatEuroComma(gesamtProKind) + ' / Kind');
+        }
+        if (fairNoteEl) {
+          if (notes.length) {
+            fairNoteEl.textContent = notes.join(' ');
+            fairNoteEl.classList.remove('hidden');
+          } else {
+            fairNoteEl.textContent = '';
+            fairNoteEl.classList.add('hidden');
+          }
         }
 
         var pInput = document.getElementById('calc-price-input');
