@@ -60,10 +60,11 @@
 
     header {
       position: relative;
+      z-index: 40;
       background: var(--teal-dark);
       border-radius: 0 0 20px 20px;
       padding: 1.15rem 1.25rem 1.15rem;
-      box-shadow: 0 8px 22px rgba(14, 67, 71, 0.18);
+      box-shadow: 0 14px 30px rgba(8, 41, 44, 0.28), 0 4px 10px rgba(14, 67, 71, 0.18);
       text-align: center;
     }
 
@@ -118,7 +119,7 @@
       background: var(--teal-dark);
       padding: 0.75rem 1.25rem;
       border-radius: 0 0 20px 20px;
-      box-shadow: 0 8px 22px rgba(14, 67, 71, 0.22);
+      box-shadow: 0 14px 30px rgba(8, 41, 44, 0.32);
     }
 
     @media (min-width: 640px) {
@@ -161,6 +162,11 @@
         border-radius: 0 0 16px 16px;
       }
       .nav-link { font-size: 0.88rem; }
+    }
+
+    main.container {
+      position: relative;
+      z-index: 10;
     }
 
     .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
@@ -492,6 +498,10 @@
       font-size: 0.92rem;
       color: var(--ink);
     }
+    .contact-greeting {
+      color: var(--info-ink);
+      font-style: italic;
+    }
     .contact-footer-note a { color: var(--btn-main); font-weight: 700; text-decoration: none; }
     .contact-footer-note a:hover { text-decoration: underline; }
 
@@ -654,6 +664,7 @@
             <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
             <div class="contact-meta">
               <span class="contact-person">Norbert Galiger · Theaterbüro</span>
+              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
               <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
             </div>
           </div>
@@ -703,6 +714,7 @@
             <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
             <div class="contact-meta">
               <span class="contact-person">Norbert Galiger · Theaterbüro</span>
+              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
               <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
             </div>
           </div>
