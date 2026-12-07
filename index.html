@@ -36,9 +36,9 @@
       --fs-small: 0.85rem;
       --fs-xs: 0.78rem;
       --step-font: 'Fraunces', Georgia, serif;
-      --step-size: clamp(1.08rem, 2.2vw, 1.24rem);
+      --step-size: 1.2rem;
       --step-color: #7C2D12;
-      --step-on-orange: #FFF7D6;
+      --step-on-orange: #FFFDF7;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -78,7 +78,7 @@
       background: var(--orange-main);
       border-radius: 0 0 20px 20px;
       padding: 1.15rem 1.25rem;
-      box-shadow: 0 14px 30px rgba(110, 46, 6, 0.28), 0 4px 10px rgba(169, 77, 14, 0.18);
+      box-shadow: 0 22px 42px rgba(35, 18, 6, 0.42), 0 8px 18px rgba(35, 18, 6, 0.25);
       text-align: center;
     }
 
@@ -132,7 +132,7 @@
       background: var(--orange-main);
       padding: 0.75rem 1.25rem;
       border-radius: 0 0 20px 20px;
-      box-shadow: 0 14px 30px rgba(110, 46, 6, 0.32);
+      box-shadow: 0 22px 42px rgba(35, 18, 6, 0.44), 0 8px 18px rgba(35, 18, 6, 0.26);
     }
 
     @media (min-width: 640px) {
@@ -560,7 +560,9 @@
     }
     @media (min-width: 640px) { .stueck-pflicht-banner { margin: 1.1rem 1.6rem 0; } }
 
-    .step-heading {
+    .step-heading,
+    .calc-shell label.step-heading,
+    .info-steps {
       font-family: var(--step-font);
       font-size: var(--step-size);
       font-weight: 700;
@@ -778,11 +780,6 @@
       gap: 0.75rem;
     }
     .info-steps {
-      font-family: var(--step-font);
-      font-weight: 700;
-      color: var(--step-color);
-      font-size: var(--step-size);
-      line-height: 1.25;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid rgba(217, 155, 56, 0.45);
     }
