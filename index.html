@@ -267,6 +267,12 @@
       align-items: center;
       text-align: center;
       gap: 0.55rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .slide-card.is-selected {
+      border: 2.5px solid var(--orange-main);
+      box-shadow: 0 10px 26px rgba(212, 106, 30, 0.22);
     }
 
     @media (min-width: 640px) {
@@ -277,6 +283,11 @@
       background: linear-gradient(180deg, var(--zf-blue-soft) 0%, #EEF4FA 52%, var(--cream) 100%);
       border: 2px solid var(--zf-blue);
       box-shadow: 0 10px 24px rgba(30, 58, 95, 0.16);
+    }
+
+    .slide-card.card-zauberfloete.is-selected {
+      border: 3px solid var(--zf-blue);
+      box-shadow: 0 12px 28px rgba(30, 58, 95, 0.28);
     }
 
     .card-badge-corner {
@@ -317,6 +328,11 @@
       flex-shrink: 0;
       cursor: zoom-in;
       transition: transform 0.2s ease;
+    }
+
+    .round-icon:focus-visible {
+      outline: 3px solid var(--orange-deep);
+      outline-offset: 3px;
     }
 
     .card-zauberfloete .round-icon {
@@ -378,8 +394,16 @@
       align-items: center;
       justify-content: center;
       padding: 0.5rem 0.85rem;
+      transition: background 0.15s ease;
     }
     .btn-pick:hover { background: var(--btn-hover); }
+    .btn-pick.is-selected {
+      background: var(--orange-deep);
+      color: var(--gold-soft);
+    }
+    .btn-pick.is-selected:hover {
+      background: #873C0A;
+    }
 
     .lightbox {
       position: fixed;
@@ -395,12 +419,35 @@
       cursor: zoom-out;
     }
 
+    .lightbox-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.55);
+      color: var(--white);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-close:hover {
+      background: var(--btn-main);
+      border-color: var(--white);
+    }
+
     .lightbox img {
       max-width: 100%;
       max-height: 82vh;
       object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+      cursor: zoom-out;
     }
 
     .lightbox-caption {
@@ -822,7 +869,7 @@
 
     <section class="hero">
       <h1>Theater Maskara kommt an Ihre Schule</h1>
-      <p>Wir kommen in Ihre Turnhalle oder große Aula und nehmen Sie mit in das Reich der Märchen – mit Masken, Musik und Geschichten.</p>
+      <p>Wir kommen in Ihre Turnhalle oder große Aula und laden Sie ein in das Reich der Märchen – mit Masken, Musik und Geschichten.</p>
     </section>
 
     <section id="stuecke">
@@ -837,8 +884,8 @@
       <div class="slide-track" id="slide-track">
         <article class="slide-card card-zauberfloete">
           <span class="card-badge-trio">Trio-Inszenierung</span>
-          <div class="round-icon" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
-            <img src="Info-Za.webp" alt="Die Zauberflöte">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Die Zauberflöte vergrößern" data-full-src="Info-Za.webp" data-full-title="Die Zauberflöte">
+            <img src="Info-Za.webp" alt="Die Zauberflöte" loading="lazy">
           </div>
           <h3 class="slide-title">Die Zauberflöte</h3>
           <div class="slide-meta">6 × 8 m, Höhe 4,5 m</div>
@@ -848,8 +895,8 @@
 
         <article class="slide-card">
           <span class="card-badge-corner">Neu</span>
-          <div class="round-icon" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
-            <img src="Info-G.webp" alt="Das Glückskind">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Das Glückskind vergrößern" data-full-src="Info-G.webp" data-full-title="Das Glückskind">
+            <img src="Info-G.webp" alt="Das Glückskind" loading="lazy">
           </div>
           <h3 class="slide-title">Das Glückskind</h3>
           <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m</div>
@@ -858,8 +905,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
-            <img src="Info-HZ.webp" alt="Zottelhaube">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Zottelhaube vergrößern" data-full-src="Info-HZ.webp" data-full-title="Zottelhaube">
+            <img src="Info-HZ.webp" alt="Zottelhaube" loading="lazy">
           </div>
           <h3 class="slide-title">Zottelhaube</h3>
           <div class="slide-meta">ca. 6 × 4 m, Höhe 4 m</div>
@@ -868,8 +915,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
-            <img src="Info-V.webp" alt="Der goldene Vogel">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Der goldene Vogel vergrößern" data-full-src="Info-V.webp" data-full-title="Der goldene Vogel">
+            <img src="Info-V.webp" alt="Der goldene Vogel" loading="lazy">
           </div>
           <h3 class="slide-title">Der goldene Vogel</h3>
           <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m</div>
@@ -878,8 +925,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
-            <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Die Prinzessin auf dem Baum vergrößern" data-full-src="Info-B.webp" data-full-title="Die Prinzessin auf dem Baum">
+            <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum" loading="lazy">
           </div>
           <h3 class="slide-title">Die Prinzessin auf dem Baum</h3>
           <div class="slide-meta">ca. 7 × 5 m, Höhe 4 m</div>
@@ -888,8 +935,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
-            <img src="Info-Es.webp" alt="Das Eselein">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Das Eselein vergrößern" data-full-src="Info-Es.webp" data-full-title="Das Eselein">
+            <img src="Info-Es.webp" alt="Das Eselein" loading="lazy">
           </div>
           <h3 class="slide-title">Das Eselein</h3>
           <div class="slide-meta">ca. 6 × 4 m, Höhe 3 m</div>
@@ -898,8 +945,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
-            <img src="Info-K.webp" alt="Die Kristallkugel">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Die Kristallkugel vergrößern" data-full-src="Info-K.webp" data-full-title="Die Kristallkugel">
+            <img src="Info-K.webp" alt="Die Kristallkugel" loading="lazy">
           </div>
           <h3 class="slide-title">Die Kristallkugel</h3>
           <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
@@ -908,8 +955,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
-            <img src="Info-Wa.webp" alt="Das Wasser des Lebens">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Das Wasser des Lebens vergrößern" data-full-src="Info-Wa.webp" data-full-title="Das Wasser des Lebens">
+            <img src="Info-Wa.webp" alt="Das Wasser des Lebens" loading="lazy">
           </div>
           <h3 class="slide-title">Das Wasser des Lebens</h3>
           <div class="slide-meta">ca. 7 × 5 m, Höhe 3 m</div>
@@ -918,8 +965,8 @@
         </article>
 
         <article class="slide-card">
-          <div class="round-icon" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
-            <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin">
+          <div class="round-icon" role="button" tabindex="0" aria-label="Plakat Der faule Lars und die Prinzessin vergrößern" data-full-src="Info-L.webp" data-full-title="Der faule Lars und die Prinzessin">
+            <img src="Info-L.webp" alt="Der faule Lars und die Prinzessin" loading="lazy">
           </div>
           <h3 class="slide-title">Der faule Lars &amp; die Prinzessin</h3>
           <div class="slide-meta">ca. 7 × 4 m, Höhe 3 m</div>
@@ -928,7 +975,8 @@
         </article>
       </div>
 
-      <p class="stuecke-common-note">Alle Märchen-Solostücke für Vor- und Grundschule · <em>Die Zauberflöte</em> – Masken-Singspiel ab Grundschule bis Unter- und Mittelstufe
+      <p class="stuecke-common-note">
+        <strong>Empfehlung:</strong> Alle Märchen-Solostücke für Vorschule und Grundschule · <em>Die Zauberflöte</em> – Masken-Singspiel ab Grundschule bis Oberstufe
       </p>
     </section>
 
@@ -941,9 +989,9 @@
           <span class="stueck-gewaehlt-titel" id="stueck-gewaehlt-titel"></span>
         </div>
 
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="anfrage">Termin anfragen</button>
-          <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
+        <div class="tabs" role="tablist" aria-label="Anfrageart wählen">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="anfrage">Termin anfragen</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
         <form id="form-anfrage" name="termin-anfrage" method="POST" action="/danke.html?typ=termin" data-netlify="true" data-netlify-honeypot="bot-field">
@@ -951,6 +999,7 @@
           <input type="hidden" id="calc-price-input" name="berechneter_preis" value="">
           <input type="hidden" id="calc-gruppenpreis-input" name="gruppenpreis" value="">
           <input type="hidden" id="calc-aufschlag-input" name="aufschlag_zweite_vorstellung" value="">
+          <input type="hidden" id="calc-rabatt-input" name="aktionsrabatt" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
           <input type="hidden" id="stueck" name="stueck" value="">
@@ -984,12 +1033,16 @@
                     <span class="receipt-val" id="row-per-child">— €</span>
                   </div>
                   <div class="receipt-row">
-                    <span class="receipt-label">Gruppenpreis<small id="row-group-sub">Kinder × Preis oder Mindestgage</small></span>
+                    <span class="receipt-label">Gruppenpreis<small id="row-group-sub">Kinder × Preis / Mindestgage</small></span>
                     <span class="receipt-val" id="row-group-price">— €</span>
                   </div>
                   <div class="receipt-row" id="row-surcharge-wrap">
                     <span class="receipt-label" id="row-surcharge-label">2. Vorstellung<small>am selben Tag</small></span>
                     <span class="receipt-val" id="row-surcharge">—</span>
+                  </div>
+                  <div class="receipt-row hidden" id="row-discount-wrap">
+                    <span class="receipt-label" id="row-discount-label">Aktionsrabatt<small>Januar, September oder Oktober</small></span>
+                    <span class="receipt-val" id="row-discount">−50 €</span>
                   </div>
                 </div>
               </div>
@@ -1008,7 +1061,7 @@
                 <div class="info-steps">zum Ablauf &amp; drumherum</div>
                 <ul class="info-list" style="margin-top:0.65rem;">
                   <li><strong>Kein Aufwand für Sie:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf (Bühnenvorhänge, Licht- und Tontechnik, Live-Musikinstrumente, Masken).</li>
-                  <li><strong>Endpreis ohne Vorkasse:</strong> Alles inklusive (Anfahrt, Licht- und Tontechnik, Aufbau, Spesen, Spiel). Zahlung per Überweisung nach dem Spieltag.</li>
+                  <li><strong>Endpreis ohne Vorkasse:</strong> Alles inklusive (Anfahrt, Technik, Aufbau, Spesen). Zahlung per Überweisung nach dem Spieltag.</li>
                   <li id="info-zweite-vorstellung"><strong>2 Vorstellungen:</strong> +0,60 € pro Kind (Solo) bzw. +1,30 € pro Kind (<em>Die Zauberflöte</em>) am selben Tag.</li>
                 </ul>
               </div>
@@ -1051,7 +1104,7 @@
             </div>
           </div>
 
-          <div class="hinweis">Aktionsmonate: -50 € auf den Endpreis! Gültig für Januar, September & Oktober</div>
+          <div class="hinweis">Aktionsmonate: Buchung im Januar, September oder Oktober = -50 € auf den Endpreis!</div>
 
           <div class="form-group">
             <label for="anmerkungen">Anmerkungen</label>
@@ -1097,9 +1150,14 @@
             </div>
 
             <div class="form-group">
-              <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-              <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+              <label for="rr-datum">Wunschtag</label>
+              <input type="date" id="rr-datum" name="wunschtag">
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
+            <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
           </div>
 
           <div class="form-group">
@@ -1133,6 +1191,7 @@
   </div>
 
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Plakat vergrößert">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Plakat schließen">✕</button>
     <img id="lightbox-img" src="" alt="">
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
@@ -1188,6 +1247,14 @@
       window.addEventListener('load', measureDock);
       measureDock();
 
+      var todayStr = new Date().toISOString().split('T')[0];
+      var wunschdatum1El = document.getElementById('wunschdatum');
+      var wunschdatum2El = document.getElementById('wunschdatum2');
+      var rrDatumEl = document.getElementById('rr-datum');
+      if (wunschdatum1El) wunschdatum1El.min = todayStr;
+      if (wunschdatum2El) wunschdatum2El.min = todayStr;
+      if (rrDatumEl) rrDatumEl.min = todayStr;
+
       var track = document.getElementById('slide-track');
       var prevBtn = document.getElementById('slide-prev');
       var nextBtn = document.getElementById('slide-next');
@@ -1233,7 +1300,9 @@
         var fr = document.getElementById('form-rueckruf');
         var isAnfrage = tabName === 'anfrage';
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+          var isActive = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
         if (fa) fa.classList.toggle('hidden', !isAnfrage);
         if (fr) fr.classList.toggle('hidden', isAnfrage);
@@ -1241,9 +1310,36 @@
 
       var selectedType = '';
       var selectedTitle = '';
+      var userChoseTwoShows = false;
+
+      function syncPickButtons() {
+        document.querySelectorAll('.slide-card').forEach(function (card) {
+          var btn = card.querySelector('.btn-pick[data-pick-title]');
+          if (!btn) return;
+          var isSelected = selectedTitle && btn.getAttribute('data-pick-title') === selectedTitle;
+          card.classList.toggle('is-selected', isSelected);
+          btn.classList.toggle('is-selected', isSelected);
+          btn.textContent = isSelected ? '✓ Ausgewählt (abwählen)' : 'Stück übernehmen';
+        });
+      }
+
+      function isAktionsmonat(dateValue) {
+        if (!dateValue) return false;
+        var parts = dateValue.split('-');
+        if (parts.length < 2) return false;
+        var month = parseInt(parts[1], 10);
+        return month === 1 || month === 9 || month === 10;
+      }
 
       function formatEuroComma(val) {
         return val.toFixed(2).replace('.', ',') + ' €';
+      }
+
+      function clearHiddenPriceFields() {
+        ['calc-price-input', 'calc-gruppenpreis-input', 'calc-aufschlag-input', 'calc-rabatt-input', 'calc-stufe-input', 'calc-perkind-input'].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.value = '';
+        });
       }
 
       function calcPrice() {
@@ -1256,6 +1352,8 @@
         var groupSubEl = document.getElementById('row-group-sub');
         var surchargeLabelEl = document.getElementById('row-surcharge-label');
         var surchargeEl = document.getElementById('row-surcharge');
+        var discountWrapEl = document.getElementById('row-discount-wrap');
+        var discountEl = document.getElementById('row-discount');
         var totalEl = document.getElementById('receipt-total');
         var infoZweiteEl = document.getElementById('info-zweite-vorstellung');
 
@@ -1266,17 +1364,14 @@
           if (rawKinder >= 251) {
             vorstEl.value = '2';
             if (opt1) opt1.disabled = true;
-            vorstEl.dataset.autoTwoShows = '1';
           } else {
             if (opt1) opt1.disabled = false;
-            if (vorstEl.dataset.autoTwoShows === '1') {
-              vorstEl.value = '1';
-            }
-            vorstEl.dataset.autoTwoShows = '';
+            vorstEl.value = userChoseTwoShows ? '2' : '1';
           }
         }
 
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
+        var hasAktion = wunschdatum1El ? isAktionsmonat(wunschdatum1El.value) : false;
 
         if (infoZweiteEl) {
           infoZweiteEl.innerHTML = rawKinder >= 251
@@ -1284,7 +1379,12 @@
             : '<strong>2 Vorstellungen:</strong> +0,60 € pro Kind (Solo) bzw. +1,30 € pro Kind (<em>Die Zauberflöte</em>) am selben Tag.';
         }
 
+        if (discountWrapEl) {
+          discountWrapEl.classList.toggle('hidden', !hasAktion);
+        }
+
         if (!selectedType) {
+          clearHiddenPriceFields();
           if (hinweisEl) {
             if (rawKinder >= 1 || vorst === 2) {
               hinweisEl.textContent = 'Bitte zuerst oben bei einem Stück auf „Stück übernehmen“ klicken.';
@@ -1300,6 +1400,7 @@
           if (groupSubEl) groupSubEl.textContent = 'Kinder × Preis / Mindestgage';
           if (surchargeLabelEl) surchargeLabelEl.innerHTML = '2. Vorstellung<small>am selben Tag</small>';
           if (surchargeEl) surchargeEl.textContent = '—';
+          if (discountEl) discountEl.textContent = '−50 €';
           if (totalEl) totalEl.textContent = '— €';
           return;
         }
@@ -1314,12 +1415,14 @@
         }
 
         if (!rawKinder || rawKinder < 1) {
+          clearHiddenPriceFields();
           if (hinweisEl) hinweisEl.classList.add('hidden');
           if (perChildEl) perChildEl.textContent = formatEuroComma(basisPreis);
           if (perChildSubEl) perChildSubEl.textContent = 'regulärer Satz';
           if (groupPriceEl) groupPriceEl.textContent = '— €';
           if (groupSubEl) groupSubEl.textContent = selectedTitle;
           if (surchargeEl) surchargeEl.textContent = '—';
+          if (discountEl) discountEl.textContent = '−50 €';
           if (totalEl) totalEl.textContent = '— €';
           return;
         }
@@ -1328,7 +1431,9 @@
         var isMindestgage = roherGruppenpreis < mindestgage;
         var gruppenpreisGerundet = Math.round(Math.max(roherGruppenpreis, mindestgage));
         var aufschlagGerundet = vorst === 2 ? Math.round(rawKinder * aufschlagProKind) : 0;
-        var gesamt = gruppenpreisGerundet + aufschlagGerundet;
+        var zwischensumme = gruppenpreisGerundet + aufschlagGerundet;
+        var rabatt = hasAktion ? Math.min(50, zwischensumme) : 0;
+        var gesamt = zwischensumme - rabatt;
 
         var hints = [];
         if (isMindestgage) {
@@ -1364,17 +1469,25 @@
         if (surchargeEl) {
           surchargeEl.textContent = vorst === 2 ? ('+' + aufschlagGerundet + ' €') : '0 €';
         }
+        if (discountEl) {
+          discountEl.textContent = '−' + rabatt + ' €';
+        }
         if (totalEl) totalEl.textContent = gesamt + ' €';
 
         var pInput = document.getElementById('calc-price-input');
         var gInput = document.getElementById('calc-gruppenpreis-input');
         var aInput = document.getElementById('calc-aufschlag-input');
+        var rInput = document.getElementById('calc-rabatt-input');
         var sInput = document.getElementById('calc-stufe-input');
         var kInput = document.getElementById('calc-perkind-input');
         if (pInput) pInput.value = gesamt + ' €';
         if (gInput) gInput.value = gruppenpreisGerundet + ' €';
         if (aInput) aInput.value = aufschlagGerundet + ' €';
-        if (sInput) sInput.value = isMindestgage ? 'Mindestgage' : (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+        if (rInput) rInput.value = rabatt > 0 ? ('-' + rabatt + ' €') : '0 €';
+        if (sInput) {
+          var stufeLabel = isMindestgage ? 'Mindestgage' : (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
+          sInput.value = rabatt > 0 ? (stufeLabel + ' + Aktionsmonat (-' + rabatt + ' €)') : stufeLabel;
+        }
         if (kInput) kInput.value = formatEuroComma(basisPreis);
       }
 
@@ -1390,7 +1503,7 @@
           return;
         }
 
-        if (e.target.id === 'lightbox' || e.target.closest('.lightbox-caption')) {
+        if (e.target.id === 'lightbox' || e.target.id === 'lightbox-img' || e.target.closest('#lightbox-close') || e.target.closest('.lightbox-caption')) {
           closeLightbox();
           return;
         }
@@ -1409,15 +1522,25 @@
 
         var pick = e.target.closest('.btn-pick[data-pick-type]');
         if (pick) {
-          selectedType = pick.getAttribute('data-pick-type') || '';
-          selectedTitle = pick.getAttribute('data-pick-title') || '';
+          var clickedTitle = pick.getAttribute('data-pick-title') || '';
           var stueckInput = document.getElementById('stueck');
           var stueckTitelInput = document.getElementById('stueck-titel-input');
           var gewaehltEl = document.getElementById('stueck-gewaehlt-titel');
+
+          if (selectedTitle === clickedTitle) {
+            e.preventDefault();
+            selectedType = '';
+            selectedTitle = '';
+          } else {
+            selectedType = pick.getAttribute('data-pick-type') || '';
+            selectedTitle = clickedTitle;
+            switchTab('anfrage');
+          }
+
           if (stueckInput) stueckInput.value = selectedTitle;
           if (stueckTitelInput) stueckTitelInput.value = selectedTitle;
           if (gewaehltEl) gewaehltEl.textContent = selectedTitle;
-          switchTab('anfrage');
+          syncPickButtons();
           calcPrice();
         }
       });
@@ -1441,12 +1564,36 @@
       var kinderInput = document.getElementById('kinder');
       var vorstSelect = document.getElementById('vorstellungen');
       if (kinderInput) kinderInput.addEventListener('input', calcPrice);
-      if (vorstSelect) vorstSelect.addEventListener('change', calcPrice);
+      if (vorstSelect) {
+        vorstSelect.addEventListener('change', function () {
+          var rawKinder = kinderInput ? parseInt(kinderInput.value, 10) : 0;
+          if (!rawKinder || rawKinder < 251) {
+            userChoseTwoShows = vorstSelect.value === '2';
+          }
+          calcPrice();
+        });
+      }
+      if (wunschdatum1El) {
+        wunschdatum1El.addEventListener('change', function () {
+          if (wunschdatum2El) {
+            wunschdatum2El.min = wunschdatum1El.value || todayStr;
+            if (wunschdatum2El.value && wunschdatum1El.value && wunschdatum2El.value < wunschdatum1El.value) {
+              wunschdatum2El.value = '';
+            }
+          }
+          calcPrice();
+        });
+      }
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
           closeLightbox();
           closeLegal();
+          return;
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('round-icon')) {
+          e.preventDefault();
+          openLightbox(e.target.getAttribute('data-full-src'), e.target.getAttribute('data-full-title') || '');
         }
       });
     })();
