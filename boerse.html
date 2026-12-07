@@ -200,6 +200,17 @@
       .boerse-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
+    .boerse-empty {
+      grid-column: 1 / -1;
+      background: var(--cream);
+      border: 1px solid #D3DFE4;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+
     .slot-card {
       position: relative;
       background: var(--cream);
@@ -385,6 +396,17 @@
     .form-shell textarea { resize: vertical; min-height: 68px; }
     .form-shell input:focus, .form-shell textarea:focus { outline: none; border-color: var(--teal-dark); }
 
+    .platz-hinweis {
+      margin-bottom: 0.9rem;
+      padding: 0.65rem 0.85rem;
+      background: #E5F1F2;
+      border-left: 4px solid var(--teal-dark);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--teal-deep);
+    }
+
     .checkbox-group {
       display: flex;
       align-items: center;
@@ -555,40 +577,7 @@
     </section>
 
     <section id="plaetze">
-      <div class="boerse-grid">
-        <article class="slot-card">
-          <div class="round-icon">
-            <img src="Info-B.webp" alt="Die Prinzessin auf dem Baum">
-          </div>
-          <h2 class="slot-title">Die Prinzessin auf dem Baum</h2>
-          <div class="slot-rows">
-            <div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">Mo, 12. Juli 2027</span></div>
-            <div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">09:30 Uhr</span></div>
-          </div>
-          <div class="seats-box">
-            <div class="seats-main">ca. 60 freie Plätze</div>
-            <div class="seats-sub">Weiherhaus Theater · Ortenburg</div>
-          </div>
-          <a href="#anfrage-wh" class="btn-pick" data-slot="Die Prinzessin auf dem Baum – Mo, 12. Juli 2027, 09:30 Uhr">Plätze anfragen</a>
-        </article>
-
-        <article class="slot-card">
-          <span class="card-badge-neu">Neu</span>
-          <div class="round-icon">
-            <img src="Info-G.webp" alt="Das Glückskind">
-          </div>
-          <h2 class="slot-title">Das Glückskind</h2>
-          <div class="slot-rows">
-            <div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">Do, 22. Juli 2027</span></div>
-            <div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">09:00 Uhr</span></div>
-          </div>
-          <div class="seats-box">
-            <div class="seats-main">ca. 25 freie Plätze</div>
-            <div class="seats-sub">Weiherhaus Theater · Ortenburg</div>
-          </div>
-          <a href="#anfrage-wh" class="btn-pick" data-slot="Das Glückskind – Do, 22. Juli 2027, 09:00 Uhr">Plätze anfragen</a>
-        </article>
-      </div>
+      <div class="boerse-grid" id="boerse-grid"></div>
     </section>
 
     <section id="anfrage-wh">
@@ -614,6 +603,8 @@
               <input type="text" id="wh-gruppe" name="gruppe" required>
             </div>
           </div>
+
+          <div class="platz-hinweis hidden" id="wh-platz-hinweis"></div>
 
           <div class="two-col-row">
             <div class="form-group">
@@ -736,6 +727,29 @@
 
   <script>
     (function () {
+      var BOERSE_TERMINE = [
+        {
+          titel: 'Die Prinzessin auf dem Baum',
+          img: 'Info-B.webp',
+          neu: false,
+          datumIso: '2027-07-12',
+          datumText: 'Mo, 12. Juli 2027',
+          uhrzeit: '09:30 Uhr',
+          freiePlaetze: 60,
+          ort: 'Weiherhaus Theater · Ortenburg'
+        },
+        {
+          titel: 'Das Glückskind',
+          img: 'Info-G.webp',
+          neu: true,
+          datumIso: '2027-07-22',
+          datumText: 'Do, 22. Juli 2027',
+          uhrzeit: '09:00 Uhr',
+          freiePlaetze: 25,
+          ort: 'Weiherhaus Theater · Ortenburg'
+        }
+      ];
+
       var navSlot = document.getElementById('nav-slot');
       var navEl = document.getElementById('main-nav');
       var dockTop = 0;
@@ -760,6 +774,40 @@
       window.addEventListener('load', measureDock);
       measureDock();
 
+      var todayIso = new Date().toISOString().split('T')[0];
+      var activeTermine = BOERSE_TERMINE.filter(function (item) {
+        return !item.datumIso || item.datumIso >= todayIso;
+      });
+
+      var gridEl = document.getElementById('boerse-grid');
+      if (gridEl) {
+        if (!activeTermine.length) {
+          gridEl.innerHTML = '<div class="boerse-empty">Aktuell sind keine offenen Termine gelistet – schreiben Sie uns gerne im Formular unten Ihren Terminwunsch.</div>';
+        } else {
+          gridEl.innerHTML = activeTermine.map(function (item) {
+            var slotLabel = item.titel + ' – ' + item.datumText + ', ' + item.uhrzeit;
+            return (
+              '<article class="slot-card">' +
+                (item.neu ? '<span class="card-badge-neu">Neu</span>' : '') +
+                '<div class="round-icon">' +
+                  '<img src="' + item.img + '" alt="' + item.titel + '" loading="lazy">' +
+                '</div>' +
+                '<h2 class="slot-title">' + item.titel + '</h2>' +
+                '<div class="slot-rows">' +
+                  '<div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">' + item.datumText + '</span></div>' +
+                  '<div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">' + item.uhrzeit + '</span></div>' +
+                '</div>' +
+                '<div class="seats-box">' +
+                  '<div class="seats-main">ca. ' + item.freiePlaetze + ' freie Plätze</div>' +
+                  '<div class="seats-sub">' + item.ort + '</div>' +
+                '</div>' +
+                '<a href="#anfrage-wh" class="btn-pick" data-slot="' + slotLabel.replace(/"/g, '&quot;') + '" data-seats="' + item.freiePlaetze + '">Plätze anfragen</a>' +
+              '</article>'
+            );
+          }).join('');
+        }
+      }
+
       function switchTab(tabName) {
         var fp = document.getElementById('form-plaetze');
         var fr = document.getElementById('form-rueckruf');
@@ -783,6 +831,22 @@
 
       var lastAutoSlotLine = '';
       var activeSlotVal = '';
+      var activeSlotSeats = null;
+
+      function checkSeatAvailability() {
+        var kinderEl = document.getElementById('wh-kinder');
+        var hintEl = document.getElementById('wh-platz-hinweis');
+        if (!kinderEl || !hintEl) return;
+
+        var kinder = parseInt(kinderEl.value, 10);
+        if (activeSlotVal && activeSlotSeats !== null && kinder > activeSlotSeats) {
+          hintEl.textContent = 'Hinweis: Für diesen Termin sind ca. ' + activeSlotSeats + ' freie Plätze angegeben – wir prüfen gerne, ob mehr möglich ist.';
+          hintEl.classList.remove('hidden');
+        } else {
+          hintEl.textContent = '';
+          hintEl.classList.add('hidden');
+        }
+      }
 
       function updatePickButtons() {
         document.querySelectorAll('.btn-pick[data-slot]').forEach(function (btn) {
@@ -861,8 +925,10 @@
         var pick = e.target.closest('.btn-pick[data-slot]');
         if (pick) {
           var clickedSlot = pick.getAttribute('data-slot') || '';
+          var clickedSeats = parseInt(pick.getAttribute('data-seats'), 10);
           var wasSame = activeSlotVal && activeSlotVal === clickedSlot;
           activeSlotVal = wasSame ? '' : clickedSlot;
+          activeSlotSeats = wasSame || isNaN(clickedSeats) ? null : clickedSeats;
 
           var hiddenSlot = document.getElementById('ausgewaehlter-termin');
           var rrHiddenSlot = document.getElementById('rr-ausgewaehlter-termin');
@@ -871,6 +937,7 @@
           if (rrHiddenSlot) rrHiddenSlot.value = activeSlotVal;
           applySlotToNotes(notes, activeSlotVal);
           updatePickButtons();
+          checkSeatAvailability();
 
           if (wasSame) {
             e.preventDefault();
@@ -879,6 +946,18 @@
           }
         }
       });
+
+      var whKinderInput = document.getElementById('wh-kinder');
+      if (whKinderInput) {
+        whKinderInput.addEventListener('input', checkSeatAvailability);
+      }
+
+      var formPlaetze = document.getElementById('form-plaetze');
+      if (formPlaetze) {
+        formPlaetze.addEventListener('submit', function () {
+          checkSeatAvailability();
+        });
+      }
 
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') {
