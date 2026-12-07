@@ -783,36 +783,25 @@
 
       var TERMINE = [
         {
-          id: 'zauberfloete-01',
-          neu: true,
-          stueck: 'Die Zauberflöte',
-          bild: 'Info-Za.webp',
-          datum: 'Donnerstag, 12. November 2026',
+          id: 'prinzessin-01',
+          neu: false,
+          stueck: 'Die Prinzessin auf dem Baum',
+          bild: 'Info-B.webp',
+          datum: 'Mo, 12. Juli 2027',
           uhrzeit: '09:30 Uhr',
-          ort: 'Weiherhaus Theater, Kamm 15C',
-          frei: 110,
+          ort: 'Weiherhaus Theater · Ortenburg',
+          frei: 60,
           gesamt: 180
         },
         {
           id: 'glueckskind-02',
-          neu: false,
+          neu: true,
           stueck: 'Das Glückskind',
           bild: 'Info-G.webp',
-          datum: 'Dienstag, 24. November 2026',
+          datum: 'Do, 22. Juli 2027',
           uhrzeit: '09:00 Uhr',
-          ort: 'Weiherhaus Theater, Kamm 15C',
-          frei: 85,
-          gesamt: 180
-        },
-        {
-          id: 'zottelhaube-03',
-          neu: false,
-          stueck: 'Zottelhaube',
-          bild: 'Info-HZ.webp',
-          datum: 'Mittwoch, 9. Dezember 2026',
-          uhrzeit: '09:30 Uhr',
-          ort: 'Weiherhaus Theater, Kamm 15C',
-          frei: 140,
+          ort: 'Weiherhaus Theater · Ortenburg',
+          frei: 25,
           gesamt: 180
         }
       ];
@@ -875,7 +864,7 @@
           return;
         }
         if (k > selectedSlot.frei) {
-          hinweisEl.textContent = 'Für diesen Termin sind aktuell noch ' + selectedSlot.frei + ' Plätze frei (Sie haben ' + k + ' Kinder angegeben). Bitte geben Sie Ihren Wunsch im Anmerkungsfeld an – wir prüfen gern, ob noch etwas möglich ist.';
+          hinweisEl.textContent = 'Für diesen Termin sind aktuell noch ca. ' + selectedSlot.frei + ' Plätze frei (Sie haben ' + k + ' Kinder angegeben). Bitte geben Sie Ihren Wunsch im Anmerkungsfeld an – wir prüfen gern, ob noch etwas möglich ist.';
           hinweisEl.classList.remove('hidden');
         } else {
           hinweisEl.textContent = '';
@@ -906,11 +895,11 @@
                 '<div class="slot-row"><span class="slot-label">Ort</span><span class="slot-val">' + t.ort + '</span></div>' +
               '</div>' +
               '<div class="seats-box">' +
-                '<div class="seats-main">Noch ' + t.frei + ' Plätze frei</div>' +
+                '<div class="seats-main">ca. ' + t.frei + ' freie Plätze</div>' +
                 '<div class="seats-sub">von ' + t.gesamt + ' Gesamtplätzen</div>' +
               '</div>' +
               '<a href="#anfrage-wh" class="btn-pick' + (isSel ? ' is-selected' : '') + '" data-slot-id="' + t.id + '">' +
-                (isSel ? '✓ Termin gewählt (abwählen)' : 'Termin übernehmen') +
+                (isSel ? '✓ Termin gewählt (abwählen)' : 'Plätze anfragen') +
               '</a>' +
             '</article>'
           );
@@ -980,7 +969,7 @@
             selectedSlot = found;
             switchTab('plaetze');
             if (hiddenEl) {
-              hiddenEl.value = found.datum + ' | ' + found.uhrzeit + ' | ' + found.stueck + ' | noch ' + found.frei + ' frei';
+              hiddenEl.value = found.datum + ' | ' + found.uhrzeit + ' | ' + found.stueck + ' | ca. ' + found.frei + ' frei';
             }
           }
           syncSlotNotes(selectedSlot);
