@@ -22,6 +22,16 @@
       --white: #FFFFFF;
       --gold-soft: #F5D87E;
       --radius: 16px;
+
+      /* Einheitliche Info-Boxen & ruhige Typo-Linie */
+      --info-bg: #E5F1F2;
+      --info-border: #6CA4A8;
+      --info-ink: #0E4347;
+      --info-radius: 12px;
+      --info-shadow: 0 4px 12px rgba(14, 67, 71, 0.08);
+      --fs-body: 0.96rem;
+      --fs-small: 0.85rem;
+      --fs-xs: 0.78rem;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,11 +41,12 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-ice);
       color: var(--ink);
-      line-height: 1.5;
+      font-size: var(--fs-body);
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.2; font-weight: 700; }
+    h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.22; font-weight: 700; }
 
     .card-frame-wrap {
       width: 100%;
@@ -120,7 +131,7 @@
     .nav-link {
       color: var(--white);
       text-decoration: none;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       padding: 0.14rem 0.35rem;
       border-bottom: 1.5px solid transparent;
@@ -167,7 +178,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.48rem, 4vw, 2.15rem);
+      font-size: clamp(1.48rem, 4vw, 2.12rem);
       color: var(--teal-dark);
       display: inline-flex;
       align-items: center;
@@ -184,7 +195,7 @@
     }
 
     .hero p {
-      font-size: 0.98rem;
+      font-size: var(--fs-body);
       color: var(--ink);
     }
 
@@ -202,13 +213,16 @@
 
     .boerse-empty {
       grid-column: 1 / -1;
-      background: var(--cream);
-      border: 1px solid #D3DFE4;
-      border-radius: var(--radius);
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--teal-dark);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
       padding: 1.25rem;
       text-align: center;
-      color: var(--ink);
-      font-size: 0.94rem;
+      color: var(--info-ink);
+      font-size: var(--fs-small);
+      font-weight: 600;
     }
 
     .slot-card {
@@ -259,7 +273,7 @@
     }
 
     .slot-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       color: var(--teal-dark);
       min-height: 2.7em;
       display: flex;
@@ -272,7 +286,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-      font-size: 0.86rem;
+      font-size: var(--fs-small);
     }
 
     .slot-row {
@@ -285,7 +299,7 @@
     }
 
     .slot-label {
-      font-size: 0.72rem;
+      font-size: var(--fs-xs);
       font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--muted);
@@ -303,7 +317,7 @@
     }
 
     .seats-main { font-weight: 700; font-size: 0.92rem; }
-    .seats-sub { font-size: 0.76rem; color: rgba(255, 255, 255, 0.88); }
+    .seats-sub { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.88); }
 
     .btn-pick {
       width: 100%;
@@ -321,7 +335,10 @@
       padding: 0.5rem 0.85rem;
     }
     .btn-pick:hover { background: var(--btn-hover); }
-    .btn-pick.is-selected { background: var(--teal-deep); }
+    .btn-pick.is-selected {
+      background: var(--teal-deep);
+      color: var(--gold-soft);
+    }
 
     .form-shell {
       width: 100%;
@@ -374,7 +391,7 @@
       .two-col-row { grid-template-columns: 1fr 1fr; }
     }
 
-    .form-shell label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
+    .form-shell label { display: block; font-size: var(--fs-small); font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
     .form-shell input[type="text"],
     .form-shell input[type="number"],
@@ -398,13 +415,16 @@
 
     .platz-hinweis {
       margin-bottom: 0.9rem;
-      padding: 0.65rem 0.85rem;
-      background: #E5F1F2;
+      padding: 0.7rem 0.9rem;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
       border-left: 4px solid var(--teal-dark);
-      border-radius: 8px;
-      font-size: 0.84rem;
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
+      font-size: var(--fs-small);
       font-weight: 600;
-      color: var(--teal-deep);
+      color: var(--info-ink);
+      line-height: 1.48;
     }
 
     .checkbox-group {
@@ -412,12 +432,12 @@
       align-items: center;
       gap: 0.75rem;
       margin: 0.95rem 0 1rem;
-      background: #E5F1F2;
-      border: 1.5px solid #6CA4A8;
-      border-left: 5px solid var(--teal-dark);
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--teal-dark);
       padding: 0.82rem 0.95rem;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(21, 94, 99, 0.1);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
     }
     .checkbox-group input[type="checkbox"] {
       width: 22px;
@@ -429,22 +449,25 @@
     }
     .checkbox-group label {
       margin-bottom: 0;
-      font-size: 0.86rem;
-      color: var(--teal-deep);
+      font-size: var(--fs-small);
+      color: var(--info-ink);
       font-weight: 700;
       cursor: pointer;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .contact-footer-note {
       display: flex;
       align-items: center;
       gap: 0.9rem;
-      font-size: 0.82rem;
-      color: var(--ink);
-      background: var(--sand);
+      font-size: var(--fs-small);
+      color: var(--info-ink);
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--teal-dark);
+      box-shadow: var(--info-shadow);
       padding: 0.75rem 0.9rem;
-      border-radius: 12px;
+      border-radius: var(--info-radius);
       margin-bottom: 0.9rem;
     }
     .contact-avatar {
@@ -496,7 +519,7 @@
       border-radius: 20px 20px 0 0;
       padding: 1.35rem 1.25rem 1.45rem;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: var(--fs-small);
       line-height: 1.7;
       color: rgba(255, 255, 255, 0.94);
       box-shadow: 0 -8px 22px rgba(14, 67, 71, 0.18);
@@ -544,7 +567,7 @@
     }
     .legal-card h2 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.65rem; }
     .legal-card h3 { color: var(--ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
-    .legal-card p { font-size: 0.88rem; line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
+    .legal-card p { font-size: var(--fs-small); line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
     .legal-close {
       margin-top: 1rem;
       width: 100%;
@@ -646,34 +669,34 @@
           <div class="two-col-row">
             <div class="form-group">
               <label for="wh-rr-name">Name *</label>
-              <input type="text" id="wh-rr-name" name="name" required>
+              <input type="text" id="wh-rr-name" name="name" required disabled>
             </div>
 
             <div class="form-group">
               <label for="wh-rr-gruppe">Schule / Einrichtung / Gruppe *</label>
-              <input type="text" id="wh-rr-gruppe" name="gruppe" required>
+              <input type="text" id="wh-rr-gruppe" name="gruppe" required disabled>
             </div>
           </div>
 
           <div class="two-col-row">
             <div class="form-group">
               <label for="wh-rr-telefon">Telefon *</label>
-              <input type="tel" id="wh-rr-telefon" name="telefon" required>
+              <input type="tel" id="wh-rr-telefon" name="telefon" required disabled>
             </div>
             <div class="form-group">
               <label for="wh-rr-email">E-Mail *</label>
-              <input type="email" id="wh-rr-email" name="email" required>
+              <input type="email" id="wh-rr-email" name="email" required disabled>
             </div>
           </div>
 
           <div class="form-group">
             <label for="wh-rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-            <input type="time" id="wh-rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900">
+            <input type="time" id="wh-rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900" disabled>
           </div>
 
           <div class="form-group">
             <label for="wh-rr-anmerkungen">Anmerkungen</label>
-            <textarea id="wh-rr-anmerkungen" name="anmerkungen"></textarea>
+            <textarea id="wh-rr-anmerkungen" name="anmerkungen" disabled></textarea>
           </div>
 
           <div class="contact-footer-note">
@@ -774,7 +797,11 @@
       window.addEventListener('load', measureDock);
       measureDock();
 
-      var todayIso = new Date().toISOString().split('T')[0];
+      var now = new Date();
+      var todayIso = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
+
       var activeTermine = BOERSE_TERMINE.filter(function (item) {
         return !item.datumIso || item.datumIso >= todayIso;
       });
@@ -808,6 +835,13 @@
         }
       }
 
+      function setFormDisabled(formEl, disabled) {
+        if (!formEl) return;
+        formEl.querySelectorAll('input, select, textarea, button').forEach(function (field) {
+          field.disabled = disabled;
+        });
+      }
+
       function switchTab(tabName) {
         var fp = document.getElementById('form-plaetze');
         var fr = document.getElementById('form-rueckruf');
@@ -815,8 +849,14 @@
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
         });
-        if (fp) fp.classList.toggle('hidden', !isPlaetze);
-        if (fr) fr.classList.toggle('hidden', isPlaetze);
+        if (fp) {
+          fp.classList.toggle('hidden', !isPlaetze);
+          setFormDisabled(fp, !isPlaetze);
+        }
+        if (fr) {
+          fr.classList.toggle('hidden', isPlaetze);
+          setFormDisabled(fr, isPlaetze);
+        }
       }
 
       function openLegal() {
@@ -852,7 +892,7 @@
         document.querySelectorAll('.btn-pick[data-slot]').forEach(function (btn) {
           var isSelected = activeSlotVal && btn.getAttribute('data-slot') === activeSlotVal;
           btn.classList.toggle('is-selected', Boolean(isSelected));
-          btn.textContent = isSelected ? 'Ausgewählt (zum Abwählen klicken)' : 'Plätze anfragen';
+          btn.textContent = isSelected ? '✓ Ausgewählt (abwählen)' : 'Plätze anfragen';
         });
       }
 
@@ -933,9 +973,11 @@
           var hiddenSlot = document.getElementById('ausgewaehlter-termin');
           var rrHiddenSlot = document.getElementById('rr-ausgewaehlter-termin');
           var notes = document.getElementById('wh-anmerkungen');
+          var rrNotes = document.getElementById('wh-rr-anmerkungen');
           if (hiddenSlot) hiddenSlot.value = activeSlotVal;
           if (rrHiddenSlot) rrHiddenSlot.value = activeSlotVal;
           applySlotToNotes(notes, activeSlotVal);
+          applySlotToNotes(rrNotes, activeSlotVal);
           updatePickButtons();
           checkSeatAvailability();
 
