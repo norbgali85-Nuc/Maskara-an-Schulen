@@ -37,8 +37,8 @@
       --fs-xs: 0.78rem;
       --step-font: 'Fraunces', Georgia, serif;
       --step-size: clamp(1.08rem, 2.2vw, 1.24rem);
-      --step-color: #FFF1B8;
-      --step-shadow: 0 1px 2px rgba(135, 60, 10, 0.75), 0 0 8px rgba(212, 106, 30, 0.35);
+      --step-color: #7C2D12;
+      --step-on-orange: #FFF7D6;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -429,24 +429,27 @@
       background: #873C0A;
     }
 
+    /* Lightbox: nur links & rechts Pfeil-Navigation */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 120;
       background: rgba(0, 0, 0, 0.88);
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-rows: 1fr auto;
       align-items: center;
-      justify-content: center;
+      justify-items: center;
       padding: 1.25rem;
-      gap: 0.75rem;
+      gap: 0.85rem 1rem;
       cursor: zoom-out;
     }
 
     .lightbox-close {
-      position: absolute;
+      position: fixed;
       top: 1rem;
       right: 1rem;
+      z-index: 125;
       width: 44px;
       height: 44px;
       border-radius: 50%;
@@ -465,42 +468,38 @@
       border-color: var(--white);
     }
 
-    .lightbox-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      cursor: default;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .lightbox-side-btn {
-      min-height: 38px;
-      padding: 0.42rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .lightbox-nav-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
       background: rgba(255, 255, 255, 0.14);
       color: var(--white);
-      font-family: inherit;
-      font-size: var(--fs-small);
+      font-size: 1.35rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .lightbox-side-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .lightbox-side-btn.active {
+    .lightbox-nav-btn:hover:not(:disabled) {
       background: var(--orange-main);
       border-color: var(--gold-soft);
       color: var(--gold-soft);
     }
 
+    .lightbox-nav-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
     .lightbox img {
+      grid-column: 2;
+      grid-row: 1;
       max-width: 100%;
-      max-height: 76vh;
+      max-height: 82vh;
       object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
@@ -508,12 +507,26 @@
     }
 
     .lightbox-caption {
+      grid-column: 2;
+      grid-row: 2;
       color: var(--white);
       font-size: var(--fs-small);
       background: rgba(255, 255, 255, 0.14);
       padding: 0.35rem 0.85rem;
       border-radius: 999px;
       text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .lightbox {
+        padding: 1rem 0.5rem;
+        gap: 0.65rem 0.4rem;
+      }
+      .lightbox-nav-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.15rem;
+      }
     }
 
     .calc-shell {
@@ -553,7 +566,10 @@
       font-weight: 700;
       line-height: 1.25;
       color: var(--step-color);
-      text-shadow: var(--step-shadow);
+    }
+
+    .price-card .step-heading {
+      color: var(--step-on-orange);
     }
 
     .stueck-pflicht-banner a.step-heading {
@@ -762,10 +778,10 @@
       gap: 0.75rem;
     }
     .info-steps {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: var(--step-font);
       font-weight: 700;
-      color: var(--orange-deep);
-      font-size: clamp(1.08rem, 2.4vw, 1.24rem);
+      color: var(--step-color);
+      font-size: var(--step-size);
       line-height: 1.25;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid rgba(217, 155, 56, 0.45);
@@ -1265,11 +1281,9 @@
 
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Plakat vergrößert">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Plakat schließen">✕</button>
-    <div class="lightbox-controls" id="lightbox-controls">
-      <button type="button" class="lightbox-side-btn active" id="lightbox-front-btn" data-side="front">Vorderseite</button>
-      <button type="button" class="lightbox-side-btn" id="lightbox-back-btn" data-side="back">Rückseite</button>
-    </div>
+    <button type="button" class="lightbox-nav-btn" id="lightbox-prev" style="grid-column:1;grid-row:1;" aria-label="Vorderseite">←</button>
     <img id="lightbox-img" src="" alt="">
+    <button type="button" class="lightbox-nav-btn" id="lightbox-next" style="grid-column:3;grid-row:1;" aria-label="Rückseite">→</button>
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
@@ -1352,9 +1366,8 @@
       var lbImg = document.getElementById('lightbox-img');
       var lbCap = document.getElementById('lightbox-caption');
       var lbCloseBtn = document.getElementById('lightbox-close');
-      var lbControls = document.getElementById('lightbox-controls');
-      var lbFrontBtn = document.getElementById('lightbox-front-btn');
-      var lbBackBtn = document.getElementById('lightbox-back-btn');
+      var lbPrevBtn = document.getElementById('lightbox-prev');
+      var lbNextBtn = document.getElementById('lightbox-next');
       var lastLightboxTrigger = null;
       var lbState = {
         frontSrc: '',
@@ -1370,20 +1383,18 @@
         var activeSide = showBack ? 'back' : 'front';
         lbState.side = activeSide;
 
-        if (lbFrontBtn) {
-          lbFrontBtn.classList.toggle('active', activeSide === 'front');
-          lbFrontBtn.setAttribute('aria-pressed', activeSide === 'front' ? 'true' : 'false');
+        if (lbPrevBtn) {
+          lbPrevBtn.disabled = !lbState.hasBack || activeSide === 'front';
         }
-        if (lbBackBtn) {
-          lbBackBtn.classList.toggle('active', activeSide === 'back');
-          lbBackBtn.setAttribute('aria-pressed', activeSide === 'back' ? 'true' : 'false');
+        if (lbNextBtn) {
+          lbNextBtn.disabled = !lbState.hasBack || activeSide === 'back';
         }
 
         var targetSrc = activeSide === 'back' ? lbState.backSrc : lbState.frontSrc;
         var sideLabel = activeSide === 'back' ? 'Rückseite' : 'Vorderseite';
         lbImg.src = targetSrc;
         lbImg.alt = lbState.title + ' (' + sideLabel + ')';
-        lbCap.textContent = lbState.title + ' · ' + sideLabel + ' – zum Schließen klicken';
+        lbCap.textContent = lbState.title + ' · ' + sideLabel;
       }
 
       if (lbImg) {
@@ -1391,7 +1402,6 @@
           if (lbState.side === 'back' && lbState.frontSrc && lbImg.src.indexOf(lbState.frontSrc) === -1) {
             lbState.hasBack = false;
             lbState.side = 'front';
-            if (lbControls) lbControls.classList.add('hidden');
             syncLightboxSide();
           }
         });
@@ -1405,10 +1415,6 @@
         lbState.title = title || '';
         lbState.side = 'front';
         lbState.hasBack = Boolean(backSrc && backSrc.trim() && backSrc !== frontSrc);
-
-        if (lbControls) {
-          lbControls.classList.toggle('hidden', !lbState.hasBack);
-        }
 
         syncLightboxSide();
         lb.classList.remove('hidden');
@@ -1701,16 +1707,21 @@
           return;
         }
 
-        var sideBtn = e.target.closest('.lightbox-side-btn[data-side]');
-        if (sideBtn) {
+        if (e.target.closest('#lightbox-prev')) {
           e.stopPropagation();
-          lbState.side = sideBtn.getAttribute('data-side') || 'front';
-          syncLightboxSide();
+          if (lbState.hasBack) {
+            lbState.side = 'front';
+            syncLightboxSide();
+          }
           return;
         }
 
-        if (e.target.closest('#lightbox-controls')) {
+        if (e.target.closest('#lightbox-next')) {
           e.stopPropagation();
+          if (lbState.hasBack) {
+            lbState.side = 'back';
+            syncLightboxSide();
+          }
           return;
         }
 
@@ -1803,6 +1814,20 @@
       }
 
       document.addEventListener('keydown', function (e) {
+        if (lb && !lb.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft' && lbState.hasBack) {
+            e.preventDefault();
+            lbState.side = 'front';
+            syncLightboxSide();
+            return;
+          }
+          if (e.key === 'ArrowRight' && lbState.hasBack) {
+            e.preventDefault();
+            lbState.side = 'back';
+            syncLightboxSide();
+            return;
+          }
+        }
         if (e.key === 'Escape') {
           closeLightbox();
           closeLegal();
