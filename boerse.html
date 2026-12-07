@@ -310,6 +310,7 @@
       padding: 0.5rem 0.85rem;
     }
     .btn-pick:hover { background: var(--btn-hover); }
+    .btn-pick.is-selected { background: var(--teal-deep); }
 
     .form-shell {
       width: 100%;
@@ -648,6 +649,7 @@
 
         <form id="form-rueckruf" name="weiherhaus-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="weiherhaus-rueckruf">
+          <input type="hidden" id="rr-ausgewaehlter-termin" name="ausgewaehlter_termin" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
@@ -780,11 +782,33 @@
       }
 
       var lastAutoSlotLine = '';
+      var activeSlotVal = '';
+
+      function updatePickButtons() {
+        document.querySelectorAll('.btn-pick[data-slot]').forEach(function (btn) {
+          var isSelected = activeSlotVal && btn.getAttribute('data-slot') === activeSlotVal;
+          btn.classList.toggle('is-selected', Boolean(isSelected));
+          btn.textContent = isSelected ? 'Ausgewählt (zum Abwählen klicken)' : 'Plätze anfragen';
+        });
+      }
 
       function applySlotToNotes(notesEl, slotVal) {
         if (!notesEl) return;
-        var newLine = 'Anfrage zu: ' + slotVal;
         var current = notesEl.value;
+        var newLine = slotVal ? ('Anfrage zu: ' + slotVal) : '';
+
+        if (!slotVal) {
+          if (!current) return;
+          if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
+            current = current.replace(lastAutoSlotLine + '\n', '').replace('\n' + lastAutoSlotLine, '').replace(lastAutoSlotLine, '');
+          }
+          var cleanLines = current.split('\n').filter(function (line) {
+            return !/^Anfrage zu:\s*/.test(line.trim());
+          });
+          notesEl.value = cleanLines.join('\n').trim();
+          lastAutoSlotLine = '';
+          return;
+        }
 
         if (!current.trim()) {
           notesEl.value = newLine;
@@ -836,12 +860,23 @@
 
         var pick = e.target.closest('.btn-pick[data-slot]');
         if (pick) {
-          switchTab('plaetze');
-          var slotVal = pick.getAttribute('data-slot');
+          var clickedSlot = pick.getAttribute('data-slot') || '';
+          var wasSame = activeSlotVal && activeSlotVal === clickedSlot;
+          activeSlotVal = wasSame ? '' : clickedSlot;
+
           var hiddenSlot = document.getElementById('ausgewaehlter-termin');
+          var rrHiddenSlot = document.getElementById('rr-ausgewaehlter-termin');
           var notes = document.getElementById('wh-anmerkungen');
-          if (hiddenSlot) hiddenSlot.value = slotVal;
-          applySlotToNotes(notes, slotVal);
+          if (hiddenSlot) hiddenSlot.value = activeSlotVal;
+          if (rrHiddenSlot) rrHiddenSlot.value = activeSlotVal;
+          applySlotToNotes(notes, activeSlotVal);
+          updatePickButtons();
+
+          if (wasSame) {
+            e.preventDefault();
+          } else {
+            switchTab('plaetze');
+          }
         }
       });
 
