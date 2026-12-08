@@ -224,6 +224,25 @@
     }
     .btn-primary:hover { background: var(--btn-hover); }
 
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--orange-main);
+      color: var(--white);
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      min-height: 42px;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { background: var(--orange-deep); }
+
     .slider-header {
       display: flex;
       align-items: center;
@@ -683,6 +702,42 @@
       line-height: 1.48;
     }
 
+    .fruehbucher-box {
+      margin-bottom: 0.9rem;
+      padding: 0.85rem 0.95rem;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--orange-main);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
+    }
+
+    .fruehbucher-row {
+      display: flex;
+      gap: 0.6rem;
+      align-items: stretch;
+      flex-wrap: wrap;
+    }
+
+    .fruehbucher-row input[type="text"] {
+      flex: 1 1 220px;
+    }
+
+    .fruehbucher-status {
+      margin-top: 0.45rem;
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: var(--info-ink);
+      line-height: 1.45;
+    }
+
+    .fruehbucher-hint {
+      margin-top: 0.3rem;
+      font-size: var(--fs-xs);
+      color: var(--info-ink);
+      line-height: 1.42;
+    }
+
     .price-split {
       display: grid;
       grid-template-columns: 1fr;
@@ -1093,6 +1148,8 @@
           <input type="hidden" id="calc-gruppenpreis-input" name="gruppenpreis" value="">
           <input type="hidden" id="calc-aufschlag-input" name="aufschlag_zweite_vorstellung" value="">
           <input type="hidden" id="calc-rabatt-input" name="aktionsrabatt" value="">
+          <input type="hidden" id="calc-fruehbucher-rabatt-input" name="fruehbucher_wiederholungsbucher_nachlass" value="">
+          <input type="hidden" id="calc-fruehbucher-rechnung-input" name="fruehbucher_rechnungsnummer" value="">
           <input type="hidden" id="calc-stufe-input" name="preisstufe" value="">
           <input type="hidden" id="calc-perkind-input" name="preis_pro_kind" value="">
           <input type="hidden" id="stueck" name="stueck" value="">
@@ -1137,6 +1194,10 @@
                     <span class="receipt-label" id="row-discount-label">Aktionsrabatt<small>Januar, September oder Oktober</small></span>
                     <span class="receipt-val" id="row-discount">−50 €</span>
                   </div>
+                  <div class="receipt-row hidden" id="row-fruehbucher-wrap">
+                    <span class="receipt-label" id="row-fruehbucher-label">Frühbucher-Wiederholungsbucher-Bonus<small id="row-fruehbucher-sub">Rechnung bestätigt</small></span>
+                    <span class="receipt-val" id="row-fruehbucher">−61 €</span>
+                  </div>
                 </div>
               </div>
 
@@ -1159,6 +1220,17 @@
                 </ul>
               </div>
             </div>
+          </div>
+
+          <!-- Nur sichtbar bei Aufruf über den Rechnungs-QR-Code (?fruehbucher=1) -->
+          <div class="fruehbucher-box hidden" id="fruehbucher-box">
+            <label for="fruehbucher-rechnung">61 € Frühbucher-Wiederholungsbucher-Bonus aktivieren – Rechnungsnummer</label>
+            <div class="fruehbucher-row">
+              <input type="text" id="fruehbucher-rechnung" name="fruehbucher_rechnung_eingabe" placeholder="Rechnungsnummer der aktuellen Rechnung">
+              <button type="button" class="btn-secondary" id="fruehbucher-bestaetigen">Rechnungsnummer bestätigen</button>
+            </div>
+            <div class="fruehbucher-status" id="fruehbucher-status">Bitte Rechnungsnummer eingeben und bestätigen, um 61 € Nachlass zu aktivieren.</div>
+            <p class="fruehbucher-hint">Für Buchungen fürs folgende Schuljahr über den QR-Code auf der aktuellen Rechnung (Stichtag: 2. Freitag nach den Pfingstferien). Kombinierbar mit den 50 € in den Aktionsmonaten.</p>
           </div>
 
           <div class="two-col-row">
@@ -1223,6 +1295,7 @@
 
         <form id="form-rueckruf" name="rueckruf-anforderung" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="rueckruf-anforderung">
+          <input type="hidden" id="rr-fruehbucher-rechnung-input" name="fruehbucher_rechnungsnummer" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
@@ -1355,6 +1428,74 @@
       if (wunschdatum1El) wunschdatum1El.min = todayStr;
       if (wunschdatum2El) wunschdatum2El.min = todayStr;
       if (rrDatumEl) rrDatumEl.min = todayStr;
+
+      /* QR-Code 2 (Rechnung): ?fruehbucher=1 (oder ?rechnung=1) schaltet den Kasten frei */
+      var FRUEHBUCHER_NACHLASS = 61;
+      var qrParams = new URLSearchParams(window.location.search || '');
+      var isRechnungsQr = qrParams.has('fruehbucher') || qrParams.has('rechnung') || qrParams.has('wb');
+
+      var fbBoxEl = document.getElementById('fruehbucher-box');
+      var fbRechnungInput = document.getElementById('fruehbucher-rechnung');
+      var fbBestaetigenBtn = document.getElementById('fruehbucher-bestaetigen');
+      var fbStatusEl = document.getElementById('fruehbucher-status');
+      var fbHiddenInput = document.getElementById('calc-fruehbucher-rechnung-input');
+      var rrFbHiddenInput = document.getElementById('rr-fruehbucher-rechnung-input');
+      var fbSubEl = document.getElementById('row-fruehbucher-sub');
+
+      var confirmedRechnungsNr = '';
+
+      if (isRechnungsQr && fbBoxEl) {
+        fbBoxEl.classList.remove('hidden');
+      }
+
+      function syncFruehbucherFields() {
+        var val = isRechnungsQr ? confirmedRechnungsNr : '';
+        if (fbHiddenInput) fbHiddenInput.value = val;
+        if (rrFbHiddenInput) rrFbHiddenInput.value = val;
+        if (fbSubEl) {
+          fbSubEl.textContent = val ? ('Rechnung: ' + val) : 'Rechnung bestätigt';
+        }
+      }
+
+      function confirmRechnungsNummer() {
+        if (!isRechnungsQr || !fbRechnungInput) return;
+        var eingabe = fbRechnungInput.value.trim();
+        if (!eingabe) {
+          confirmedRechnungsNr = '';
+          if (fbStatusEl) fbStatusEl.textContent = 'Bitte eine Rechnungsnummer eingeben und bestätigen.';
+          calcPrice();
+          return;
+        }
+        confirmedRechnungsNr = eingabe;
+        if (fbStatusEl) {
+          fbStatusEl.textContent = '✓ Rechnungsnummer „' + confirmedRechnungsNr + '“ bestätigt – 61 € Frühbucher-Wiederholungsbucher-Bonus aktiv.';
+        }
+        calcPrice();
+      }
+
+      if (fbBestaetigenBtn) {
+        fbBestaetigenBtn.addEventListener('click', confirmRechnungsNummer);
+      }
+      if (fbRechnungInput) {
+        fbRechnungInput.addEventListener('input', function () {
+          var currentEingabe = fbRechnungInput.value.trim();
+          if (confirmedRechnungsNr && currentEingabe !== confirmedRechnungsNr) {
+            confirmedRechnungsNr = '';
+            if (fbStatusEl) {
+              fbStatusEl.textContent = currentEingabe
+                ? 'Bitte auf „Rechnungsnummer bestätigen“ klicken, um den Bonus anzuwenden.'
+                : 'Bitte Rechnungsnummer eingeben und bestätigen, um 61 € Nachlass zu aktivieren.';
+            }
+            calcPrice();
+          }
+        });
+        fbRechnungInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            confirmRechnungsNummer();
+          }
+        });
+      }
 
       var track = document.getElementById('slide-track');
       var prevBtn = document.getElementById('slide-prev');
@@ -1577,13 +1718,23 @@
       }
 
       function clearHiddenPriceFields() {
-        ['calc-price-input', 'calc-gruppenpreis-input', 'calc-aufschlag-input', 'calc-rabatt-input', 'calc-stufe-input', 'calc-perkind-input'].forEach(function (id) {
+        [
+          'calc-price-input',
+          'calc-gruppenpreis-input',
+          'calc-aufschlag-input',
+          'calc-rabatt-input',
+          'calc-fruehbucher-rabatt-input',
+          'calc-stufe-input',
+          'calc-perkind-input'
+        ].forEach(function (id) {
           var el = document.getElementById(id);
           if (el) el.value = '';
         });
       }
 
       function calcPrice() {
+        syncFruehbucherFields();
+
         var kinderEl = document.getElementById('kinder');
         var vorstEl = document.getElementById('vorstellungen');
         var hinweisEl = document.getElementById('hinweis');
@@ -1595,6 +1746,8 @@
         var surchargeEl = document.getElementById('row-surcharge');
         var discountWrapEl = document.getElementById('row-discount-wrap');
         var discountEl = document.getElementById('row-discount');
+        var fbWrapEl = document.getElementById('row-fruehbucher-wrap');
+        var fbValEl = document.getElementById('row-fruehbucher');
         var totalEl = document.getElementById('receipt-total');
         var infoZweiteEl = document.getElementById('info-zweite-vorstellung');
 
@@ -1613,6 +1766,7 @@
 
         var vorst = vorstEl ? parseInt(vorstEl.value, 10) : 1;
         var hasAktion = wunschdatum1El ? isAktionsmonat(wunschdatum1El.value) : false;
+        var hasFruehbucher = Boolean(isRechnungsQr && confirmedRechnungsNr);
 
         if (infoZweiteEl) {
           infoZweiteEl.innerHTML = rawKinder >= 251
@@ -1620,28 +1774,40 @@
             : '<strong>2 Vorstellungen:</strong> +0,60 € pro Kind (Solo) bzw. +1,30 € pro Kind (<em>Die Zauberflöte</em>) am selben Tag.';
         }
 
-        if (discountWrapEl) {
-          discountWrapEl.classList.toggle('hidden', !hasAktion);
-        }
-
-        if (!selectedType) {
+        if (!selectedType || !rawKinder || rawKinder < 1) {
+          if (discountWrapEl) discountWrapEl.classList.add('hidden');
+          if (fbWrapEl) fbWrapEl.classList.add('hidden');
           clearHiddenPriceFields();
-          if (hinweisEl) {
-            if (rawKinder >= 1 || vorst === 2) {
-              hinweisEl.textContent = 'Bitte zuerst oben bei einem Stück auf „Stück übernehmen“ klicken.';
-              hinweisEl.classList.remove('hidden');
-            } else {
-              hinweisEl.textContent = '';
-              hinweisEl.classList.add('hidden');
+
+          if (!selectedType) {
+            if (hinweisEl) {
+              if (rawKinder >= 1 || vorst === 2) {
+                hinweisEl.textContent = 'Bitte zuerst oben bei einem Stück auf „Stück übernehmen“ klicken.';
+                hinweisEl.classList.remove('hidden');
+              } else {
+                hinweisEl.textContent = '';
+                hinweisEl.classList.add('hidden');
+              }
             }
+            if (perChildEl) perChildEl.textContent = '— €';
+            if (perChildSubEl) perChildSubEl.textContent = 'regulärer Satz';
+            if (groupPriceEl) groupPriceEl.textContent = '— €';
+            if (groupSubEl) groupSubEl.textContent = 'Kinder × Preis / Mindestgage';
+            if (surchargeLabelEl) surchargeLabelEl.innerHTML = '2. Vorstellung<small>am selben Tag</small>';
+            if (surchargeEl) surchargeEl.textContent = '—';
+            if (totalEl) totalEl.textContent = '— €';
+            return;
           }
-          if (perChildEl) perChildEl.textContent = '— €';
+
+          var basisOhneKinder = selectedType === 'zauberfloete' ? 12.0 : 7.0;
+          var aufschlagOhneKinder = selectedType === 'zauberfloete' ? 1.3 : 0.6;
+          if (hinweisEl) hinweisEl.classList.add('hidden');
+          if (perChildEl) perChildEl.textContent = formatEuroComma(basisOhneKinder);
           if (perChildSubEl) perChildSubEl.textContent = 'regulärer Satz';
           if (groupPriceEl) groupPriceEl.textContent = '— €';
-          if (groupSubEl) groupSubEl.textContent = 'Kinder × Preis / Mindestgage';
-          if (surchargeLabelEl) surchargeLabelEl.innerHTML = '2. Vorstellung<small>am selben Tag</small>';
+          if (groupSubEl) groupSubEl.textContent = selectedTitle;
+          if (surchargeLabelEl) surchargeLabelEl.innerHTML = '2. Vorstellung (+' + formatEuroComma(aufschlagOhneKinder) + ' / Kind)<small>am selben Tag</small>';
           if (surchargeEl) surchargeEl.textContent = '—';
-          if (discountEl) discountEl.textContent = '−50 €';
           if (totalEl) totalEl.textContent = '— €';
           return;
         }
@@ -1655,26 +1821,28 @@
           surchargeLabelEl.innerHTML = '2. Vorstellung (+' + formatEuroComma(aufschlagProKind) + ' / Kind)<small>am selben Tag</small>';
         }
 
-        if (!rawKinder || rawKinder < 1) {
-          clearHiddenPriceFields();
-          if (hinweisEl) hinweisEl.classList.add('hidden');
-          if (perChildEl) perChildEl.textContent = formatEuroComma(basisPreis);
-          if (perChildSubEl) perChildSubEl.textContent = 'regulärer Satz';
-          if (groupPriceEl) groupPriceEl.textContent = '— €';
-          if (groupSubEl) groupSubEl.textContent = selectedTitle;
-          if (surchargeEl) surchargeEl.textContent = '—';
-          if (discountEl) discountEl.textContent = '−50 €';
-          if (totalEl) totalEl.textContent = '— €';
-          return;
-        }
-
         var roherGruppenpreis = rawKinder * basisPreis;
         var isMindestgage = roherGruppenpreis < mindestgage;
         var gruppenpreisGerundet = Math.round(Math.max(roherGruppenpreis, mindestgage));
         var aufschlagGerundet = vorst === 2 ? Math.round(rawKinder * aufschlagProKind) : 0;
         var zwischensumme = gruppenpreisGerundet + aufschlagGerundet;
-        var rabatt = hasAktion ? Math.min(50, zwischensumme) : 0;
-        var gesamt = zwischensumme - rabatt;
+
+        var aktionRoh = hasAktion ? 50 : 0;
+        var fbRoh = hasFruehbucher ? FRUEHBUCHER_NACHLASS : 0;
+        var rabattGesamt = Math.min(aktionRoh + fbRoh, zwischensumme);
+
+        var rabattAktion = Math.min(aktionRoh, rabattGesamt);
+        var rabattFruehbucher = Math.min(fbRoh, rabattGesamt - rabattAktion);
+        var gesamt = zwischensumme - rabattGesamt;
+
+        if (discountWrapEl) {
+          discountWrapEl.classList.toggle('hidden', !hasAktion);
+          if (discountEl) discountEl.textContent = '−' + rabattAktion + ' €';
+        }
+        if (fbWrapEl) {
+          fbWrapEl.classList.toggle('hidden', !hasFruehbucher);
+          if (fbValEl) fbValEl.textContent = '−' + rabattFruehbucher + ' €';
+        }
 
         var hints = [];
         if (isMindestgage) {
@@ -1710,24 +1878,26 @@
         if (surchargeEl) {
           surchargeEl.textContent = vorst === 2 ? ('+' + aufschlagGerundet + ' €') : '0 €';
         }
-        if (discountEl) {
-          discountEl.textContent = '−' + rabatt + ' €';
-        }
         if (totalEl) totalEl.textContent = gesamt + ' €';
 
         var pInput = document.getElementById('calc-price-input');
         var gInput = document.getElementById('calc-gruppenpreis-input');
         var aInput = document.getElementById('calc-aufschlag-input');
         var rInput = document.getElementById('calc-rabatt-input');
+        var fInput = document.getElementById('calc-fruehbucher-rabatt-input');
         var sInput = document.getElementById('calc-stufe-input');
         var kInput = document.getElementById('calc-perkind-input');
+
         if (pInput) pInput.value = gesamt + ' €';
         if (gInput) gInput.value = gruppenpreisGerundet + ' €';
         if (aInput) aInput.value = aufschlagGerundet + ' €';
-        if (rInput) rInput.value = rabatt > 0 ? ('-' + rabatt + ' €') : '0 €';
+        if (rInput) rInput.value = rabattAktion > 0 ? ('-' + rabattAktion + ' €') : '0 €';
+        if (fInput) fInput.value = hasFruehbucher ? ('-' + rabattFruehbucher + ' € (' + confirmedRechnungsNr + ')') : '0 €';
         if (sInput) {
-          var stufeLabel = isMindestgage ? 'Mindestgage' : (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung');
-          sInput.value = rabatt > 0 ? (stufeLabel + ' + Aktionsmonat (-' + rabatt + ' €)') : stufeLabel;
+          var teile = [isMindestgage ? 'Mindestgage' : (vorst === 2 ? '2 Vorstellungen' : '1 Vorstellung')];
+          if (rabattAktion > 0) teile.push('Aktionsmonat (-' + rabattAktion + ' €)');
+          if (hasFruehbucher) teile.push('Frühbucher-Wiederholungsbucher ' + confirmedRechnungsNr + ' (-' + rabattFruehbucher + ' €)');
+          sInput.value = teile.join(' + ');
         }
         if (kInput) kInput.value = formatEuroComma(basisPreis);
       }
@@ -1813,6 +1983,7 @@
       var formAnfrage = document.getElementById('form-anfrage');
       if (formAnfrage) {
         formAnfrage.addEventListener('submit', function (e) {
+          syncFruehbucherFields();
           if (!selectedType) {
             e.preventDefault();
             var hinweisEl = document.getElementById('hinweis');
