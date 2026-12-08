@@ -674,6 +674,7 @@
 
         <form id="form-rueckruf" name="weiherhaus-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
           <input type="hidden" name="form-name" value="weiherhaus-rueckruf">
+          <input type="hidden" id="rr-ausgewaehlter-termin" name="ausgewaehlter_termin" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
@@ -787,6 +788,7 @@
           neu: false,
           stueck: 'Die Prinzessin auf dem Baum',
           bild: 'Info-B.webp',
+          iso: '2027-07-12',
           datum: 'Mo, 12. Juli 2027',
           uhrzeit: '09:30 Uhr',
           ort: 'Weiherhaus Theater · Ortenburg',
@@ -798,6 +800,7 @@
           neu: true,
           stueck: 'Das Glückskind',
           bild: 'Info-G.webp',
+          iso: '2027-07-22',
           datum: 'Do, 22. Juli 2027',
           uhrzeit: '09:00 Uhr',
           ort: 'Weiherhaus Theater · Ortenburg',
@@ -810,46 +813,45 @@
       var lastAutoSlotLine = '';
 
       function syncSlotNotes(slotObj) {
-        var notesEl = document.getElementById('wh-anmerkungen');
-        if (!notesEl) return;
-        var current = notesEl.value;
         var newLine = slotObj ? ('Gewählter Termin: ' + slotObj.datum + ', ' + slotObj.uhrzeit + ' – ' + slotObj.stueck) : '';
+        ['wh-anmerkungen', 'rr-anmerkungen'].forEach(function (fieldId) {
+          var notesEl = document.getElementById(fieldId);
+          if (!notesEl) return;
+          var current = notesEl.value;
 
-        if (!slotObj) {
-          if (!current) return;
+          if (!slotObj) {
+            if (!current) return;
+            if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
+              current = current.replace(lastAutoSlotLine + '\n', '').replace('\n' + lastAutoSlotLine, '').replace(lastAutoSlotLine, '');
+            }
+            var cleanLines = current.split('\n').filter(function (line) {
+              return !/^Gewählter Termin:\s*/.test(line.trim());
+            });
+            notesEl.value = cleanLines.join('\n').trim();
+            return;
+          }
+
+          if (!current.trim()) {
+            notesEl.value = newLine;
+            return;
+          }
+
           if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
-            current = current.replace(lastAutoSlotLine + '\n', '').replace('\n' + lastAutoSlotLine, '').replace(lastAutoSlotLine, '');
+            notesEl.value = current.replace(lastAutoSlotLine, newLine);
+            return;
           }
-          var cleanLines = current.split('\n').filter(function (line) {
-            return !/^Gewählter Termin:\s*/.test(line.trim());
-          });
-          notesEl.value = cleanLines.join('\n').trim();
-          lastAutoSlotLine = '';
-          return;
-        }
 
-        if (!current.trim()) {
-          notesEl.value = newLine;
-          lastAutoSlotLine = newLine;
-          return;
-        }
-
-        if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
-          notesEl.value = current.replace(lastAutoSlotLine, newLine);
-          lastAutoSlotLine = newLine;
-          return;
-        }
-
-        var lines = current.split('\n');
-        var replaced = false;
-        for (var i = 0; i < lines.length; i++) {
-          if (/^Gewählter Termin:\s*/.test(lines[i].trim())) {
-            lines[i] = newLine;
-            replaced = true;
-            break;
+          var lines = current.split('\n');
+          var replaced = false;
+          for (var i = 0; i < lines.length; i++) {
+            if (/^Gewählter Termin:\s*/.test(lines[i].trim())) {
+              lines[i] = newLine;
+              replaced = true;
+              break;
+            }
           }
-        }
-        notesEl.value = replaced ? lines.join('\n') : (newLine + '\n' + current);
+          notesEl.value = replaced ? lines.join('\n') : (newLine + '\n' + current);
+        });
         lastAutoSlotLine = newLine;
       }
 
@@ -872,11 +874,22 @@
         }
       }
 
+      function getHeuteIso() {
+        var d = new Date();
+        return d.getFullYear() + '-' +
+          String(d.getMonth() + 1).padStart(2, '0') + '-' +
+          String(d.getDate()).padStart(2, '0');
+      }
+
       function renderBoerse() {
         var grid = document.getElementById('boerse-grid');
         if (!grid) return;
 
-        var aktive = TERMINE.filter(function (t) { return t.frei > 0; });
+        var heuteIso = getHeuteIso();
+        var aktive = TERMINE.filter(function (t) {
+          return t.frei > 0 && (!t.iso || t.iso >= heuteIso);
+        });
+
         if (aktive.length === 0) {
           grid.innerHTML = '<div class="boerse-empty">Aktuell sind keine freien Gruppenplätze eingetragen. Schreiben Sie uns gerne Ihren Terminwunsch unten im Formular.</div>';
           return;
@@ -960,17 +973,19 @@
           var id = pick.getAttribute('data-slot-id');
           var found = TERMINE.find(function (t) { return t.id === id; }) || null;
           var hiddenEl = document.getElementById('ausgewaehlter-termin');
+          var rrHiddenEl = document.getElementById('rr-ausgewaehlter-termin');
 
           if (selectedSlot && found && selectedSlot.id === found.id) {
             e.preventDefault();
             selectedSlot = null;
             if (hiddenEl) hiddenEl.value = '';
+            if (rrHiddenEl) rrHiddenEl.value = '';
           } else if (found) {
             selectedSlot = found;
             switchTab('plaetze');
-            if (hiddenEl) {
-              hiddenEl.value = found.datum + ' | ' + found.uhrzeit + ' | ' + found.stueck + ' | ca. ' + found.frei + ' frei';
-            }
+            var slotSummary = found.datum + ' | ' + found.uhrzeit + ' | ' + found.stueck + ' | ca. ' + found.frei + ' frei';
+            if (hiddenEl) hiddenEl.value = slotSummary;
+            if (rrHiddenEl) rrHiddenEl.value = slotSummary;
           }
           syncSlotNotes(selectedSlot);
           renderBoerse();
