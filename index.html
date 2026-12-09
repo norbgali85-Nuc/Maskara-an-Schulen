@@ -23,10 +23,12 @@
       --gold-soft: #FFF1B8;
       --zf-blue: #1E3A5F;
       --zf-blue-soft: #D6E2EE;
+      --wh-teal: #0F4C54;
+      --wh-teal-deep: #09353B;
+      --wh-teal-soft: #E3F0F2;
       --radius: 16px;
       --page-max: 980px;
 
-      /* Einheitliche Info-Boxen & ruhige Typo-Linie */
       --info-bg: #FFF5DC;
       --info-border: #D99B38;
       --info-ink: #472508;
@@ -72,21 +74,27 @@
       }
     }
 
+    .header-slot {
+      width: 100%;
+    }
+
     header {
       position: relative;
       z-index: 40;
       background: var(--orange-main);
       border-radius: 0 0 20px 20px;
-      padding: 1.15rem 1.25rem;
-      box-shadow: 0 22px 42px rgba(35, 18, 6, 0.42), 0 8px 18px rgba(35, 18, 6, 0.25);
-      text-align: center;
+      padding: 1rem 1.25rem 0.95rem;
+      box-shadow: 0 14px 28px rgba(35, 18, 6, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: padding 0.2s ease, border-radius 0.2s ease, box-shadow 0.2s ease;
     }
 
     .header-top {
       display: flex;
       justify-content: center;
       align-items: center;
-      padding-bottom: 0.65rem;
     }
 
     .brand-center {
@@ -94,34 +102,51 @@
       justify-content: center;
       align-items: center;
       text-decoration: none;
-      height: 156px;
-      overflow: visible;
+      height: 152px;
+      transition: height 0.2s ease;
     }
 
     .logo-img {
-      height: 156px;
+      height: 152px;
       width: auto;
       max-width: 340px;
       object-fit: contain;
       display: block;
+      transition: height 0.2s ease, max-width 0.2s ease;
     }
 
-    .nav-slot {
-      width: 100%;
-    }
-
-    .main-nav {
-      width: 100%;
-      background: var(--orange-main);
+    .header-switch-row {
       display: flex;
-      flex-direction: column;
+      justify-content: flex-end;
       align-items: center;
-      text-align: center;
-      gap: 0.35rem;
-      padding: 0.2rem 0;
+      min-height: 36px;
     }
 
-    .main-nav.is-docked {
+    .switch-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      background: var(--wh-teal);
+      color: var(--white);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      min-height: 36px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+      transition: background 0.15s ease, color 0.15s ease, width 0.2s ease, height 0.2s ease, padding 0.2s ease;
+    }
+
+    .switch-pill:hover {
+      background: var(--wh-teal-deep);
+      color: var(--gold-soft);
+    }
+
+    header.is-sticky {
       position: fixed;
       top: 0;
       left: 50%;
@@ -129,54 +154,67 @@
       width: calc(100% - 2rem);
       max-width: calc(var(--page-max) - 2rem);
       z-index: 100;
-      background: var(--orange-main);
-      padding: 0.75rem 1.25rem;
-      border-radius: 0 0 20px 20px;
-      box-shadow: 0 22px 42px rgba(35, 18, 6, 0.44), 0 8px 18px rgba(35, 18, 6, 0.26);
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.45rem 0.95rem;
+      border-radius: 0 0 16px 16px;
+      box-shadow: 0 10px 24px rgba(35, 18, 6, 0.28);
     }
 
     @media (min-width: 640px) {
-      .main-nav.is-docked {
+      header.is-sticky {
         width: calc(100% - 2.5rem);
         max-width: calc(var(--page-max) - 2.5rem);
       }
     }
 
-    .nav-link {
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 700;
-      padding: 0.14rem 0.35rem;
-      border-bottom: 1.5px solid transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
+    header.is-sticky .brand-center,
+    header.is-sticky .logo-img {
+      height: 40px;
+      max-width: 110px;
     }
 
-    .nav-link:hover {
-      color: var(--gold-soft);
-      border-bottom-color: var(--gold-soft);
+    header.is-sticky .header-switch-row {
+      min-height: 0;
     }
 
-    .nav-wh {
-      color: var(--gold-soft);
-      font-weight: 700;
+    header.is-sticky .switch-pill {
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.05rem;
+    }
+
+    header.is-sticky .switch-label {
+      display: none;
     }
 
     @media (max-width: 640px) {
       header {
         border-radius: 0 0 16px 16px;
-        padding: 0.95rem 0.85rem 1rem;
+        padding: 0.85rem 0.85rem 0.85rem;
       }
-      .brand-center { height: 124px; }
-      .logo-img { height: 124px; max-width: 280px; }
-      .main-nav { gap: 0.28rem; }
-      .main-nav.is-docked {
+      .brand-center { height: 120px; }
+      .logo-img { height: 120px; max-width: 280px; }
+      .switch-pill { font-size: 0.8rem; padding: 0.35rem 0.8rem; }
+      header.is-sticky {
         width: calc(100% - 2rem);
         max-width: calc(100% - 2rem);
-        padding: 0.65rem 0.85rem;
-        border-radius: 0 0 16px 16px;
+        padding: 0.4rem 0.75rem;
       }
-      .nav-link { font-size: 0.88rem; }
+      header.is-sticky .brand-center,
+      header.is-sticky .logo-img {
+        height: 36px;
+      }
+      header.is-sticky .switch-pill {
+        width: 36px;
+        height: 36px;
+        min-height: 36px;
+        font-size: 0.98rem;
+      }
     }
 
     main.container {
@@ -184,22 +222,26 @@
       z-index: 10;
     }
 
-    section { padding: 1.35rem 0; scroll-margin-top: 6.5rem; }
+    section { padding: 1.35rem 0; scroll-margin-top: 4.5rem; }
 
     .hero {
-      padding: 1.5rem 0 0.65rem;
+      padding: 1.55rem 0 0.75rem;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.55rem;
+      gap: 0.5rem;
       width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(1.5rem, 4vw, 2.15rem);
+      font-size: clamp(1.75rem, 4.6vw, 2.55rem);
       width: 100%;
       color: var(--orange-deep);
+      letter-spacing: -0.01em;
+      padding-bottom: 0.25rem;
+      border-bottom: 3px solid rgba(212, 106, 30, 0.28);
     }
+
     .hero p {
       font-size: var(--fs-body);
       color: var(--ink);
@@ -410,6 +452,85 @@
       align-items: flex-start;
     }
 
+    .wh-slider-card {
+      position: relative;
+      flex: 0 0 280px;
+      scroll-snap-align: start;
+      background: linear-gradient(180deg, var(--wh-teal-soft) 0%, #F3F9FA 55%, var(--cream) 100%);
+      color: var(--ink);
+      border: 2px solid var(--wh-teal);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.1rem 1.1rem;
+      box-shadow: 0 8px 20px rgba(15, 76, 84, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .wh-slider-card { flex: 0 0 300px; }
+    }
+
+    .wh-card-badge {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      background: var(--wh-teal);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .wh-card-icon {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      border: 4px solid var(--wh-teal);
+      background: var(--wh-teal);
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 0.75rem;
+      line-height: 1.2;
+      box-shadow: 0 6px 16px rgba(15, 76, 84, 0.18);
+      flex-shrink: 0;
+    }
+
+    .wh-card-title { font-size: 1.12rem; color: var(--wh-teal-deep); }
+    .wh-card-meta { font-size: var(--fs-xs); font-weight: 700; color: var(--wh-teal); line-height: 1.35; }
+    .wh-card-desc { font-size: var(--fs-small); color: var(--ink); line-height: 1.5; flex: 1; }
+
+    .btn-wh-card {
+      width: 100%;
+      min-height: 40px;
+      margin-top: auto;
+      background: var(--wh-teal);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 0.85rem;
+      transition: background 0.15s ease;
+    }
+    .btn-wh-card:hover {
+      background: var(--wh-teal-deep);
+      color: var(--gold-soft);
+    }
+
     .stuecke-common-note {
       margin-top: 0.85rem;
       padding: 0.72rem 0.95rem;
@@ -448,7 +569,6 @@
       background: #873C0A;
     }
 
-    /* Lightbox: Pfeile nur bei vorhandener Rückseite anzeigen */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -997,20 +1117,21 @@
 <body id="top">
 
   <div class="card-frame-wrap">
-    <header>
-      <div class="header-top">
-        <a href="#top" class="brand-center" aria-label="Theater Maskara an Schulen">
-          <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
-        </a>
-      </div>
-      <div class="nav-slot" id="nav-slot">
-        <nav class="main-nav" id="main-nav" aria-label="Hauptmenü">
-          <a href="boerse.html" class="nav-link nav-wh">→ Freie Gruppenplätze im Weiherhaus Theater</a>
-          <a href="#stuecke" class="nav-link">Theaterstücke</a>
-          <a href="#anfrage" class="nav-link">Anfrage</a>
-        </nav>
-      </div>
-    </header>
+    <div class="header-slot" id="header-slot">
+      <header id="site-header">
+        <div class="header-top">
+          <a href="#top" class="brand-center" aria-label="Nach ganz oben">
+            <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+          </a>
+        </div>
+        <div class="header-switch-row">
+          <a href="boerse.html" class="switch-pill" aria-label="Zum Weiherhaus Theater wechseln">
+            <span class="switch-label">Weiherhaus Theater</span>
+            <span class="switch-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </header>
+    </div>
   </div>
 
   <main class="container">
@@ -1121,6 +1242,15 @@
           <p class="slide-desc">Musikalisches Märchen: Mit Hilfe eines Frosches und eigener Wunschkraft wächst Lars über sich hinaus.</p>
           <a href="#anfrage" class="btn-pick" data-pick-type="solo" data-pick-title="Der faule Lars und die Prinzessin">Stück übernehmen</a>
         </article>
+
+        <article class="wh-slider-card">
+          <span class="wh-card-badge">Weiherhaus</span>
+          <div class="wh-card-icon">Weiherhaus Theater</div>
+          <h3 class="wh-card-title">Kleine Gruppe?</h3>
+          <div class="wh-card-meta">6,50 €/Kind · Ortenburg</div>
+          <p class="wh-card-desc">Kleine Gruppe? Kommen Sie zu uns ins Weiherhaus Theater nach Ortenburg (6,50 €/Kind) – ideal für einzelne Klassen und Kitas.</p>
+          <a href="boerse.html" class="btn-wh-card">→ Zu den freien Terminen</a>
+        </article>
       </div>
 
       <p class="stuecke-common-note">
@@ -1214,7 +1344,7 @@
               <div>
                 <div class="info-steps">zum Ablauf &amp; drumherum</div>
                 <ul class="info-list" style="margin-top:0.65rem;">
-                  <li><strong>Kein Aufwand für Sie:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen alles auf (Bühnenvorhänge, Licht- und Tontechnik, Live-Musikinstrumente, Masken).</li>
+                  <li><strong>Kein Aufwand für Sie:</strong> 2 Stunden vor Beginn bauen wir bei Ihnen auf (Bühnenvorhänge, Licht- und Tontechnik, Live-Musikinstrumente, Masken).</li>
                   <li><strong>Endpreis ohne Vorkasse:</strong> Alles inklusive (Anfahrt, Technik, Aufbau, Spesen). Zahlung per Überweisung nach dem Spieltag.</li>
                   <li id="info-zweite-vorstellung"><strong>2 Vorstellungen:</strong> +0,60 € pro Kind (Solo) bzw. +1,30 € pro Kind (<em>Die Zauberflöte</em>) am selben Tag.</li>
                 </ul>
@@ -1222,7 +1352,6 @@
             </div>
           </div>
 
-          <!-- Nur sichtbar bei Aufruf über den Rechnungs-QR-Code (?fruehbucher=1) -->
           <div class="fruehbucher-box hidden" id="fruehbucher-box">
             <label for="fruehbucher-rechnung">61 € Frühbucher-Wiederholungsbucher-Bonus aktivieren – Rechnungsnummer</label>
             <div class="fruehbucher-row">
@@ -1285,7 +1414,7 @@
             <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
             <div class="contact-meta">
               <span class="contact-person">Norbert Galiger · Theaterbüro</span>
-              <span class="contact-greeting">Schön, dass Sie hier sind – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
+              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
               <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
             </div>
           </div>
@@ -1336,7 +1465,7 @@
             <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
             <div class="contact-meta">
               <span class="contact-person">Norbert Galiger · Theaterbüro</span>
-              <span class="contact-greeting">Schön, dass Sie hier sind – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
+              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
               <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
             </div>
           </div>
@@ -1393,29 +1522,30 @@
 
   <script>
     (function () {
-      var navSlot = document.getElementById('nav-slot');
-      var navEl = document.getElementById('main-nav');
-      var dockTop = 0;
+      var headerSlot = document.getElementById('header-slot');
+      var headerEl = document.getElementById('site-header');
+      var stickyThreshold = 90;
 
-      function measureDock() {
-        if (!navSlot || !navEl) return;
-        navEl.classList.remove('is-docked');
-        navSlot.style.minHeight = '';
-        dockTop = navSlot.getBoundingClientRect().top + window.scrollY;
-        navSlot.style.minHeight = navEl.offsetHeight + 'px';
-        syncDock();
+      function syncStickyHeader() {
+        if (!headerSlot || !headerEl) return;
+        var shouldStick = window.scrollY > stickyThreshold;
+        if (shouldStick && !headerEl.classList.contains('is-sticky')) {
+          headerSlot.style.minHeight = headerEl.offsetHeight + 'px';
+          headerEl.classList.add('is-sticky');
+        } else if (!shouldStick && headerEl.classList.contains('is-sticky')) {
+          headerEl.classList.remove('is-sticky');
+          headerSlot.style.minHeight = '';
+        }
       }
 
-      function syncDock() {
-        if (!navEl) return;
-        var shouldDock = window.scrollY >= dockTop;
-        navEl.classList.toggle('is-docked', shouldDock);
-      }
-
-      window.addEventListener('scroll', syncDock, { passive: true });
-      window.addEventListener('resize', measureDock);
-      window.addEventListener('load', measureDock);
-      measureDock();
+      window.addEventListener('scroll', syncStickyHeader, { passive: true });
+      window.addEventListener('resize', function () {
+        if (headerEl && headerEl.classList.contains('is-sticky') && headerSlot) {
+          headerEl.classList.remove('is-sticky');
+          headerSlot.style.minHeight = headerEl.offsetHeight + 'px';
+          headerEl.classList.add('is-sticky');
+        }
+      });
 
       var now = new Date();
       var todayStr = now.getFullYear() + '-' +
@@ -1429,7 +1559,6 @@
       if (wunschdatum2El) wunschdatum2El.min = todayStr;
       if (rrDatumEl) rrDatumEl.min = todayStr;
 
-      /* QR-Code 2 (Rechnung): ?fruehbucher=1 (oder ?rechnung=1) schaltet den Kasten frei */
       var FRUEHBUCHER_NACHLASS = 61;
       var qrParams = new URLSearchParams(window.location.search || '');
       var isRechnungsQr = qrParams.has('fruehbucher') || qrParams.has('rechnung') || qrParams.has('wb');
