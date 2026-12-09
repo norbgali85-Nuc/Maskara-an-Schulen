@@ -6,32 +6,35 @@
   <title>Freie Gruppenplätze im Weiherhaus Theater | Theater Maskara</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-ice: #E9EFF2;
-      --teal-dark: #155E63;
-      --teal-deep: #0E4347;
+      --bg-chalk: #F6F2EA;
+      --wh-teal: #0F4C54;
+      --wh-teal-deep: #09353B;
+      --wh-teal-soft: #E3F0F2;
       --btn-main: #B22826;
       --btn-hover: #8F1E1C;
-      --maskara-red: #B22826;
       --cream: #FFFFFF;
-      --sand: #EEF3F5;
-      --ink: #1F2629;
-      --muted: #58646A;
+      --sand: #EFECE4;
+      --ink: #1F2220;
+      --muted: #5A5F5B;
       --white: #FFFFFF;
-      --gold-soft: #F5D87E;
+      --gold-soft: #FFF1B8;
       --radius: 16px;
+      --page-max: 980px;
 
-      /* Einheitliche Info-Boxen & ruhige Typo-Linie */
-      --info-bg: #E5F1F2;
-      --info-border: #6CA4A8;
-      --info-ink: #0E4347;
+      --info-bg: #FFF5DC;
+      --info-border: #D99B38;
+      --info-ink: #472508;
       --info-radius: 12px;
-      --info-shadow: 0 4px 12px rgba(14, 67, 71, 0.08);
+      --info-shadow: 0 4px 12px rgba(15, 76, 84, 0.08);
       --fs-body: 0.96rem;
       --fs-small: 0.85rem;
       --fs-xs: 0.78rem;
+      --step-font: 'Fraunces', Georgia, serif;
+      --step-size: 1.2rem;
+      --step-color: #09353B;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,7 +42,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-ice);
+      background-color: var(--bg-chalk);
       color: var(--ink);
       font-size: var(--fs-body);
       line-height: 1.55;
@@ -48,23 +51,30 @@
 
     h1, h2, h3 { font-family: 'Fraunces', Georgia, serif; line-height: 1.22; font-weight: 700; }
 
-    .card-frame-wrap {
+    .card-frame-wrap,
+    .container {
       width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 1rem;
+      max-width: var(--page-max);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
     }
     @media (min-width: 640px) {
-      .card-frame-wrap { padding: 0 1.25rem; }
+      .card-frame-wrap,
+      .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
     }
 
     header {
       position: relative;
       z-index: 40;
-      background: var(--teal-dark);
+      background: var(--wh-teal);
       border-radius: 0 0 20px 20px;
-      padding: 1.15rem 1.25rem 1.15rem;
-      box-shadow: 0 22px 42px rgba(6, 26, 28, 0.42), 0 8px 18px rgba(6, 26, 28, 0.25);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 22px 42px rgba(9, 53, 59, 0.36), 0 8px 18px rgba(9, 53, 59, 0.22);
       text-align: center;
     }
 
@@ -90,8 +100,6 @@
       max-width: 340px;
       object-fit: contain;
       display: block;
-      transform: scale(1.22);
-      transform-origin: center;
     }
 
     .nav-slot {
@@ -100,10 +108,11 @@
 
     .main-nav {
       width: 100%;
-      background: var(--teal-dark);
+      background: var(--wh-teal);
       display: flex;
       flex-direction: column;
       align-items: center;
+      text-align: center;
       gap: 0.35rem;
       padding: 0.2rem 0;
     }
@@ -114,18 +123,18 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 2rem);
-      max-width: calc(980px - 2rem);
+      max-width: calc(var(--page-max) - 2rem);
       z-index: 100;
-      background: var(--teal-dark);
+      background: var(--wh-teal);
       padding: 0.75rem 1.25rem;
       border-radius: 0 0 20px 20px;
-      box-shadow: 0 22px 42px rgba(6, 26, 28, 0.44), 0 8px 18px rgba(6, 26, 28, 0.26);
+      box-shadow: 0 22px 42px rgba(9, 53, 59, 0.38), 0 8px 18px rgba(9, 53, 59, 0.24);
     }
 
     @media (min-width: 640px) {
       .main-nav.is-docked {
         width: calc(100% - 2.5rem);
-        max-width: calc(980px - 2.5rem);
+        max-width: calc(var(--page-max) - 2.5rem);
       }
     }
 
@@ -139,11 +148,8 @@
       transition: color 0.15s ease, border-color 0.15s ease;
     }
 
-    .nav-link:hover, .nav-wh {
-      color: var(--gold-soft);
-    }
-
     .nav-link:hover {
+      color: var(--gold-soft);
       border-bottom-color: var(--gold-soft);
     }
 
@@ -153,7 +159,7 @@
         padding: 0.95rem 0.85rem 1rem;
       }
       .brand-center { height: 124px; }
-      .logo-img { height: 124px; max-width: 280px; transform: scale(1.22); }
+      .logo-img { height: 124px; max-width: 280px; }
       .main-nav { gap: 0.28rem; }
       .main-nav.is-docked {
         width: calc(100% - 2rem);
@@ -169,198 +175,157 @@
       z-index: 10;
     }
 
-    .container { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 1rem; }
-    @media (min-width: 640px) { .container { padding: 0 1.25rem; } }
-
     section { padding: 1.35rem 0; scroll-margin-top: 6.5rem; }
 
     .hero {
-      padding: 1.5rem 0 0.5rem;
+      padding: 1.5rem 0 0.65rem;
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 0.45rem;
+      gap: 0.55rem;
       width: 100%;
     }
 
     .hero h1 {
-      font-size: clamp(1.48rem, 4vw, 2.12rem);
-      color: var(--teal-dark);
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem;
+      font-size: clamp(1.5rem, 4vw, 2.15rem);
+      width: 100%;
+      color: var(--wh-teal-deep);
     }
-
-    .hero-wh-logo {
-      height: 1.35em;
-      width: auto;
-      object-fit: contain;
-      display: inline-block;
-      vertical-align: middle;
-    }
-
     .hero p {
       font-size: var(--fs-body);
       color: var(--ink);
+      width: 100%;
     }
 
-    .boerse-grid {
+    .section-title {
+      font-size: clamp(1.35rem, 3.8vw, 1.72rem);
+      color: var(--wh-teal-deep);
+      margin-bottom: 1rem;
+    }
+
+    .termine-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 1.15rem;
     }
     @media (min-width: 640px) {
-      .boerse-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 880px) {
-      .boerse-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-
-    .boerse-empty {
-      grid-column: 1 / -1;
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      border-left: 4px solid var(--teal-dark);
-      border-radius: var(--info-radius);
-      box-shadow: var(--info-shadow);
-      padding: 1.25rem;
-      text-align: center;
-      color: var(--info-ink);
-      font-size: var(--fs-small);
-      font-weight: 600;
+      .termine-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    .slot-card {
-      position: relative;
+    .termin-card {
       background: var(--cream);
-      border: 1px solid #D3DFE4;
+      color: var(--ink);
+      border: 1px solid #D5E0E2;
       border-radius: var(--radius);
-      padding: 1.35rem 1.1rem 1.15rem;
-      box-shadow: 0 8px 20px rgba(14, 67, 71, 0.08);
+      padding: 1.25rem 1.15rem;
+      box-shadow: 0 8px 20px rgba(9, 53, 59, 0.08);
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card-badge-neu {
-      position: absolute;
-      top: 0.85rem;
-      right: 0.85rem;
-      background: var(--maskara-red);
-      color: var(--gold-soft);
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
+    .termin-card.is-selected {
+      border: 2.5px solid var(--wh-teal);
+      box-shadow: 0 10px 26px rgba(15, 76, 84, 0.22);
     }
 
-    .round-icon {
-      width: 148px;
-      height: 148px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid var(--teal-dark);
-      background: var(--sand);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-    }
-
-    .round-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 18%;
-      display: block;
-    }
-
-    .slot-title {
-      font-size: 1.12rem;
-      color: var(--teal-dark);
-      min-height: 2.7em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .slot-rows {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      font-size: var(--fs-small);
-    }
-
-    .slot-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding: 0.35rem 0.65rem;
-      background: var(--sand);
-      border-radius: 8px;
-    }
-
-    .slot-label {
+    .termin-date {
       font-size: var(--fs-xs);
       font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--muted);
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--wh-teal);
     }
 
-    .slot-val { font-weight: 700; color: var(--ink); }
-
-    .seats-box {
-      width: 100%;
-      background: var(--teal-dark);
-      color: var(--white);
-      border-radius: 10px;
-      padding: 0.55rem 0.75rem;
+    .termin-title {
+      font-size: 1.15rem;
+      color: var(--wh-teal-deep);
     }
 
-    .seats-main { font-weight: 700; font-size: 0.92rem; }
-    .seats-sub { font-size: var(--fs-xs); color: rgba(255, 255, 255, 0.88); }
+    .termin-meta {
+      font-size: var(--fs-small);
+      font-weight: 700;
+      color: var(--ink);
+    }
 
-    .btn-pick {
+    .btn-pick-termin {
       width: 100%;
-      min-height: 40px;
+      min-height: 44px;
       margin-top: auto;
       background: var(--btn-main);
       color: var(--white);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 700;
       border-radius: 10px;
+      border: none;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.5rem 0.85rem;
+      padding: 0.6rem 1rem;
+      transition: background 0.15s ease;
     }
-    .btn-pick:hover { background: var(--btn-hover); }
-    .btn-pick.is-selected {
-      background: var(--teal-deep);
+    .btn-pick-termin:hover { background: var(--btn-hover); }
+    .btn-pick-termin.is-selected {
+      background: var(--wh-teal);
       color: var(--gold-soft);
     }
 
-    .form-shell {
+    .empty-termine-note {
+      padding: 1rem 1.15rem;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--wh-teal);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
+      font-size: var(--fs-body);
+      font-weight: 600;
+      color: var(--info-ink);
+    }
+
+    .wh-info-box {
+      margin: 1rem 0 1.15rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--wh-teal);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
+      color: var(--info-ink);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .wh-info-box p + p {
+      margin-top: 0.45rem;
+    }
+
+    .wh-info-box strong {
+      color: var(--wh-teal-deep);
+    }
+
+    .calc-shell {
       width: 100%;
       background: var(--cream);
-      border: 1px solid #D3DFE4;
-      border-top: 5px solid var(--teal-dark);
+      color: var(--ink);
+      border: 1px solid #D5E0E2;
       border-radius: 18px;
-      box-shadow: 0 8px 22px rgba(14, 67, 71, 0.08);
+      box-shadow: 0 8px 22px rgba(9, 53, 59, 0.09);
       overflow: hidden;
+      border-top: 5px solid var(--wh-teal);
     }
 
     .tabs {
-      display: flex;
-      margin: 1.2rem 1rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin: 1.1rem 1rem 0;
       background: var(--sand);
-      border: 1px solid #CFDCE2;
+      border: 1px solid #DCD6C9;
       border-radius: 10px;
       padding: 4px;
       gap: 6px;
@@ -368,10 +333,10 @@
     @media (min-width: 640px) { .tabs { margin: 1.25rem 1.6rem 0; } }
 
     .tab-btn {
-      flex: 1;
+      width: 100%;
       padding: 0.62rem 0.5rem;
       min-height: 42px;
-      border: 1px solid #CFDCE2;
+      border: 1px solid #DCD6C9;
       background: var(--cream);
       color: var(--ink);
       font-family: inherit;
@@ -379,52 +344,58 @@
       font-weight: 700;
       cursor: pointer;
       border-radius: 8px;
+      text-align: center;
     }
-    .tab-btn.active { background: var(--teal-dark); color: var(--white); border-color: var(--teal-dark); }
+    .tab-btn.active { background: var(--wh-teal); color: var(--white); border-color: var(--wh-teal); }
 
-    .form-shell form { padding: 1.15rem 1rem 1.45rem; }
-    @media (min-width: 640px) { .form-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
+    .calc-shell form { padding: 1.15rem 1rem 1.45rem; }
+    @media (min-width: 640px) { .calc-shell form { padding: 1.3rem 1.6rem 1.6rem; } }
 
     .form-group { margin-bottom: 0.9rem; width: 100%; }
 
     .two-col-row {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0 1rem;
-      align-items: start;
+      gap: 0 1.25rem;
+      align-items: end;
     }
     @media (min-width: 640px) {
-      .two-col-row { grid-template-columns: 1fr 1fr; }
+      .two-col-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .form-shell label { display: block; font-size: var(--fs-small); font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
+    .calc-shell label { display: block; font-size: var(--fs-small); font-weight: 700; margin-bottom: 0.32rem; color: var(--ink); }
 
-    .form-shell input[type="text"],
-    .form-shell input[type="number"],
-    .form-shell input[type="email"],
-    .form-shell input[type="tel"],
-    .form-shell input[type="time"],
-    .form-shell textarea {
+    .calc-shell input[type="text"],
+    .calc-shell input[type="number"],
+    .calc-shell input[type="email"],
+    .calc-shell input[type="tel"],
+    .calc-shell input[type="date"],
+    .calc-shell input[type="time"],
+    .calc-shell select,
+    .calc-shell textarea {
       width: 100%;
       min-height: 44px;
       padding: 0.68rem 0.8rem;
       background: var(--white);
-      border: 1.5px solid #C0CFD6;
+      border: 1.5px solid #CEC7B8;
       border-radius: 10px;
       color: var(--ink);
       font-size: 16px;
       font-family: inherit;
     }
 
-    .form-shell textarea { resize: vertical; min-height: 68px; }
-    .form-shell input:focus, .form-shell textarea:focus { outline: none; border-color: var(--teal-dark); }
+    .calc-shell input[type=number]::-webkit-inner-spin-button,
+    .calc-shell input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .calc-shell input[type=number] { -moz-appearance: textfield; }
+    .calc-shell textarea { resize: vertical; min-height: 68px; }
+    .calc-shell input:focus, .calc-shell select:focus, .calc-shell textarea:focus { outline: none; border-color: var(--wh-teal); }
 
-    .platz-hinweis {
-      margin-bottom: 0.9rem;
-      padding: 0.7rem 0.9rem;
+    .hinweis {
+      margin-bottom: 0.85rem;
+      padding: 0.72rem 0.9rem;
       background: var(--info-bg);
       border: 1px solid var(--info-border);
-      border-left: 4px solid var(--teal-dark);
+      border-left: 4px solid var(--wh-teal);
       border-radius: var(--info-radius);
       box-shadow: var(--info-shadow);
       font-size: var(--fs-small);
@@ -433,85 +404,37 @@
       line-height: 1.48;
     }
 
-    .checkbox-group {
+    .price-box {
+      margin: 0.95rem 0;
+      background: var(--wh-teal);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
       display: flex;
-      align-items: center;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 0.75rem;
-      margin: 0.95rem 0 1rem;
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      border-left: 4px solid var(--teal-dark);
-      padding: 0.82rem 0.95rem;
-      border-radius: var(--info-radius);
-      box-shadow: var(--info-shadow);
     }
-    .checkbox-group input[type="checkbox"] {
-      width: 22px;
-      height: 22px;
-      min-height: 22px;
-      accent-color: var(--teal-dark);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .checkbox-group label {
-      margin-bottom: 0;
-      font-size: var(--fs-small);
-      color: var(--info-ink);
+    .price-box-label {
+      font-size: 0.9rem;
       font-weight: 700;
-      cursor: pointer;
-      line-height: 1.45;
+      color: var(--gold-soft);
+    }
+    .price-box-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
     }
 
-    .contact-footer-note {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-      font-size: var(--fs-small);
-      color: var(--info-ink);
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      border-left: 4px solid var(--teal-dark);
-      box-shadow: var(--info-shadow);
-      padding: 0.75rem 0.9rem;
-      border-radius: var(--info-radius);
-      margin-bottom: 0.9rem;
-    }
-    .contact-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      object-fit: cover;
-      object-position: center 20%;
-      border: 3px solid var(--teal-dark);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-      flex-shrink: 0;
-      background: var(--cream);
-    }
-    .contact-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 0.18rem;
-      line-height: 1.45;
-    }
-    .contact-person {
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-    .contact-greeting {
-      color: var(--info-ink);
-      font-style: italic;
-    }
-    .contact-footer-note a { color: var(--btn-main); font-weight: 700; text-decoration: none; }
-    .contact-footer-note a:hover { text-decoration: underline; }
-
-    .btn-submit {
-      width: 100%;
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       background: var(--btn-main);
       color: var(--white);
+      text-decoration: none;
       font-family: inherit;
       font-weight: 700;
       font-size: 0.92rem;
@@ -521,67 +444,33 @@
       border: none;
       cursor: pointer;
     }
-    .btn-submit:hover { background: var(--btn-hover); }
+    .btn-primary:hover { background: var(--btn-hover); }
+
     .hidden { display: none !important; }
 
     footer {
-      background: var(--teal-dark);
+      background: var(--wh-teal);
       border-radius: 20px 20px 0 0;
       padding: 1.35rem 1.25rem 1.45rem;
       text-align: center;
       font-size: var(--fs-small);
       line-height: 1.7;
-      color: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 -8px 22px rgba(14, 67, 71, 0.18);
+      color: var(--white);
+      box-shadow: 0 -8px 22px rgba(9, 53, 59, 0.2);
       margin-top: 1.5rem;
     }
     @media (max-width: 640px) {
-      .contact-avatar {
-        width: 76px;
-        height: 76px;
+      footer {
+        border-radius: 16px 16px 0 0;
+        padding: 1.15rem 0.9rem 1.25rem;
       }
     }
-    footer a, footer button.footer-link-btn {
+    footer a {
       color: var(--gold-soft);
       text-decoration: none;
-      font-weight: 600;
-      background: none;
-      border: none;
-      font: inherit;
-      cursor: pointer;
-      padding: 0;
+      font-weight: 700;
     }
-    footer a:hover, footer button.footer-link-btn:hover { text-decoration: underline; }
-
-    .legal-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
-    .legal-card {
-      width: 100%;
-      max-width: 640px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--cream);
-      color: var(--ink);
-      border-radius: 18px;
-      padding: 1.5rem;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
-      border-top: 5px solid var(--teal-dark);
-    }
-    .legal-card h2 { color: var(--teal-dark); font-size: 1.35rem; margin-bottom: 0.65rem; }
-    .legal-card h3 { color: var(--ink); font-size: 1rem; margin: 1rem 0 0.35rem; }
-    .legal-card p { font-size: var(--fs-small); line-height: 1.55; color: var(--ink); margin-bottom: 0.55rem; }
-    .legal-close {
-      margin-top: 1rem;
-      width: 100%;
-    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body id="top">
@@ -589,92 +478,108 @@
   <div class="card-frame-wrap">
     <header>
       <div class="header-top">
-        <a href="index.html" class="brand-center" aria-label="Theater Maskara an Schulen">
-          <img src="maskara-logo-frei.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+        <a href="#top" class="brand-center" aria-label="Weiherhaus Theater">
+          <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="logo-img" onerror="this.style.display='none'">
         </a>
       </div>
       <div class="nav-slot" id="nav-slot">
         <nav class="main-nav" id="main-nav" aria-label="Hauptmenü">
-          <a href="index.html" class="nav-link nav-wh">← Theater Maskara an Schulen</a>
-          <a href="#plaetze" class="nav-link">Freie Plätze</a>
-          <a href="#anfrage-wh" class="nav-link">Anfrage Weiherhaus Theater</a>
+          <a href="index.html" class="nav-link">← Theater Maskara an Schulen</a>
+          <a href="#termine" class="nav-link">Termine</a>
+          <a href="#anfrage" class="nav-link">Anfrage</a>
         </nav>
       </div>
     </header>
   </div>
 
   <main class="container">
+
     <section class="hero">
-      <h1>Freie Gruppenplätze im Weiherhaus Theater <img src="wh-logo.png" alt="Weiherhaus Theater Logo" class="hero-wh-logo" onerror="this.style.display='none'"></h1>
-      <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich freie Plätze anfragen.</p>
+      <h1>Freie Gruppenplätze im Weiherhaus Theater</h1>
+      <p>Kamm 15C · 94496 Ortenburg – Gruppenplätze für Kitas und Schulen anfragen oder einen Rückruf vereinbaren.</p>
     </section>
 
-    <section id="plaetze">
-      <div class="boerse-grid" id="boerse-grid"></div>
+    <section id="termine">
+      <h2 class="section-title">Termine mit freien Plätzen</h2>
+
+      <div class="termine-grid" id="termine-grid">
+        <article class="termin-card" data-iso-date="2027-07-12" data-termin-label="12. Juli 2027 – Die Zauberflöte" data-freie-plaetze="14">
+          <span class="termin-date">12. Juli 2027</span>
+          <h3 class="termin-title">Die Zauberflöte</h3>
+          <p class="termin-meta">14 freie Plätze · 6,50 €/Kind</p>
+          <a href="#anfrage" class="btn-pick-termin" data-termin-label="12. Juli 2027 – Die Zauberflöte" data-freie-plaetze="14">Plätze anfragen</a>
+        </article>
+      </div>
+
+      <p class="empty-termine-note hidden" id="empty-termine-note">
+        Aktuell keine freien Gruppenplätze
+      </p>
     </section>
 
-    <section id="anfrage-wh">
-      <div class="form-shell">
-        <div class="tabs">
-          <button type="button" class="tab-btn active" data-tab="plaetze">Plätze anfragen</button>
-          <button type="button" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
+    <aside class="wh-info-box" aria-label="Hinweise zum Weiherhaus Theater">
+      <p>
+        Das Weiherhaus Theater bietet Platz für ca. 180 Kinder. <strong>Eintritt: 6,50 €/Kind.</strong>
+      </p>
+      <p>
+        Sie wollen eine Aufführung im Weiherhaus Theater für Ihre Gruppe alleine buchen? <strong>Festpreis: 1050,00 €</strong> / am 12. Juli 2027 sind es nur noch 14 freie Plätze.
+      </p>
+    </aside>
+
+    <section id="anfrage">
+      <div class="calc-shell">
+        <div class="tabs" role="tablist" aria-label="Anfrageart wählen">
+          <button type="button" role="tab" aria-selected="true" class="tab-btn active" data-tab="anfrage">Plätze anfragen</button>
+          <button type="button" role="tab" aria-selected="false" class="tab-btn" data-tab="rueckruf">Rückruf anfordern</button>
         </div>
 
-        <form id="form-plaetze" name="weiherhaus-plaetze" method="POST" action="/danke.html?typ=weiherhaus" data-netlify="true" data-netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="weiherhaus-plaetze">
-          <input type="hidden" id="ausgewaehlter-termin" name="ausgewaehlter_termin" value="">
+        <form id="form-anfrage" name="boerse-anfrage" method="POST" action="/danke.html?typ=boerse" data-netlify="true" data-netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="boerse-anfrage">
+          <input type="hidden" id="boerse-termin-input" name="gewaehlter_termin" value="">
+          <input type="hidden" id="boerse-preis-input" name="berechneter_betrag" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="wh-kinder">Anzahl der Kinder *</label>
-              <input type="number" id="wh-kinder" name="kinderzahl" min="1" required>
+              <label for="boerse-termin">Gewählter Termin</label>
+              <input type="text" id="boerse-termin" name="termin_anzeige" placeholder="Termin oben wählen oder eintragen">
             </div>
 
             <div class="form-group">
-              <label for="wh-gruppe">Schule / Einrichtung / Gruppe *</label>
-              <input type="text" id="wh-gruppe" name="gruppe" required>
+              <label for="boerse-kinder">Anzahl der Kinder *</label>
+              <input type="number" id="boerse-kinder" name="kinderzahl" min="1" required>
             </div>
           </div>
 
-          <div class="platz-hinweis hidden" id="wh-platz-hinweis"></div>
+          <div class="hinweis hidden" id="boerse-hinweis"></div>
+
+          <div class="price-box">
+            <span class="price-box-label">Eintritt (6,50 €/Kind)</span>
+            <span class="price-box-val" id="boerse-total">— €</span>
+          </div>
 
           <div class="two-col-row">
             <div class="form-group">
-              <label for="wh-telefon">Telefon *</label>
-              <input type="tel" id="wh-telefon" name="telefon" required>
+              <label for="boerse-einrichtung">Schule / Einrichtung *</label>
+              <input type="text" id="boerse-einrichtung" name="einrichtung" required>
             </div>
+
             <div class="form-group">
-              <label for="wh-email">E-Mail *</label>
-              <input type="email" id="wh-email" name="email" required>
+              <label for="boerse-kontakt">E-Mail oder Telefon *</label>
+              <input type="text" id="boerse-kontakt" name="kontakt" required>
             </div>
           </div>
 
           <div class="form-group">
-            <label for="wh-anmerkungen">Anmerkungen / gewünschter Termin / neuer Terminwunsch</label>
-            <textarea id="wh-anmerkungen" name="anmerkungen"></textarea>
+            <label for="boerse-anmerkungen">Anmerkungen</label>
+            <textarea id="boerse-anmerkungen" name="anmerkungen"></textarea>
           </div>
 
-          <div class="checkbox-group">
-            <input type="checkbox" id="wh-erinnerung" name="erinnerung_naechstes_schuljahr" value="ja">
-            <label for="wh-erinnerung">Im nächsten Schuljahr per E-Mail erinnern (jederzeit widerrufbar).</label>
-          </div>
-
-          <div class="contact-footer-note">
-            <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
-            <div class="contact-meta">
-              <span class="contact-person">Norbert Galiger · Theaterbüro</span>
-              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
-              <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-submit">Plätze unverbindlich anfragen</button>
+          <button type="submit" class="btn-primary" style="width:100%">Unverbindliche Anfrage senden</button>
         </form>
 
-        <form id="form-rueckruf" name="weiherhaus-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
-          <input type="hidden" name="form-name" value="weiherhaus-rueckruf">
-          <input type="hidden" id="rr-ausgewaehlter-termin" name="ausgewaehlter_termin" value="">
+        <form id="form-rueckruf" name="boerse-rueckruf" method="POST" action="/danke.html?typ=rueckruf" data-netlify="true" data-netlify-honeypot="bot-field" class="hidden">
+          <input type="hidden" name="form-name" value="boerse-rueckruf">
+          <input type="hidden" id="rr-termin-hidden" name="gewaehlter_termin" value="">
           <p class="hidden"><label>Nicht ausfüllen: <input name="bot-field"></label></p>
 
           <div class="two-col-row">
@@ -684,21 +589,14 @@
             </div>
 
             <div class="form-group">
-              <label for="rr-gruppe">Schule / Einrichtung / Gruppe *</label>
-              <input type="text" id="rr-gruppe" name="gruppe" required disabled>
-            </div>
-          </div>
-
-          <div class="two-col-row">
-            <div class="form-group">
               <label for="rr-telefon">Telefon *</label>
               <input type="tel" id="rr-telefon" name="telefon" required disabled>
             </div>
+          </div>
 
-            <div class="form-group">
-              <label for="rr-zeit">Wunschzeit (09:00–14:00 Uhr)</label>
-              <input type="time" id="rr-zeit" name="erreichbarkeit" min="09:00" max="14:00" step="900" disabled>
-            </div>
+          <div class="form-group">
+            <label for="rr-termin">Gewählter Termin</label>
+            <input type="text" id="rr-termin" name="termin_anzeige" disabled>
           </div>
 
           <div class="form-group">
@@ -706,54 +604,20 @@
             <textarea id="rr-anmerkungen" name="anmerkungen" disabled></textarea>
           </div>
 
-          <div class="contact-footer-note">
-            <img src="norbert-profil.jpg" alt="Norbert Galiger" class="contact-avatar" onerror="this.style.display='none'">
-            <div class="contact-meta">
-              <span class="contact-person">Norbert Galiger · Theaterbüro</span>
-              <span class="contact-greeting">Schön, dass Sie vorbeischauen – ich helfe Ihnen gerne bei Terminen und Fragen weiter.</span>
-              <span>Tel. <a href="tel:+4985422415">08542 / 2415</a> · Mo–Fr 09:00–14:00 Uhr · <a href="mailto:info@theater-maskara.de">info@theater-maskara.de</a></span>
-            </div>
-          </div>
-
-          <button type="submit" class="btn-submit">Rückruf anfordern</button>
+          <button type="submit" class="btn-primary" style="width:100%">Rückruf anfordern</button>
         </form>
       </div>
     </section>
+
   </main>
 
   <div class="card-frame-wrap">
     <footer>
       <p>
         <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">Theater Maskara</a> ·
-        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a> ·
-        <button type="button" class="footer-link-btn" data-open-legal>Impressum &amp; Datenschutz</button>
+        <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">Weiherhaus Theater</a>
       </p>
     </footer>
-  </div>
-
-  <div class="legal-modal hidden" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
-    <div class="legal-card">
-      <h2 id="legal-title">Impressum &amp; Datenschutz</h2>
-
-      <h3>Verantwortlich für den Inhalt</h3>
-      <p>
-        <strong>Theater Maskara GbR</strong><br>
-        Hintermarkt 9 · 94496 Ortenburg<br>
-        Telefon: 08542 / 2415 · E-Mail: info@theater-maskara.de
-      </p>
-
-      <h3>Betreuung &amp; Pflege dieser Seite</h3>
-      <p>
-        Für Gestaltung, technische Umsetzung und laufende Pflege dieses Webangebots ist Norbert Galiger im Rahmen der Büro- und Buchungsarbeit für die Theater Maskara GbR zuständig.
-      </p>
-
-      <h3>Datenschutz</h3>
-      <p>
-        Wenn Sie über diese Seite eine Platzanfrage oder einen Rückruf absenden, werden Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage und zur Terminabstimmung verwendet. Eine Weitergabe an unbeteiligte Dritte findet nicht statt. Auf Wunsch können Sie jederzeit Auskunft, Berichtigung oder Löschung Ihrer Daten anfordern.
-      </p>
-
-      <button type="button" class="btn-submit legal-close" id="legal-close">Schließen</button>
-    </div>
   </div>
 
   <script>
@@ -773,8 +637,7 @@
 
       function syncDock() {
         if (!navEl) return;
-        var shouldDock = window.scrollY >= dockTop;
-        navEl.classList.toggle('is-docked', shouldDock);
+        navEl.classList.toggle('is-docked', window.scrollY >= dockTop);
       }
 
       window.addEventListener('scroll', syncDock, { passive: true });
@@ -782,142 +645,29 @@
       window.addEventListener('load', measureDock);
       measureDock();
 
-      var TERMINE = [
-        {
-          id: 'prinzessin-01',
-          neu: false,
-          stueck: 'Die Prinzessin auf dem Baum',
-          bild: 'Info-B.webp',
-          iso: '2027-07-12',
-          datum: 'Mo, 12. Juli 2027',
-          uhrzeit: '09:30 Uhr',
-          ort: 'Weiherhaus Theater · Ortenburg',
-          frei: 60,
-          gesamt: 180
-        },
-        {
-          id: 'glueckskind-02',
-          neu: true,
-          stueck: 'Das Glückskind',
-          bild: 'Info-G.webp',
-          iso: '2027-07-22',
-          datum: 'Do, 22. Juli 2027',
-          uhrzeit: '09:00 Uhr',
-          ort: 'Weiherhaus Theater · Ortenburg',
-          frei: 25,
-          gesamt: 180
-        }
-      ];
+      var now = new Date();
+      var todayStr = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
 
-      var selectedSlot = null;
-      var lastAutoSlotLine = '';
-
-      function syncSlotNotes(slotObj) {
-        var newLine = slotObj ? ('Gewählter Termin: ' + slotObj.datum + ', ' + slotObj.uhrzeit + ' – ' + slotObj.stueck) : '';
-        ['wh-anmerkungen', 'rr-anmerkungen'].forEach(function (fieldId) {
-          var notesEl = document.getElementById(fieldId);
-          if (!notesEl) return;
-          var current = notesEl.value;
-
-          if (!slotObj) {
-            if (!current) return;
-            if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
-              current = current.replace(lastAutoSlotLine + '\n', '').replace('\n' + lastAutoSlotLine, '').replace(lastAutoSlotLine, '');
-            }
-            var cleanLines = current.split('\n').filter(function (line) {
-              return !/^Gewählter Termin:\s*/.test(line.trim());
-            });
-            notesEl.value = cleanLines.join('\n').trim();
-            return;
-          }
-
-          if (!current.trim()) {
-            notesEl.value = newLine;
-            return;
-          }
-
-          if (lastAutoSlotLine && current.indexOf(lastAutoSlotLine) !== -1) {
-            notesEl.value = current.replace(lastAutoSlotLine, newLine);
-            return;
-          }
-
-          var lines = current.split('\n');
-          var replaced = false;
-          for (var i = 0; i < lines.length; i++) {
-            if (/^Gewählter Termin:\s*/.test(lines[i].trim())) {
-              lines[i] = newLine;
-              replaced = true;
-              break;
-            }
-          }
-          notesEl.value = replaced ? lines.join('\n') : (newLine + '\n' + current);
-        });
-        lastAutoSlotLine = newLine;
-      }
-
-      function checkPlatzHinweis() {
-        var kinderEl = document.getElementById('wh-kinder');
-        var hinweisEl = document.getElementById('wh-platz-hinweis');
-        if (!kinderEl || !hinweisEl) return;
-        var k = parseInt(kinderEl.value, 10);
-        if (!k || k < 1 || !selectedSlot) {
-          hinweisEl.textContent = '';
-          hinweisEl.classList.add('hidden');
-          return;
-        }
-        if (k > selectedSlot.frei) {
-          hinweisEl.textContent = 'Für diesen Termin sind aktuell noch ca. ' + selectedSlot.frei + ' Plätze frei (Sie haben ' + k + ' Kinder angegeben). Bitte geben Sie Ihren Wunsch im Anmerkungsfeld an – wir prüfen gern, ob noch etwas möglich ist.';
-          hinweisEl.classList.remove('hidden');
+      var visibleCount = 0;
+      document.querySelectorAll('.termin-card[data-iso-date]').forEach(function (card) {
+        var isoDate = (card.getAttribute('data-iso-date') || '').trim();
+        if (isoDate && isoDate < todayStr) {
+          card.remove();
         } else {
-          hinweisEl.textContent = '';
-          hinweisEl.classList.add('hidden');
+          visibleCount += 1;
         }
+      });
+
+      var emptyNote = document.getElementById('empty-termine-note');
+      if (emptyNote) {
+        emptyNote.classList.toggle('hidden', visibleCount > 0);
       }
 
-      function getHeuteIso() {
-        var d = new Date();
-        return d.getFullYear() + '-' +
-          String(d.getMonth() + 1).padStart(2, '0') + '-' +
-          String(d.getDate()).padStart(2, '0');
-      }
-
-      function renderBoerse() {
-        var grid = document.getElementById('boerse-grid');
-        if (!grid) return;
-
-        var heuteIso = getHeuteIso();
-        var aktive = TERMINE.filter(function (t) {
-          return t.frei > 0 && (!t.iso || t.iso >= heuteIso);
-        });
-
-        if (aktive.length === 0) {
-          grid.innerHTML = '<div class="boerse-empty">Aktuell sind keine freien Gruppenplätze eingetragen. Schreiben Sie uns gerne Ihren Terminwunsch unten im Formular.</div>';
-          return;
-        }
-
-        grid.innerHTML = aktive.map(function (t) {
-          var isSel = selectedSlot && selectedSlot.id === t.id;
-          return (
-            '<article class="slot-card">' +
-              (t.neu ? '<span class="card-badge-neu">Neu</span>' : '') +
-              '<div class="round-icon"><img src="' + t.bild + '" alt="' + t.stueck + '" loading="lazy"></div>' +
-              '<h2 class="slot-title">' + t.stueck + '</h2>' +
-              '<div class="slot-rows">' +
-                '<div class="slot-row"><span class="slot-label">Datum</span><span class="slot-val">' + t.datum + '</span></div>' +
-                '<div class="slot-row"><span class="slot-label">Uhrzeit</span><span class="slot-val">' + t.uhrzeit + '</span></div>' +
-                '<div class="slot-row"><span class="slot-label">Ort</span><span class="slot-val">' + t.ort + '</span></div>' +
-              '</div>' +
-              '<div class="seats-box">' +
-                '<div class="seats-main">ca. ' + t.frei + ' freie Plätze</div>' +
-                '<div class="seats-sub">von ' + t.gesamt + ' Gesamtplätzen</div>' +
-              '</div>' +
-              '<a href="#anfrage-wh" class="btn-pick' + (isSel ? ' is-selected' : '') + '" data-slot-id="' + t.id + '">' +
-                (isSel ? '✓ Termin gewählt (abwählen)' : 'Plätze anfragen') +
-              '</a>' +
-            '</article>'
-          );
-        }).join('');
-      }
+      var selectedTermin = '';
+      var selectedFreiePlaetze = null;
+      var lastAutoTerminLine = '';
 
       function setFormDisabled(formEl, disabled) {
         if (!formEl) return;
@@ -927,80 +677,159 @@
       }
 
       function switchTab(tabName) {
-        var fp = document.getElementById('form-plaetze');
+        var fa = document.getElementById('form-anfrage');
         var fr = document.getElementById('form-rueckruf');
-        var isPlaetze = tabName === 'plaetze';
+        var isAnfrage = tabName === 'anfrage';
         document.querySelectorAll('.tab-btn').forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+          var isActive = btn.getAttribute('data-tab') === tabName;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         });
-        if (fp) {
-          fp.classList.toggle('hidden', !isPlaetze);
-          setFormDisabled(fp, !isPlaetze);
+        if (fa) {
+          fa.classList.toggle('hidden', !isAnfrage);
+          setFormDisabled(fa, !isAnfrage);
         }
         if (fr) {
-          fr.classList.toggle('hidden', isPlaetze);
-          setFormDisabled(fr, isPlaetze);
+          fr.classList.toggle('hidden', isAnfrage);
+          setFormDisabled(fr, isAnfrage);
         }
       }
 
-      function openLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.remove('hidden');
+      function syncTerminToRueckruf(terminVal) {
+        var rrTerminEl = document.getElementById('rr-termin');
+        var rrHiddenEl = document.getElementById('rr-termin-hidden');
+        var rrNotesEl = document.getElementById('rr-anmerkungen');
+
+        if (rrTerminEl) rrTerminEl.value = terminVal;
+        if (rrHiddenEl) rrHiddenEl.value = terminVal;
+
+        if (!rrNotesEl) return;
+        var current = rrNotesEl.value;
+        var newLine = terminVal ? ('Gewählter Termin: ' + terminVal) : '';
+
+        if (!terminVal) {
+          if (!current) return;
+          if (lastAutoTerminLine && current.indexOf(lastAutoTerminLine) !== -1) {
+            current = current.replace(lastAutoTerminLine + '\n', '').replace('\n' + lastAutoTerminLine, '').replace(lastAutoTerminLine, '');
+          }
+          rrNotesEl.value = current.split('\n').filter(function (line) {
+            return !/^Gewählter Termin:\s*/.test(line.trim());
+          }).join('\n').trim();
+          lastAutoTerminLine = '';
+          return;
+        }
+
+        if (!current.trim()) {
+          rrNotesEl.value = newLine;
+          lastAutoTerminLine = newLine;
+          return;
+        }
+
+        if (lastAutoTerminLine && current.indexOf(lastAutoTerminLine) !== -1) {
+          rrNotesEl.value = current.replace(lastAutoTerminLine, newLine);
+          lastAutoTerminLine = newLine;
+          return;
+        }
+
+        var lines = current.split('\n');
+        var replaced = false;
+        for (var i = 0; i < lines.length; i++) {
+          if (/^Gewählter Termin:\s*/.test(lines[i].trim())) {
+            lines[i] = newLine;
+            replaced = true;
+            break;
+          }
+        }
+        rrNotesEl.value = replaced ? lines.join('\n') : (newLine + '\n' + current);
+        lastAutoTerminLine = newLine;
       }
 
-      function closeLegal() {
-        var m = document.getElementById('legal-modal');
-        if (m) m.classList.add('hidden');
+      function syncTerminSelection() {
+        var terminInputEl = document.getElementById('boerse-termin');
+        var terminHiddenEl = document.getElementById('boerse-termin-input');
+
+        if (terminInputEl) terminInputEl.value = selectedTermin;
+        if (terminHiddenEl) terminHiddenEl.value = selectedTermin;
+        syncTerminToRueckruf(selectedTermin);
+
+        document.querySelectorAll('.termin-card').forEach(function (card) {
+          var label = card.getAttribute('data-termin-label') || '';
+          var btn = card.querySelector('.btn-pick-termin');
+          var isSel = Boolean(selectedTermin && label === selectedTermin);
+          card.classList.toggle('is-selected', isSel);
+          if (btn) {
+            btn.classList.toggle('is-selected', isSel);
+            btn.textContent = isSel ? '✓ Termin gewählt' : 'Plätze anfragen';
+          }
+        });
+      }
+
+      function updateCalc() {
+        var kinderEl = document.getElementById('boerse-kinder');
+        var totalEl = document.getElementById('boerse-total');
+        var preisHiddenEl = document.getElementById('boerse-preis-input');
+        var hinweisEl = document.getElementById('boerse-hinweis');
+
+        var kinder = kinderEl ? parseInt(kinderEl.value, 10) : 0;
+        var hints = [];
+
+        if (selectedFreiePlaetze !== null && kinder > selectedFreiePlaetze) {
+          hints.push('Hinweis: Für diesen Termin sind aktuell nur noch ' + selectedFreiePlaetze + ' freie Plätze angegeben (Sie haben ' + kinder + ' Kinder eingetragen).');
+        }
+
+        if (hinweisEl) {
+          if (hints.length) {
+            hinweisEl.textContent = hints.join(' ');
+            hinweisEl.classList.remove('hidden');
+          } else {
+            hinweisEl.textContent = '';
+            hinweisEl.classList.add('hidden');
+          }
+        }
+
+        if (!kinder || kinder < 1) {
+          if (totalEl) totalEl.textContent = '— €';
+          if (preisHiddenEl) preisHiddenEl.value = '';
+          return;
+        }
+
+        var betrag = kinder * 6.5;
+        var formatted = betrag.toFixed(2).replace('.', ',') + ' €';
+        if (totalEl) totalEl.textContent = formatted;
+        if (preisHiddenEl) preisHiddenEl.value = formatted;
       }
 
       document.addEventListener('click', function (e) {
-        if (e.target.closest('[data-open-legal]')) {
-          e.preventDefault();
-          openLegal();
-          return;
-        }
-        if (e.target.id === 'legal-modal' || e.target.closest('#legal-close')) {
-          closeLegal();
-          return;
-        }
         var tab = e.target.closest('.tab-btn');
         if (tab) {
           switchTab(tab.getAttribute('data-tab'));
           return;
         }
-        var pick = e.target.closest('.btn-pick[data-slot-id]');
-        if (pick) {
-          var id = pick.getAttribute('data-slot-id');
-          var found = TERMINE.find(function (t) { return t.id === id; }) || null;
-          var hiddenEl = document.getElementById('ausgewaehlter-termin');
-          var rrHiddenEl = document.getElementById('rr-ausgewaehlter-termin');
 
-          if (selectedSlot && found && selectedSlot.id === found.id) {
-            e.preventDefault();
-            selectedSlot = null;
-            if (hiddenEl) hiddenEl.value = '';
-            if (rrHiddenEl) rrHiddenEl.value = '';
-          } else if (found) {
-            selectedSlot = found;
-            switchTab('plaetze');
-            var slotSummary = found.datum + ' | ' + found.uhrzeit + ' | ' + found.stueck + ' | ca. ' + found.frei + ' frei';
-            if (hiddenEl) hiddenEl.value = slotSummary;
-            if (rrHiddenEl) rrHiddenEl.value = slotSummary;
-          }
-          syncSlotNotes(selectedSlot);
-          renderBoerse();
-          checkPlatzHinweis();
+        var pick = e.target.closest('.btn-pick-termin');
+        if (pick) {
+          selectedTermin = pick.getAttribute('data-termin-label') || '';
+          var plaetzeRaw = parseInt(pick.getAttribute('data-freie-plaetze'), 10);
+          selectedFreiePlaetze = isNaN(plaetzeRaw) ? null : plaetzeRaw;
+          syncTerminSelection();
+          updateCalc();
         }
       });
 
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeLegal();
-      });
+      var terminInputEl = document.getElementById('boerse-termin');
+      if (terminInputEl) {
+        terminInputEl.addEventListener('input', function () {
+          selectedTermin = terminInputEl.value;
+          selectedFreiePlaetze = null;
+          syncTerminToRueckruf(selectedTermin);
+          updateCalc();
+        });
+      }
 
-      var whKinderInput = document.getElementById('wh-kinder');
-      if (whKinderInput) whKinderInput.addEventListener('input', checkPlatzHinweis);
-
-      renderBoerse();
+      var kinderInputEl = document.getElementById('boerse-kinder');
+      if (kinderInputEl) {
+        kinderInputEl.addEventListener('input', updateCalc);
+      }
     })();
   </script>
 
