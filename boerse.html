@@ -1379,4 +1379,44 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        if (lb
+        if (lb && !lb.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft' && lbState.hasBack) {
+            e.preventDefault();
+            setLightboxZoom(false);
+            lbState.side = 'front';
+            syncLightboxSide();
+            return;
+          }
+          if (e.key === 'ArrowRight' && lbState.hasBack) {
+            e.preventDefault();
+            setLightboxZoom(false);
+            lbState.side = 'back';
+            syncLightboxSide();
+            return;
+          }
+        }
+        if (e.key === 'Escape') {
+          closeLightbox();
+          closeLegal();
+          return;
+        }
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('round-icon')) {
+          e.preventDefault();
+          openLightbox(
+            e.target.getAttribute('data-full-src'),
+            e.target.getAttribute('data-back-src') || '',
+            e.target.getAttribute('data-full-title') || '',
+            e.target
+          );
+        }
+      });
+
+      var whKinderInput = document.getElementById('wh-kinder');
+      if (whKinderInput) whKinderInput.addEventListener('input', checkPlatzHinweis);
+
+      renderBoerse();
+    })();
+  </script>
+
+</body>
+</html>
