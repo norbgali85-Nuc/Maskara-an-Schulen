@@ -245,18 +245,21 @@
       width: 100%;
     }
 
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid rgba(21, 94, 99, 0.25);
+      min-height: calc(2 * 1.22em + 0.45rem);
+    }
+
     .hero h1 {
-      position: relative;
       font-size: clamp(1.75rem, 4.6vw, 2.55rem);
-      width: 100%;
       color: var(--teal-deep);
       letter-spacing: -0.01em;
-      padding-bottom: 0.25rem;
-      border-bottom: 3px solid rgba(21, 94, 99, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
+      flex: 1 1 auto;
     }
 
     .hero-wh-logo {
@@ -274,10 +277,35 @@
       width: 100%;
     }
 
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      min-height: 40px;
+    }
+
     .section-title {
       font-size: clamp(1.35rem, 3.8vw, 1.72rem);
       color: var(--teal-deep);
-      margin-bottom: 1rem;
+    }
+
+    .info-banner {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      border-left: 4px solid var(--teal-dark);
+      border-radius: var(--info-radius);
+      box-shadow: var(--info-shadow);
+      padding: 0.88rem 1.05rem;
+      margin-bottom: 1.15rem;
+      color: var(--info-ink);
+      font-size: var(--fs-small);
+      line-height: 1.55;
+    }
+
+    .info-banner strong {
+      color: var(--teal-deep);
     }
 
     .boerse-grid {
@@ -694,15 +722,20 @@
 
   <main class="container">
     <section class="hero">
-      <h1>
-        <span>Freie Gruppenplätze im Weiherhaus Theater</span>
+      <div class="hero-head">
+        <h1>Freie Gruppenplätze<br>im Weiherhaus Theater</h1>
         <img src="wh-logo-gleich.png" alt="Weiherhaus Theater Logo" class="hero-wh-logo" onerror="this.style.display='none'">
-      </h1>
+      </div>
       <p>Für kleinere Schulen, Kindergärten und Gruppen – unverbindlich freie Plätze anfragen.</p>
     </section>
 
     <section id="plaetze">
-      <h2 class="section-title">Freie Plätze</h2>
+      <div class="section-head">
+        <h2 class="section-title">Freie Plätze</h2>
+      </div>
+      <div class="info-banner" role="note">
+        <strong>Gut zu wissen:</strong> Das Weiherhaus Theater bietet insgesamt bis zu <strong>180 Plätze</strong> für Kinder. Buchen Sie Ihre freien Gruppenplätze für <strong>6,50 € pro Kind</strong> – oder sichern Sie sich eine <strong>exklusive Vorstellung nur für Ihre Gruppe zum Pauschalpreis von 1.050 €</strong>.
+      </div>
       <div class="boerse-grid" id="boerse-grid"></div>
     </section>
 
