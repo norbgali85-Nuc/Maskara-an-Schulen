@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theater Maskara – Vielen Dank für Ihre Anfrage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-orange: #df7213;
+      --brand-red: #801212;
+      --brand-red-bright: #a31d1d;
+      --input-bg: #2b2b2b;
+      --text-light: #f4f4f4;
+      --text-muted: #b3b3b3;
+      --accent-yellow: #f1c40f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-orange);
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text-light);
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    /* THEATERVORHANG OVERLAY */
+    .theater-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .curtain-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: repeating-linear-gradient(
+        90deg,
+        #5e0a0a 0px,
+        #8a1313 18px,
+        #a31d1d 32px,
+        #6e0d0d 48px,
+        #4a0707 64px
+      );
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.65);
+      transition: transform 0.65s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .curtain-left {
+      left: 0;
+      border-right: 3px solid #380404;
+      box-shadow: 6px 0 25px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.65);
+      transform: translateX(-100%);
+    }
+
+    .curtain-right {
+      right: 0;
+      border-left: 3px solid #380404;
+      box-shadow: -6px 0 25px rgba(0,0,0,0.6), inset 0 0 60px rgba(0,0,0,0.65);
+      transform: translateX(100%);
+    }
+
+    .theater-curtain.closed .curtain-left,
+    .theater-curtain.closed .curtain-right {
+      transform: translateX(0);
+    }
+
+    .theater-curtain.no-anim .curtain-panel {
+      transition: none !important;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 580px;
+      background: #181818;
+      border-radius: 12px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.4);
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .header-bar {
+      height: 8px;
+      background: linear-gradient(90deg, var(--brand-red), var(--brand-red-bright), var(--brand-red));
+    }
+
+    /* BÜHNEN-BEREICH MIT GROSSEM WASSERZEICHEN-LOGO */
+    .thank-you-stage {
+      position: relative;
+      padding: 44px 28px 36px 28px;
+      text-align: center;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .watermark-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82%;
+      max-width: 420px;
+      height: auto;
+      opacity: 0.11;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+    }
+
+    .stage-content {
+      position: relative;
+      z-index: 2;
+      max-width: 460px;
+    }
+
+    .check-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand-red-bright), var(--brand-red));
+      border: 2px solid var(--accent-yellow);
+      color: var(--accent-yellow);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px auto;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+    }
+
+    h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .thank-text {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: #e6e6e6;
+      margin-bottom: 22px;
+    }
+
+    .signature-box {
+      background: rgba(255,255,255,0.04);
+      border-left: 3px solid var(--bg-orange);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-bottom: 26px;
+      text-align: left;
+      font-size: 0.82rem;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .signature-box strong {
+      color: #fff;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .signature-box a {
+      color: var(--accent-yellow);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .btn-back {
+      display: inline-block;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--brand-red-bright);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .btn-back:hover {
+      background: var(--brand-red);
+      transform: translateY(-1px);
+    }
+
+    .footer {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      padding: 16px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 12px;
+    }
+
+    .footer-links a:first-child { text-align: right; }
+    .footer-links a:last-child { text-align: left; }
+    .footer-links span { text-align: center; color: #666 !important; }
+
+    .footer-links a {
+      color: #ddd;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links.legal a { font-size: 0.74rem; color: #9a9a9a; }
+
+    .footer-links a:hover {
+      color: var(--bg-orange);
+      text-decoration: underline;
+    }
+
+    @media (max-width: 400px) {
+      .thank-you-stage { padding: 34px 18px 28px 18px; }
+      h1 { font-size: 1.4rem; }
+      .footer { padding: 14px 8px; }
+      .footer-links { column-gap: 8px; }
+      .footer-links a { font-size: 0.72rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Theatervorhang -->
+<div id="curtain" class="theater-curtain closed no-anim">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+</div>
+
+<div class="container">
+  <div class="header-bar"></div>
+
+  <div class="thank-you-stage">
+    <!-- Großes Logo im Hintergrund -->
+    <img src="tm-logo.png" alt="" class="watermark-logo" aria-hidden="true">
+
+    <div class="stage-content">
+      <div class="check-badge">&#10003;</div>
+      <h1 id="thank-title">Herzlichen Dank!</h1>
+      <p class="thank-text" id="thank-message">
+        Ihre Anfrage ist gut bei uns eingegangen. Wir prüfen alle Details und melden uns zeitnah persönlich bei Ihnen.
+      </p>
+
+      <div class="signature-box">
+        <strong>Norbert Galiger – Koordination &amp; Schulkontakt</strong>
+        Für dringende Rückfragen erreichen Sie mich werktags von 09:00 bis 14:00 Uhr auch direkt unter <a href="tel:+4985422415">08542 / 2415</a>.
+      </div>
+
+      <a href="index.html" id="back-btn" class="btn-back curtain-link">&larr; Zurück zum Tournee-Preisrechner</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="https://www.theater-maskara.de" target="_blank" rel="noopener">www.theater-maskara.de</a>
+      <span>|</span>
+      <a href="https://www.weiherhaus-theater.de" target="_blank" rel="noopener">www.weiherhaus-theater.de</a>
+    </div>
+    <div class="footer-links legal" style="margin-top:8px">
+      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Impressum</a>
+      <span>|</span>
+      <a href="https://theater-maskara.de/kontakt/impressum.html" target="_blank" rel="noopener">Datenschutz</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function() {
+    var params = new URLSearchParams(window.location.search);
+    var typ = params.get('typ');
+    var titleEl = document.getElementById('thank-title');
+    var msgEl = document.getElementById('thank-message');
+    var backBtn = document.getElementById('back-btn');
+
+    if (typ === 'termin') {
+      titleEl.innerText = 'Vielen Dank für Ihre Terminanfrage!';
+      msgEl.innerText = 'Ihre unverbindliche Buchungsanfrage für ein Gastspiel an Ihrer Schule ist bei uns eingegangen. Wir prüfen Ihren Wunschtermin umgehend und melden uns zeitnah bei Ihnen.';
+    } else if (typ === 'rueckruf') {
+      titleEl.innerText = 'Rückrufwunsch erhalten!';
+      msgEl.innerText = 'Vielen Dank für Ihre Nachricht. Ich melde mich wie gewünscht telefonisch bei Ihnen, um alles Weitere persönlich zu besprechen.';
+    } else if (typ === 'boerse') {
+      titleEl.innerText = 'Anfrage für die Spieltag-Börse!';
+      msgEl.innerText = 'Herzlichen Dank für Ihr Interesse an einer Vorstellung im Weiherhaus Theater Ortenburg. Wir prüfen die freien Plätze für Ihre Gruppe und geben Ihnen schnellstmöglich Bescheid.';
+      backBtn.setAttribute('href', 'boerse.html');
+      backBtn.innerHTML = '&larr; Zurück zur Spieltag-Börse';
+    }
+  })();
+
+  function openCurtain() {
+    var curtain = document.getElementById('curtain');
+    if (!curtain) return;
+    setTimeout(function() {
+      curtain.classList.remove('no-anim');
+      void curtain.offsetWidth;
+      curtain.classList.remove('closed');
+    }, 100);
+  }
+
+  openCurtain();
+  window.addEventListener('pageshow', function(e) {
+    if (e.persisted) {
+      openCurtain();
+    }
+  });
+
+  document.querySelectorAll('a.curtain-link').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var targetUrl = this.getAttribute('href');
+      if (!targetUrl) return;
+      e.preventDefault();
+      var curtain = document.getElementById('curtain');
+      curtain.classList.remove('no-anim');
+      curtain.classList.add('closed');
+      setTimeout(function() {
+        window.location.href = targetUrl;
+      }, 650);
+    });
+  });
+</script>
+
+</body>
+</html>
