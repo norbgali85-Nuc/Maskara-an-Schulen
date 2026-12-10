@@ -106,21 +106,17 @@
       text-decoration: none;
       width: 340px;
       height: 148px;
-      overflow: hidden;
       transition: height 0.2s ease, width 0.2s ease;
     }
 
     .logo-img {
-      --logo-scale: 1.32;
       width: 100%;
       height: 100%;
       max-width: 340px;
       max-height: 148px;
       object-fit: contain;
       display: block;
-      transform: scale(var(--logo-scale));
-      transform-origin: center center;
-      transition: transform 0.2s ease, max-height 0.2s ease, max-width 0.2s ease;
+      transition: max-height 0.2s ease, max-width 0.2s ease;
     }
 
     .header-switch-row {
@@ -195,7 +191,6 @@
     header.is-sticky .logo-img {
       max-height: 44px;
       max-width: 145px;
-      transform: scale(var(--logo-scale));
     }
 
     header.is-sticky .header-switch-row {
@@ -218,7 +213,7 @@
         padding: 0.85rem 0.85rem 0.85rem;
       }
       .brand-center { width: 280px; height: 118px; }
-      .logo-img { max-height: 118px; max-width: 280px; transform: scale(var(--logo-scale)); }
+      .logo-img { max-height: 118px; max-width: 280px; }
       .switch-target-text { font-size: 0.82rem; }
       .switch-arrow-btn { width: 38px; height: 38px; font-size: 1rem; }
       header.is-sticky {
@@ -233,7 +228,6 @@
       header.is-sticky .logo-img {
         max-height: 38px;
         max-width: 125px;
-        transform: scale(var(--logo-scale));
       }
       header.is-sticky .switch-arrow-btn {
         width: 38px;
@@ -1069,7 +1063,7 @@
       <header id="site-header">
         <div class="header-top">
           <a href="#top" class="brand-center" aria-label="Nach ganz oben">
-            <img src="tm-logo.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
+            <img src="tm-logo-gleich.png" alt="Theater Maskara Logo" class="logo-img" onerror="this.style.display='none'">
           </a>
         </div>
         <div class="header-switch-row">
