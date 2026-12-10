@@ -249,14 +249,21 @@
       width: 100%;
     }
 
+    .hero-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid rgba(212, 106, 30, 0.28);
+      min-height: calc(2 * 1.22em + 0.45rem);
+    }
+
     .hero h1 {
-      position: relative;
       font-size: clamp(1.75rem, 4.6vw, 2.55rem);
-      width: 100%;
       color: var(--orange-deep);
       letter-spacing: -0.01em;
-      padding-bottom: 0.25rem;
-      border-bottom: 3px solid rgba(212, 106, 30, 0.28);
+      flex: 1 1 auto;
     }
 
     .hero p { font-size: var(--fs-body); color: var(--ink); width: 100%; }
@@ -304,6 +311,7 @@
       justify-content: space-between;
       gap: 1rem;
       margin-bottom: 1rem;
+      min-height: 40px;
       flex-wrap: wrap;
     }
 
@@ -1077,7 +1085,9 @@
   <main class="container">
 
     <section class="hero">
-      <h1>Theater Maskara kommt an Ihre Schule</h1>
+      <div class="hero-head">
+        <h1>Theater Maskara<br>kommt an Ihre Schule</h1>
+      </div>
       <p>Wir kommen in Ihre Turnhalle oder große Aula und laden Sie ein in das Reich der Märchen – mit Masken, Musik und Geschichten.</p>
     </section>
 
