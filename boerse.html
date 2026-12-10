@@ -98,16 +98,18 @@
       align-items: center;
       text-decoration: none;
       height: 148px;
-      transition: height 0.2s ease;
+      max-width: 240px;
+      transition: height 0.2s ease, max-width 0.2s ease;
     }
 
     .logo-img {
-      height: 148px;
       width: auto;
-      max-width: 320px;
+      height: auto;
+      max-width: 240px;
+      max-height: 148px;
       object-fit: contain;
       display: block;
-      transition: height 0.2s ease, max-width 0.2s ease;
+      transition: max-height 0.2s ease, max-width 0.2s ease;
     }
 
     .header-switch-row {
@@ -174,10 +176,14 @@
       }
     }
 
-    header.is-sticky .brand-center,
-    header.is-sticky .logo-img {
+    header.is-sticky .brand-center {
       height: 44px;
-      max-width: 120px;
+      max-width: 90px;
+    }
+
+    header.is-sticky .logo-img {
+      max-height: 44px;
+      max-width: 90px;
     }
 
     header.is-sticky .header-switch-row {
@@ -199,8 +205,8 @@
         border-radius: 0 0 16px 16px;
         padding: 0.85rem 0.85rem 0.85rem;
       }
-      .brand-center { height: 120px; }
-      .logo-img { height: 120px; max-width: 260px; }
+      .brand-center { height: 118px; max-width: 210px; }
+      .logo-img { max-height: 118px; max-width: 210px; }
       .switch-target-text { font-size: 0.82rem; }
       .switch-arrow-btn { width: 38px; height: 38px; font-size: 1rem; }
       header.is-sticky {
@@ -211,6 +217,8 @@
       header.is-sticky .brand-center,
       header.is-sticky .logo-img {
         height: 38px;
+        max-height: 38px;
+        max-width: 80px;
       }
       header.is-sticky .switch-arrow-btn {
         width: 38px;
@@ -241,11 +249,11 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
     .hero-wh-logo {
-      height: 1.3em;
+      height: 1.85em;
       width: auto;
       object-fit: contain;
       display: inline-block;
@@ -1371,44 +1379,4 @@
       });
 
       document.addEventListener('keydown', function (e) {
-        if (lb && !lb.classList.contains('hidden')) {
-          if (e.key === 'ArrowLeft' && lbState.hasBack) {
-            e.preventDefault();
-            setLightboxZoom(false);
-            lbState.side = 'front';
-            syncLightboxSide();
-            return;
-          }
-          if (e.key === 'ArrowRight' && lbState.hasBack) {
-            e.preventDefault();
-            setLightboxZoom(false);
-            lbState.side = 'back';
-            syncLightboxSide();
-            return;
-          }
-        }
-        if (e.key === 'Escape') {
-          closeLightbox();
-          closeLegal();
-          return;
-        }
-        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('round-icon')) {
-          e.preventDefault();
-          openLightbox(
-            e.target.getAttribute('data-full-src'),
-            e.target.getAttribute('data-back-src') || '',
-            e.target.getAttribute('data-full-title') || '',
-            e.target
-          );
-        }
-      });
-
-      var whKinderInput = document.getElementById('wh-kinder');
-      if (whKinderInput) whKinderInput.addEventListener('input', checkPlatzHinweis);
-
-      renderBoerse();
-    })();
-  </script>
-
-</body>
-</html>
+        if (lb
